@@ -13,19 +13,24 @@ class LoadEstimateTests(unittest.TestCase):
     def setUp(self):
         self.parameters = loads.scad_parameters(loads.PARAMETERS.read_text(encoding="ascii"))
         self.case = json.loads(loads.LOAD_CASE.read_text(encoding="utf-8"))
-        checks, self.info, self.lugs = loads.estimate(self.parameters, self.case)
+        checks, self.info, self.lugs, self.fatigue = loads.estimate(self.parameters, self.case)
         self.checks = {check["id"]: check for check in checks}
 
     def test_hand_calculations(self):
         torque = 22000.0  # Nmm
-        # Arm 6 x 30 mm: sigma = 6 M / (t w^2)
-        self.assertAlmostEqual(self.checks["E01"]["stress_mpa"], 6 * torque / (6 * 30 ** 2), places=1)
+        # Arm 8 x 30 mm: sigma = 6 M / (t w^2)
+        self.assertAlmostEqual(self.checks["E01"]["stress_mpa"], 6 * torque / (8 * 30 ** 2), places=1)
+        # 50 N sideways on a 330 mm lever, strut 30 x 8 flat: sigma = 6 F L / (w t^2)
+        self.assertAlmostEqual(self.checks["E15"]["stress_mpa"], 6 * 50 * 330 / (30 * 8 ** 2), places=1)
+        # Fatigue: stress at 9 of 22 Nm times notch factor 3
+        self.assertAlmostEqual(self.fatigue[1]["amplitude_mpa"], self.checks["E03"]["stress_mpa"] * 9 / 22 * 3, places=0)
+        self.assertTrue(all(row["utilisation"]["EN AW-6061-T6"] < 1 for row in self.fatigue))
         # Thin-walled square tube 30 x 2: tau = T / (2 A t) with A = 28^2
         self.assertAlmostEqual(self.checks["E13"]["stress_mpa"], torque / (2 * 28 ** 2 * 2), places=1)
         # Six M4 on a 28 mm circle
         self.assertAlmostEqual(self.checks["E05"]["stress_mpa"], torque / (6 * 14) / 8.78, places=1)
         # Utilisation: stress times safety factor over yield, shear at 0.58 of it
-        self.assertAlmostEqual(self.checks["E01"]["utilisation"]["EN AW-6061-T6"], 24.4 * 3 / 240, places=2)
+        self.assertAlmostEqual(self.checks["E01"]["utilisation"]["EN AW-6061-T6"], 18.3 * 3 / 240, places=2)
         self.assertAlmostEqual(self.checks["E13"]["utilisation"]["S235"], 7.0 * 3 / (0.58 * 235), places=2)
         twist = {row["material"]: row["value"] for row in self.info if row["id"] == "I01"}
         self.assertAlmostEqual(twist["EN AW-6061-T6"], math.degrees(torque * 380 / (26000 * 28 ** 3 * 2)), places=2)
@@ -42,7 +47,7 @@ class LoadEstimateTests(unittest.TestCase):
 
     def test_load_scales_and_committed_outputs_are_current(self):
         doubled = dict(self.case, peak_torque_nm=44.0)
-        checks, _, _ = loads.estimate(self.parameters, doubled)
+        checks, _, _, _ = loads.estimate(self.parameters, doubled)
         self.assertAlmostEqual(checks[0]["stress_mpa"], 2 * self.checks["E01"]["stress_mpa"], places=0)
         self.assertEqual(loads.main(["--check"]), 0)
         text = loads.OUT_MD.read_text(encoding="utf-8")

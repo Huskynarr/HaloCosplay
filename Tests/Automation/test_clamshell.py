@@ -129,7 +129,7 @@ class ClamshellTests(unittest.TestCase):
     def test_print_plan_checks_the_build_volume_and_scales_mass_with_density(self):
         values = clamshell.parameters(suit_fit.derive(json.loads(suit_fit.DEMO_PROFILE.read_text()), concept=True))
         rows = {row["id"]: row for row in clamshell.print_plan(values)}
-        self.assertEqual(len(rows), 30)
+        self.assertEqual(len(rows), 34)
         self.assertEqual({row["module"] for row in rows.values()}, {m["id"] for m in clamshell.modules(values)})
         # Hand calculation: half tube, outer radius 110.535, wall 3, length 380 mm.
         thigh = values["limbs_mm"][4]

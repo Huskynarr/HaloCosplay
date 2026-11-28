@@ -1,6 +1,6 @@
-// Helmet module: front shell and a rear shell that swings open sideways, one latch.
-// Concept envelope only. No authentic helmet surface, visor, padding, real hinge,
-// purchased latch, neck cover or impact protection.
+// Helmet module: front shell and a rear shell that swings open sideways on three printed
+// hinge knuckles, one latch. Concept envelope only. No authentic helmet surface, visor,
+// padding, purchased latch, neck cover or impact protection.
 include <Parameters.scad>
 
 hinge_side = "l";
@@ -73,6 +73,33 @@ module latch_pad(rear) {
     }
 }
 
+// Hinge knuckles around the widest height, where the shell stands almost upright.
+assert(is_num(hinge_pin_d_mm) && hinge_pin_d_mm > 0 && is_num(hinge_knuckle_mm) && hinge_knuckle_mm >= 8, "invalid hinge");
+knuckle_r = hinge_pin_d_mm / 2 + 3;
+assert(hinge_offset_mm >= knuckle_r + 1.5, "hinge offset too small for the knuckle barrel");
+hinge_span = 3 * hinge_knuckle_mm;
+
+module helmet_knuckle(rear, z0, z1) {
+    surface_x = min(half_width(z0), half_width(z1));
+    difference() {
+        hull() {
+            translate([hinge_x, split_y, z0]) cylinder(h = z1 - z0, r = knuckle_r, $fn = 32);
+            translate([sign > 0 ? surface_x - 2 : -surface_x, rear ? split_y + seam_gap_mm / 2 : split_y - seam_gap_mm / 2 - 5, z0])
+                cube([2, 5, z1 - z0]);
+        }
+        translate([hinge_x, split_y, z0 - 1]) cylinder(h = z1 - z0 + 2, d = hinge_pin_d_mm + 0.4, $fn = 24);
+        ellipsoid(wall_mm / 2);
+    }
+}
+
+// Middle knuckle on the rear shell, the two outer ones on the front shell.
+module helmet_knuckles(rear) {
+    for (i = [0 : 2])
+        if ((i == 1) == rear)
+            helmet_knuckle(rear, centre_z - hinge_span / 2 + i * hinge_knuckle_mm + hinge_clearance_mm / 2,
+                           centre_z - hinge_span / 2 + (i + 1) * hinge_knuckle_mm - hinge_clearance_mm / 2);
+}
+
 // Model axes: X to the wearer's right, negative Y front, Z up from the neck opening.
 if (piece != "rear") color([0.45, 0.56, 0.28]) {
     difference() {
@@ -81,6 +108,7 @@ if (piece != "rear") color([0.45, 0.56, 0.28]) {
         translate([-width * 0.4, -depth, height * 0.45]) cube([width * 0.8, depth * 0.72, height * 0.27]);
     }
     latch_pad(false);
+    helmet_knuckles(false);
 }
 
 if (piece != "front")
@@ -88,8 +116,9 @@ if (piece != "front")
         color([0.19, 0.28, 0.20]) {
             shell(true);
             latch_pad(true);
+            helmet_knuckles(true);
         }
 
-// Preview-only virtual pivot: excluded from render/STL, not a printed axle.
+// Preview-only hinge pin: a purchased rod, excluded from render/STL.
 if ($preview && piece == "assembly")
-    %translate([hinge_x, split_y, 0]) cylinder(h = height, r = 1.5);
+    %translate([hinge_x, split_y, centre_z - hinge_span / 2 - 3]) cylinder(h = hinge_span + 6, d = hinge_pin_d_mm, $fn = 16);

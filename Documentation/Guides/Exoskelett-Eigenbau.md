@@ -71,8 +71,8 @@ flowchart TD
 | X01-B | Beckenrahmen | Steifer Bogen ueber Ruecken und Beckenkamm, traegt beide Hueftantriebe und stuetzt deren Gegenmoment am Becken ab | [Konzeptgeometrie](../../Design/Exo/README.md), nicht bemessen |
 | X01-H | Hueftmodul L/R | Antrieb auf der Beuge-/Streckachse der Huefte, darueber ein freies Gelenk fuer das Abspreizen | [Konzeptgeometrie](../../Design/Exo/README.md), nicht bemessen |
 | X01-O | Oberschenkelstrebe | Laengenverstellbare Strebe mit gepolsterter Manschette oberhalb des Knies | [Konzeptgeometrie](../../Design/Exo/README.md), nicht bemessen |
-| X01-K | Kniemodul L/R | Zweiter Antrieb auf der Knieachse (nur Stufe K) | Konzept, kein CAD |
-| X01-U | Unterschenkelstrebe | Strebe und Manschette unterhalb des Knies (nur Stufe K) | Konzept, kein CAD |
+| X01-K | Kniemodul L/R | Zweiter Antrieb auf der Knieachse (nur Stufe K) | [Konzeptgeometrie](../../Design/Exo/README.md) mit fester Achse, ungeprueft |
+| X01-U | Unterschenkelstrebe | Strebe und Manschette unterhalb des Knies (nur Stufe K) | [Konzeptgeometrie](../../Design/Exo/README.md) mit gleitender Manschette, ungeprueft |
 | X01-S | Steuerung | ESP32, CAN-Transceiver, Taster, Status-LED | Sketch und Host-Tests vorhanden |
 | X01-P | Energie | Akku mit BMS, Sicherung, Not-Aus in der Motorleitung | Konzept, nicht ausgelegt |
 
@@ -140,10 +140,13 @@ Diese Regeln gelten vor jedem Detail-CAD:
   und ohne Strom, auch im Sitzen.
 - **Knie (Stufe K).** Die Knieachse wandert beim Beugen. Ein einfaches
   Scharnier auf einer festen Achse schiebt die Manschetten am Bein entlang
-  oder belastet das Gelenk quer. Die Ausgleichsmechanik ist offen.
+  oder belastet das Gelenk quer. Die Konzeptgeometrie laesst deshalb die
+  Unterschenkelmanschette 30 mm entlang der Strebe gleiten; ob das genuegt,
+  ist ungeprueft. Gegen Ueberstreckung meldet die Steuerung am Knie schon unter
+  -3 Grad eine Stoerung, der Anschlag folgt bei -5 Grad.
 
 **Konzeptgeometrie.** [Design/Exo](../../Design/Exo/README.md) enthaelt ein
-parametrisches OpenSCAD-Modell fuer Stufe H: Beckenrahmen, Motorplatte mit
+parametrisches OpenSCAD-Modell, ausgearbeitet fuer Stufe H: Beckenrahmen, Motorplatte mit
 Abspreizgelenk und Anschlaegen, Abtriebsarm, Strebe und Manschette. Die
 Bohrbilder des Antriebs stammen aus der Herstellerzeichnung, alle Koerpermasse
 sind Platzhalter. Eine [Ueberschlagsrechnung](../../Design/Exo/LoadEstimate.md)
@@ -327,7 +330,7 @@ entscheidet der jeweilige Veranstalter ([Convention-Regeln](Convention-Regeln.md
 - Mechanik: Fuer Stufe H gibt es eine [Konzeptgeometrie](../../Design/Exo/README.md).
   Offen sind der Festigkeitsnachweis (bisher nur Ueberschlagsrechnung),
   Belastungsprobe, Abstuetzung am Becken, Lagerung des Abspreizgelenks, Polster
-  und die ganze Stufe K mit Knieausgleich.
+  sowie fuer Stufe K der Nachweis des Achsausgleichs und die Lastabschaetzung.
 - Akku, Sicherung, Leitungen und Not-Aus-Schaltung auslegen.
 - Verhalten der Antriebe ohne Kommandos klaeren (P1).
 - Verzoegerung und Verstaerkung am Menschen einstellen; die Standardwerte sind

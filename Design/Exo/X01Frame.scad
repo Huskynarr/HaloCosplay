@@ -3,22 +3,26 @@
 // Stage K (knee) is a preview placeholder; its compensation mechanism is open.
 include <Parameters.scad>
 
-part = "assembly"; // assembly, motor_plate, output_arm, strut, cuff, pelvis_frame, pelvis_side, rear_tube, tube_insert, belt_loop
+part = "assembly"; // assembly, motor_plate, output_arm, strut, cuff, pelvis_frame, pelvis_side, rear_tube, tube_insert, belt_loop, knee_plate, shank_strut, shank_cuff
 side = "l";
 hip_flex_deg = 0;      // assembly: positive swings the thigh forwards
 abduction_deg = 0;     // assembly: positive swings the leg outwards
-show_stage_k = false;  // assembly: knee actuator placeholder
+show_stage_k = false;  // assembly: knee stage (concept)
+knee_flex_deg = 0;     // assembly with show_stage_k: positive swings the shank backwards
 $fn = 72;
 
 assert(part == "assembly" || part == "motor_plate" || part == "output_arm" || part == "strut" ||
        part == "cuff" || part == "pelvis_frame" || part == "pelvis_side" || part == "rear_tube" ||
-       part == "tube_insert" || part == "belt_loop", "unknown part");
+       part == "tube_insert" || part == "belt_loop" || part == "knee_plate" || part == "shank_strut" ||
+       part == "shank_cuff", "unknown part");
+assert(is_num(knee_flex_deg) && knee_flex_deg >= -knee_stop_extension_deg && knee_flex_deg <= knee_stop_flexion_deg,
+       "knee_flex_deg lies beyond the mechanical stops");
 assert(side == "l" || side == "r", "side must be l or r");
 assert(is_num(abduction_deg) && abduction_deg >= 0 && abduction_deg <= 30, "abduction_deg must be 0..30");
 assert(stop_extension_deg > 0 && stop_flexion_deg > 0, "stops must be positive angles");
 assert(is_num(hip_flex_deg) && hip_flex_deg >= -stop_extension_deg && hip_flex_deg <= stop_flexion_deg,
        "hip_flex_deg lies beyond the mechanical stops");
-assert(plate_t_mm > 0 && arm_t_mm > 0 && bar_t_mm > 0, "positive thickness required");
+assert(plate_t_mm > 0 && arm_t_mm > 0 && bar_t_mm > 0 && strut_t_mm > 0, "positive thickness required");
 assert(arm_gap_mm >= 1, "arm gap too small");
 assert(flange_d_mm < housing_bolt_circle_mm - 20, "no room for the stops between flange and housing screws");
 assert(hip_to_cuff_mm > actuator_d_mm + 3 * hole_pitch_mm, "cuff too close to the hip axis");
@@ -114,15 +118,16 @@ module output_arm() {
 }
 
 // X01-O: flat bar with a hole row; the cuff moves along it in steps of hole_pitch_mm.
-module strut() {
-    side_plate(bar_t_mm) difference() {
-        translate([-bar_w_mm / 2, -strut_len]) square([bar_w_mm, strut_len]);
-        for (i = [0 : strut_holes - 1]) translate([0, -15 - i * hole_pitch_mm]) circle(d = joint_bolt_d_mm, $fn = 24);
+module strut(length = strut_len) {
+    holes = floor((length - 30) / hole_pitch_mm) + 1;
+    side_plate(strut_t_mm) difference() {
+        translate([-bar_w_mm / 2, -length]) square([bar_w_mm, length]);
+        for (i = [0 : holes - 1]) translate([0, -15 - i * hole_pitch_mm]) circle(d = joint_bolt_d_mm, $fn = 24);
     }
 }
 
-// Thigh cuff: half ring behind the thigh with two strap slots; the strap closes it at the front.
-module cuff() {
+// Cuff: half ring behind the leg with two strap slots; the strap closes it at the front.
+module cuff(cuff_r = cuff_r) {
     difference() {
         intersection() {
             difference() {
@@ -211,6 +216,58 @@ module pelvis_frame() {
     for (sign = [-1, 1]) { pelvis_side(sign); tube_insert(sign); belt_loop(sign); }
 }
 
+// ---- Stage K: knee module. Concept; the fixed pin joint does not follow the real knee axis. ----
+// The knee plate hangs on two holes of the thigh strut, so the knee axis lands on the hole raster.
+knee_neck_h = plate_r + 15;
+knee_index = round((hip_to_knee_mm + first_hole_z - knee_neck_h - hole_pitch_mm) / hole_pitch_mm);
+knee_z = first_hole_z - (knee_index + 1) * hole_pitch_mm - knee_neck_h;
+strut_len_k = (knee_index + 1) * hole_pitch_mm + 30;
+shank_r = shank_cuff_d_mm / 2 + cuff_padding_mm;
+shank_len = knee_to_cuff_mm - arm_len + 2 * hole_pitch_mm + 15 + hole_pitch_mm + knee_slide_mm / 2 + 20;
+assert(knee_to_cuff_mm > arm_len + hole_pitch_mm + knee_slide_mm, "shank cuff too close to the knee");
+
+// X01-K, fixed half: ring on the housing face, a neck up to the thigh strut and both knee stops.
+// The neck is as thick as the whole stack so that it meets the strut without a loose spacer.
+module knee_plate() {
+    translate([plate_x, 0, 0]) side_plate(plate_t_mm) difference() {
+        union() {
+            circle(r = plate_r);
+            translate([-bar_w_mm / 2, 0]) square([bar_w_mm, knee_neck_h + hole_pitch_mm + 15]);
+        }
+        circle(r = centre_hole_r);
+        ring_holes(housing_bolt_circle_mm, housing_bolt_count, housing_bolt_clear_mm, 22.5);
+    }
+    side_plate(plate_x + 0.01) difference() {
+        translate([-bar_w_mm / 2, plate_r + 3]) square([bar_w_mm, knee_neck_h - plate_r - 3 + hole_pitch_mm + 15]);
+        for (i = [0, 1]) translate([0, knee_neck_h + i * hole_pitch_mm]) circle(d = joint_bolt_d_mm, $fn = 24);
+    }
+    // The shank bar hangs at 180 and swings backwards, towards smaller angles.
+    translate([plate_x - arm_gap_mm - arm_t_mm + 1, 0, 0]) side_plate(arm_gap_mm + arm_t_mm - 1) {
+        sector(stop_r_in, stop_r_out, 180 - knee_stop_flexion_deg - bar_half_deg - block_deg, 180 - knee_stop_flexion_deg - bar_half_deg);
+        sector(stop_r_in, stop_r_out, 180 + knee_stop_extension_deg + bar_half_deg, 180 + knee_stop_extension_deg + bar_half_deg + block_deg);
+    }
+}
+
+// X01-U: shank strut. Two holes on top for the knee arm, a slot below in which the cuff slides.
+module shank_strut() {
+    slot_low = shank_len - 15 - hole_pitch_mm - knee_slide_mm;
+    side_plate(strut_t_mm) difference() {
+        translate([-bar_w_mm / 2, -shank_len]) square([bar_w_mm, shank_len]);
+        for (i = [0, 1]) translate([0, -15 - i * hole_pitch_mm]) circle(d = joint_bolt_d_mm, $fn = 24);
+        hull() for (y = [-slot_low, -shank_len + 15]) translate([0, y]) circle(d = joint_bolt_d_mm, $fn = 24);
+    }
+}
+
+module knee_unit() {
+    color([0.25, 0.35, 0.40]) knee_plate();
+    if ($preview) actuator_envelope();
+    rotate([knee_flex_deg, 0, 0]) {
+        color([0.80, 0.51, 0.15]) output_arm();
+        color([0.55, 0.60, 0.62]) translate([-strut_t_mm, 0, first_hole_z + 15]) shank_strut();
+        color([0.30, 0.38, 0.23]) translate([-shank_r - 2 * bar_t_mm - strut_t_mm, -30, -knee_to_cuff_mm]) cuff(shank_r);
+    }
+}
+
 module actuator_envelope() {
     %translate([housing_face_x, 0, 0]) rotate([0, 90, 0]) cylinder(h = actuator_h_mm - flange_protrusion_mm, d = actuator_d_mm);
     %translate([housing_face_x - flange_protrusion_mm, 0, 0]) rotate([0, 90, 0]) cylinder(h = flange_protrusion_mm, d = flange_d_mm);
@@ -222,11 +279,10 @@ module leg_unit() {
     if ($preview) actuator_envelope();
     rotate([-hip_flex_deg, 0, 0]) {
         color([0.80, 0.51, 0.15]) output_arm();
-        color([0.55, 0.60, 0.62]) translate([-bar_t_mm, 0, first_hole_z + 15]) strut();
+        color([0.55, 0.60, 0.62]) translate([-strut_t_mm, 0, first_hole_z + 15]) strut(show_stage_k ? strut_len_k : strut_len);
         // The cuff tab lies against the body side of the strut.
-        color([0.30, 0.38, 0.23]) translate([-cuff_r - 3 * bar_t_mm, -30, cuff_z]) cuff();
-        if ($preview && show_stage_k)
-            %translate([0, 0, -hip_to_knee_mm]) rotate([0, 90, 0]) cylinder(h = actuator_h_mm, d = actuator_d_mm);
+        color([0.30, 0.38, 0.23]) translate([-cuff_r - 2 * bar_t_mm - strut_t_mm, -30, cuff_z]) cuff();
+        if (show_stage_k) translate([0, 0, knee_z]) knee_unit();
     }
 }
 
@@ -242,7 +298,12 @@ if (part == "assembly") {
         if (part == "output_arm") output_arm();
         if (part == "cuff") cuff();
     }
-    if (part == "strut") strut();
+    if (part == "strut") strut(show_stage_k ? strut_len_k : strut_len);
+    if (part == "shank_strut") shank_strut();
+    mirror([side == "l" ? 1 : 0, 0, 0]) {
+        if (part == "knee_plate") knee_plate();
+        if (part == "shank_cuff") cuff(shank_r);
+    }
     if (part == "pelvis_frame") pelvis_frame();
     if (part == "pelvis_side") pelvis_side(side == "l" ? -1 : 1);
     if (part == "rear_tube") rear_tube();

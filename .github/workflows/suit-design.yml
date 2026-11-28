@@ -135,7 +135,11 @@ jobs:
             openscad --hardwarnings -D "part=\"${part}\"" -o "build/X01/box_${part}.stl" Design/Exo/X01ControlBox.scad
             test -s "build/X01/box_${part}.stl"
           done
-          for part in motor_plate output_arm strut cuff pelvis_frame pelvis_side rear_tube tube_insert belt_loop; do
+          for pose in "knee_flex_deg=0" "knee_flex_deg=-5" "knee_flex_deg=118"; do
+            openscad --hardwarnings -D show_stage_k=true -D "$pose" -o "build/X01/stage_k_${pose##*=}.stl" Design/Exo/X01Frame.scad
+            test -s "build/X01/stage_k_${pose##*=}.stl"
+          done
+          for part in motor_plate output_arm strut cuff pelvis_frame pelvis_side rear_tube tube_insert belt_loop knee_plate shank_strut shank_cuff; do
             for side in l r; do
               openscad --hardwarnings -D "part=\"${part}\"" -D "side=\"${side}\"" -o "build/X01/${part}_${side}.stl" Design/Exo/X01Frame.scad
               test -s "build/X01/${part}_${side}.stl"
@@ -172,10 +176,11 @@ jobs:
             for segment in kneepad shoe; do
               render "leg_module_${side}_${segment}.stl" -D "side=\"${side}\"" -D "segment=\"${segment}\"" LegModule.scad
             done
-            for piece in rear door belt_rear belt_door; do
+            for piece in rear door belt_rear belt_door rail; do
               render "torso_module_${side}_${piece}.stl" -D "side=\"${side}\"" -D "piece=\"${piece}\"" TorsoModule.scad
             done
           done
+          render "torso_carrier.stl" -D 'piece="carrier"' TorsoModule.scad
           for pose in 0 1; do
             render "torso_module_${pose}.stl" -D "open_fraction=${pose}" TorsoModule.scad
             render "helmet_module_${pose}.stl" -D "open_fraction=${pose}" HelmetModule.scad

@@ -79,12 +79,13 @@ gebauten Gestell feststehen.
 **Stand:** Zielbild und Regeln sind festgelegt. Der
 [Clamshell-Generator](../../Design/Clamshell/README.md#sechs-module) erzeugt
 alle sechs Module als Bauraummodelle mit Laschen, Verschlussflaechen und
-Freischnitten an Ellbogen und Knie. Arm- und Beinschalen haben gedruckte
-Scharnieraugen fuer einen Stift, zu lange Teile lassen sich an einer
+Freischnitten an Ellbogen und Knie. Alle Schalen haben gedruckte
+Scharnieraugen fuer einen Stift, die Rueckenfluegel des Torsos laufen auf
+T-Schienen an einer Traegerplatte, zu lange Teile lassen sich an einer
 Ueberlappungsfuge teilen, und der Export nennt Druckplan und Schalenmassen. Es sind Huellen aus den Profilmassen:
 Laschen sind nicht bemessen, ein Verschluss ist nicht ausgewaehlt (die Flaechen
 bleiben ungebohrt, bis dessen Lochbild eingetragen ist), dem Torso fehlen
-Traeger und Fuehrungen, dem Helm Visier und Polster. Gedruckt oder anprobiert
+Gurtzeug und Rastungen, dem Helm Visier und Polster. Gedruckt oder anprobiert
 ist nichts davon. Das Armmodul ist der erste Prototyp (Abschnitt 6), weil es
 am leichtesten ist und das Gegenhandproblem sofort zeigt.
 
