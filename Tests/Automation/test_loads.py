@@ -35,6 +35,21 @@ class LoadEstimateTests(unittest.TestCase):
         twist = {row["material"]: row["value"] for row in self.info if row["id"] == "I01"}
         self.assertAlmostEqual(twist["EN AW-6061-T6"], math.degrees(torque * 380 / (26000 * 28 ** 3 * 2)), places=2)
 
+    def test_knee_and_torso_rows(self):
+        torque = 22000.0
+        # Knee plate neck: 17 mm stack (8 arm + 6 hub + 3 flange) by 30 mm
+        self.assertAlmostEqual(self.checks["K01"]["stress_mpa"], 6 * torque / (17 * 30 ** 2), places=1)
+        self.assertEqual(self.checks["K03"]["stress_mpa"], self.checks["E03"]["stress_mpa"])
+        self.assertEqual(self.checks["K05"]["stress_mpa"], self.checks["E04"]["stress_mpa"])
+        torso = loads.torso_checks(loads.scad_parameters(loads.TORSO_PARAMETERS.read_text(encoding="ascii")), self.case)
+        load = 13.5 * 9.80665 * 3
+        self.assertAlmostEqual(torso["load_n"], load, places=1)
+        rows = {row["id"]: row for row in torso["rows"]}
+        # Stem 6 mm under a 40 mm shoe, a quarter of the load per rail
+        self.assertAlmostEqual(rows["T01"]["stress_mpa"], load / 4 / (6 * 40), places=2)
+        self.assertAlmostEqual(rows["T01"]["utilisation"], rows["T01"]["stress_mpa"] * 3 / (0.58 * 15), places=1)
+        self.assertTrue(all(row["utilisation"] < 1 for row in torso["rows"]))
+
     def test_tube_is_far_stiffer_than_a_flat_bar_and_print_fails_everywhere(self):
         by = {(row["id"], row["material"]): row["value"] for row in self.info}
         for material in self.case["materials"]:

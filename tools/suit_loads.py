@@ -14,6 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 EXO = ROOT / "Design/Exo"
 PARAMETERS = EXO / "Parameters.scad"
+TORSO_PARAMETERS = ROOT / "Design/Clamshell/Parameters.scad"
 LOAD_CASE = EXO / "LoadCase.json"
 OUT_JSON = EXO / "LoadEstimate.json"
 OUT_MD = EXO / "LoadEstimate.md"
@@ -25,7 +26,7 @@ def scad_parameters(text):
     values = {}
     for name, raw in re.findall(r"^(\w+) = ([^;]+);", text, re.M):
         raw = raw.strip()
-        if raw.startswith("["):
+        if re.fullmatch(r"\[\s*-?[\d.]+(\s*,\s*-?[\d.]+)*\s*\]", raw):
             values[name] = [float(v) for v in raw.strip("[]").split(",")]
         elif re.fullmatch(r"-?[\d.]+", raw):
             values[name] = float(raw)
@@ -36,6 +37,47 @@ def stop_geometry(p):
     r_in = p["flange_d_mm"] / 2 + 2 + 2
     r_out = p["housing_bolt_circle_mm"] / 2 - 5
     return r_in, r_out
+
+
+def knee_checks(p, case):
+    """Stage K sections at the same peak torque; same formulas as the hip stage."""
+    torque = case["peak_torque_nm"] * 1000
+    w, d, t_strut = p["bar_w_mm"], p["joint_bolt_d_mm"], p["strut_t_mm"]
+    hub = p["plate_t_mm"] + p["arm_gap_mm"] - p["flange_protrusion_mm"]
+    neck_t = p["arm_t_mm"] + hub + p["flange_protrusion_mm"]
+    r_in, r_out = stop_geometry(p)
+    arc = math.radians(14) * (r_in + r_out) / 2
+    force = torque / p["hole_pitch_mm"]
+    rows = [
+        ("K01", "Knieplatte", "Biegung im Hals zur Oberschenkelstrebe", 6 * torque / (neck_t * w ** 2), "normal", False),
+        ("K02", "Knieplatte", "Lochleibung an den Halsschrauben", force / (d * neck_t), "normal", False),
+        ("K03", "Unterschenkelstrebe", "Biegung im Langlochquerschnitt", torque * (w / 2) / (t_strut * (w ** 3 - d ** 3) / 12), "normal", False),
+        ("K04", "Unterschenkelstrebe", "Lochleibung der gleitenden Manschettenschrauben", force / (d * t_strut), "normal", False),
+        ("K05", "Knieanschlag", "Scherung am Fuss, mit Stossfaktor",
+         torque * case["stop_impact_factor"] / r_in / (arc * (r_out - r_in)), "shear", False),
+        ("K06", "Halsschrauben M6", "Scherung je Schraube", force / case["bolts"]["stress_area_mm2"]["M6"], "shear", True),
+    ]
+    return [{"id": i, "part": part, "check": text, "kind": kind, "bolt": bolt, "stress_mpa": round(stress, 1)}
+            for i, part, text, stress, kind, bolt in rows]
+
+
+def torso_checks(t, case):
+    """Carrier sheet and printed T rails of the torso module under the carried suit mass."""
+    c = case["torso_carrier"]
+    load = c["carried_mass_kg"] * GRAVITY * c["dynamic_factor"]
+    per_rail = load / c["rails"]
+    head, stem, step = t["rail_mm"]
+    rows = [
+        ("T01", "T-Schiene", "Scherung im Steg unter dem Schuh", per_rail / (stem * c["shoe_length_mm"]), SHEAR * c["print_strength_mpa"]),
+        ("T02", "T-Schiene", "Flaechenpressung Schuh auf Schienenkopf", per_rail / ((head - stem) / 2 * c["shoe_length_mm"]), c["print_strength_mpa"]),
+        ("T03", "Schienenschrauben", "Scherung je Schraube M3", per_rail / c["screws_per_rail"] / case["bolts"]["stress_area_mm2"]["M3"],
+         SHEAR * case["bolts"]["yield_mpa"]),
+        ("T04", "Traegerplatte", "Flaechenpressung im Gurtschlitz", load / c["strap_slots_carrying"] / (t["strap_width_mm"] * t["carrier_t_mm"]),
+         c["sheet_strength_mpa"]),
+    ]
+    return {"load_n": round(load, 1), "rows": [
+        {"id": i, "part": part, "check": text, "stress_mpa": round(stress, 2),
+         "utilisation": round(stress * case["safety_factor"] / limit, 2)} for i, part, text, stress, limit in rows]}
 
 
 def estimate(p, case):
@@ -109,6 +151,7 @@ def estimate(p, case):
     info.append({"id": "I07", "material": None, "text": "Kraft am Anschlag ohne Stossfaktor, N",
                  "value": round(torque / r_in)})
 
+    checks.extend(knee_checks(p, case))
     factor = case["safety_factor"]
     for check in checks:
         shear = SHEAR if check["kind"] == "shear" else 1.0
@@ -139,11 +182,13 @@ def estimate(p, case):
 def report():
     case = json.loads(LOAD_CASE.read_text(encoding="utf-8"))
     checks, info, lugs, fatigue = estimate(scad_parameters(PARAMETERS.read_text(encoding="ascii")), case)
+    torso = torso_checks(scad_parameters(TORSO_PARAMETERS.read_text(encoding="ascii")), case)
     return {"schema_version": 1, "status": "ROUGH_ESTIMATE_NOT_A_STRENGTH_APPROVAL",
             "peak_torque_nm": case["peak_torque_nm"], "safety_factor": case["safety_factor"],
             "stop_impact_factor": case["stop_impact_factor"], "working_torque_nm": case["working_torque_nm"],
             "notch_factor_hole": case["notch_factor_hole"], "fatigue_safety_factor": case["fatigue_safety_factor"],
-            "lateral_load_n": case["lateral_load_n"], "checks": checks, "fatigue": fatigue, "info": info, "hang_lugs": lugs}
+            "lateral_load_n": case["lateral_load_n"], "checks": checks, "fatigue": fatigue, "info": info,
+            "hang_lugs": lugs, "torso_carrier": torso}
 
 
 def render(data):
@@ -159,7 +204,8 @@ def render(data):
         "Verdrehung um die Beinachse, Sturz, Fertigungsfehler und jede Messung. Eine",
         "Auslastung unter 1 heisst nur, dass diese eine Rechnung den Querschnitt nicht",
         "ausschliesst.", "",
-        "Lastfall: %g Nm Spitzenmoment an einem Hueftantrieb, Sicherheitsfaktor %g gegen" % (
+        "E-Zeilen: Hueftstufe. K-Zeilen: Kniestufe mit demselben Moment am Knieantrieb.", "",
+        "Lastfall: %g Nm Spitzenmoment an einem Antrieb, Sicherheitsfaktor %g gegen" % (
             data["peak_torque_nm"], data["safety_factor"]),
         "die Streckgrenze, Stossfaktor %g am Anschlag. Auslastung = Spannung mal" % data["stop_impact_factor"],
         "Sicherheitsfaktor durch Streckgrenze (bei Scherung 0,58 davon).", "",
@@ -202,6 +248,13 @@ def render(data):
               "| Modul | Masse kg | Spannung MPa | Auslastung |", "| --- | --- | --- | --- |"]
     for row in data["hang_lugs"]:
         lines.append("| %s | %s | %s | %s |" % (row["module"], row["mass_kg"], row["stress_mpa"], row["utilisation"]))
+    lines += ["", "## Torso: Traegerplatte und T-Schienen", "",
+              "Getragene Masse nach [LoadCase.json](LoadCase.json) mit dynamischem Faktor: %s N, verteilt auf" % data["torso_carrier"]["load_n"],
+              "vier Schienen und zwei Gurtschlitze. Festigkeit des Drucks und der Platte sind Annahmen;",
+              "das Abziehen des Fluegels nach hinten, Kippen in der Schiene und Kriechen fehlen.", "",
+              "| ID | Teil | Nachweis | Spannung MPa | Auslastung |", "| --- | --- | --- | --- | --- |"]
+    for row in data["torso_carrier"]["rows"]:
+        lines.append("| %s | %s | %s | %s | %s |" % (row["id"], row["part"], row["check"], row["stress_mpa"], row["utilisation"]))
     return "\n".join(lines) + "\n"
 
 

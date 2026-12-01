@@ -76,11 +76,13 @@ trotzdem eine feste Achse und gleicht den Fehler nur dadurch aus, dass die
 Unterschenkelmanschette entlang der Strebe gleitet. Ob das reicht oder das
 Gelenk quer belastet wird, ist ungeprueft und der Hauptgrund, warum Stufe K
 erst nach bestandener Stufe H an den Koerper kommt (Nachweisstufe P7). Die
-Kniestufe ist in der Lastabschaetzung nicht enthalten.
+[Lastabschaetzung](LoadEstimate.md) fuehrt die Kniestufe in den K-Zeilen mit
+demselben Spitzenmoment; in Aluminium und Stahl liegen sie unter 0,5.
 
 ## Lastabschaetzung und Werkstoff
 
-`python3 tools/suit_loads.py` rechnet 16 Querschnitte und Schrauben fuer 22 Nm
+`python3 tools/suit_loads.py` rechnet 22 Querschnitte und Schrauben (Huefte und
+Knie) fuer 22 Nm
 Spitzenmoment mit Sicherheitsfaktor 3 nach, dazu die Ermuedung an den
 gebohrten Querschnitten, und schreibt
 [LoadEstimate.md](LoadEstimate.md). Eingaben sind `Parameters.scad` und
@@ -251,5 +253,5 @@ openscad --hardwarnings -D 'part="lever"' -o rig_lever.stl Design/Exo/X01TestRig
 - Drehung der Manschette um die Beinachse, Polster, Schnellverschluss.
 - Kabelweg, Halter fuer Akku, Sicherung und Not-Aus.
 - Freigang zu den Ruestungsschalen und zum Traeger T01.
-- Stufe K: Es gibt Konzeptgeometrie, aber keine Lastabschaetzung, keinen
+- Stufe K: Es gibt Konzeptgeometrie und eine Ueberschlagsrechnung, aber keinen
   Nachweis des Achsausgleichs und keine Erprobung der Knieregelung.
