@@ -206,6 +206,82 @@
         "S235": 0.66,
         "PETG gedruckt (Annahme, quer zur Schicht)": 7.74
       }
+    },
+    {
+      "id": "K01",
+      "part": "Knieplatte",
+      "check": "Biegung im Hals zur Oberschenkelstrebe",
+      "kind": "normal",
+      "bolt": false,
+      "stress_mpa": 8.6,
+      "utilisation": {
+        "EN AW-6061-T6": 0.11,
+        "S235": 0.11,
+        "PETG gedruckt (Annahme, quer zur Schicht)": 1.29
+      }
+    },
+    {
+      "id": "K02",
+      "part": "Knieplatte",
+      "check": "Lochleibung an den Halsschrauben",
+      "kind": "normal",
+      "bolt": false,
+      "stress_mpa": 8.1,
+      "utilisation": {
+        "EN AW-6061-T6": 0.1,
+        "S235": 0.1,
+        "PETG gedruckt (Annahme, quer zur Schicht)": 1.21
+      }
+    },
+    {
+      "id": "K03",
+      "part": "Unterschenkelstrebe",
+      "check": "Biegung im Langlochquerschnitt",
+      "kind": "normal",
+      "bolt": false,
+      "stress_mpa": 18.5,
+      "utilisation": {
+        "EN AW-6061-T6": 0.23,
+        "S235": 0.24,
+        "PETG gedruckt (Annahme, quer zur Schicht)": 2.77
+      }
+    },
+    {
+      "id": "K04",
+      "part": "Unterschenkelstrebe",
+      "check": "Lochleibung der gleitenden Manschettenschrauben",
+      "kind": "normal",
+      "bolt": false,
+      "stress_mpa": 17.2,
+      "utilisation": {
+        "EN AW-6061-T6": 0.21,
+        "S235": 0.22,
+        "PETG gedruckt (Annahme, quer zur Schicht)": 2.58
+      }
+    },
+    {
+      "id": "K05",
+      "part": "Knieanschlag",
+      "check": "Scherung am Fuss, mit Stossfaktor",
+      "kind": "shear",
+      "bolt": false,
+      "stress_mpa": 20.7,
+      "utilisation": {
+        "EN AW-6061-T6": 0.45,
+        "S235": 0.46,
+        "PETG gedruckt (Annahme, quer zur Schicht)": 5.35
+      }
+    },
+    {
+      "id": "K06",
+      "part": "Halsschrauben M6",
+      "check": "Scherung je Schraube",
+      "kind": "shear",
+      "bolt": true,
+      "stress_mpa": 43.8,
+      "utilisation": {
+        "Schraube 8.8": 0.35
+      }
     }
   ],
   "fatigue": [
@@ -335,5 +411,38 @@
       "stress_mpa": 0.45,
       "utilisation": 0.09
     }
-  ]
+  ],
+  "torso_carrier": {
+    "load_n": 397.2,
+    "rows": [
+      {
+        "id": "T01",
+        "part": "T-Schiene",
+        "check": "Scherung im Steg unter dem Schuh",
+        "stress_mpa": 0.41,
+        "utilisation": 0.14
+      },
+      {
+        "id": "T02",
+        "part": "T-Schiene",
+        "check": "Flaechenpressung Schuh auf Schienenkopf",
+        "stress_mpa": 0.62,
+        "utilisation": 0.12
+      },
+      {
+        "id": "T03",
+        "part": "Schienenschrauben",
+        "check": "Scherung je Schraube M3",
+        "stress_mpa": 9.87,
+        "utilisation": 0.08
+      },
+      {
+        "id": "T04",
+        "part": "Traegerplatte",
+        "check": "Flaechenpressung im Gurtschlitz",
+        "stress_mpa": 1.99,
+        "utilisation": 0.2
+      }
+    ]
+  }
 }

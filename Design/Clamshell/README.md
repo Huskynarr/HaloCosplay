@@ -137,10 +137,14 @@ einen 3-mm-Stift verbunden; die Tuer faehrt mit dem Fluegel aus.
 
 Nicht modelliert: das Gurtzeug, eine Rastung der Fluegel in den Endlagen, ein
 Offenhalter der Tueren, Schulterhauben (in der Vorschau als grauer
-Platzhalter), Kragen und Servicepod. Die Traegerplatte ist nicht bemessen:
-Sie traegt ueber die Schienen den ganzen Torso und ueber dessen Laschen Arm-
-und Beinmodule, und ob gedruckte T-Schienen das halten, zeigt erst eine
-Belastungsprobe.
+Platzhalter), Kragen und Servicepod. Die Traegerplatte traegt ueber die
+Schienen den ganzen Torso und ueber dessen Laschen Arm- und Beinmodule. Eine
+[Ueberschlagsrechnung](../Exo/LoadEstimate.md#torso-traegerplatte-und-t-schienen)
+fuer 13,5 kg getragene Masse mit dynamischem Faktor 3 kommt an Schienensteg,
+Schienenkopf, Schrauben und Gurtschlitz auf hoechstens ein Fuenftel der
+angenommenen Festigkeit. Nicht gerechnet sind das Abziehen des Fluegels nach
+hinten, Kippen in der Schiene und Kriechen; ob gedruckte T-Schienen halten,
+zeigt erst eine Belastungsprobe.
 
 ### Helm (M6)
 

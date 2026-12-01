@@ -11,7 +11,9 @@ Verdrehung um die Beinachse, Sturz, Fertigungsfehler und jede Messung. Eine
 Auslastung unter 1 heisst nur, dass diese eine Rechnung den Querschnitt nicht
 ausschliesst.
 
-Lastfall: 22 Nm Spitzenmoment an einem Hueftantrieb, Sicherheitsfaktor 3 gegen
+E-Zeilen: Hueftstufe. K-Zeilen: Kniestufe mit demselben Moment am Knieantrieb.
+
+Lastfall: 22 Nm Spitzenmoment an einem Antrieb, Sicherheitsfaktor 3 gegen
 die Streckgrenze, Stossfaktor 2 am Anschlag. Auslastung = Spannung mal
 Sicherheitsfaktor durch Streckgrenze (bei Scherung 0,58 davon).
 
@@ -30,6 +32,11 @@ Sicherheitsfaktor durch Streckgrenze (bei Scherung 0,58 davon).
 | E13 | Rueckenrohr | Torsion, duennwandig | 7.0 | 0.15 | 0.15 | **1.81** |
 | E15 | Strebe | Biegung flach durch Querkraft an der Manschette | 51.6 | 0.65 | 0.66 | **7.74** |
 | E16 | Abtriebsarm | Biegung flach durch Querkraft an der Manschette | 51.6 | 0.65 | 0.66 | **7.74** |
+| K01 | Knieplatte | Biegung im Hals zur Oberschenkelstrebe | 8.6 | 0.11 | 0.11 | **1.29** |
+| K02 | Knieplatte | Lochleibung an den Halsschrauben | 8.1 | 0.1 | 0.1 | **1.21** |
+| K03 | Unterschenkelstrebe | Biegung im Langlochquerschnitt | 18.5 | 0.23 | 0.24 | **2.77** |
+| K04 | Unterschenkelstrebe | Lochleibung der gleitenden Manschettenschrauben | 17.2 | 0.21 | 0.22 | **2.58** |
+| K05 | Knieanschlag | Scherung am Fuss, mit Stossfaktor | 20.7 | 0.45 | 0.46 | **5.35** |
 
 ## Schrauben (Festigkeitsklasse 8.8)
 
@@ -40,6 +47,7 @@ Sicherheitsfaktor durch Streckgrenze (bei Scherung 0,58 davon).
 | E07 | Strebenschrauben M6 | Scherung je Schraube, Kraeftepaar im Lochraster | 43.8 | 0.35 |
 | E11 | Gelenkbolzen M8 | Scherung je Gabelohr | 15.8 | 0.13 |
 | E14 | Schrauben Rohreinsatz M6 | Scherung je Schraube | 60.5 | 0.49 |
+| K06 | Halsschrauben M6 | Scherung je Schraube | 43.8 | 0.35 |
 
 Fett: Auslastung ueber 1, der Querschnitt reicht in dieser Rechnung nicht.
 E15 und E16 gelten fuer 50 N Querkraft an der Manschette bei blockiertem Abspreizgelenk;
@@ -86,3 +94,16 @@ Drucks quer zur Schicht. Kriechen, Schlag und Schichtlage sind nicht erfasst.
 | --- | --- | --- | --- |
 | Beinmodul | 3.0 | 1.23 | 0.25 |
 | Armmodul | 1.1 | 0.45 | 0.09 |
+
+## Torso: Traegerplatte und T-Schienen
+
+Getragene Masse nach [LoadCase.json](LoadCase.json) mit dynamischem Faktor: 397.2 N, verteilt auf
+vier Schienen und zwei Gurtschlitze. Festigkeit des Drucks und der Platte sind Annahmen;
+das Abziehen des Fluegels nach hinten, Kippen in der Schiene und Kriechen fehlen.
+
+| ID | Teil | Nachweis | Spannung MPa | Auslastung |
+| --- | --- | --- | --- | --- |
+| T01 | T-Schiene | Scherung im Steg unter dem Schuh | 0.41 | 0.14 |
+| T02 | T-Schiene | Flaechenpressung Schuh auf Schienenkopf | 0.62 | 0.12 |
+| T03 | Schienenschrauben | Scherung je Schraube M3 | 9.87 | 0.08 |
+| T04 | Traegerplatte | Flaechenpressung im Gurtschlitz | 1.99 | 0.2 |

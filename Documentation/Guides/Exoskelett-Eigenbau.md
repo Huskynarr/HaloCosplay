@@ -330,7 +330,7 @@ entscheidet der jeweilige Veranstalter ([Convention-Regeln](Convention-Regeln.md
 - Mechanik: Fuer Stufe H gibt es eine [Konzeptgeometrie](../../Design/Exo/README.md).
   Offen sind der Festigkeitsnachweis (bisher nur Ueberschlagsrechnung),
   Belastungsprobe, Abstuetzung am Becken, Lagerung des Abspreizgelenks, Polster
-  sowie fuer Stufe K der Nachweis des Achsausgleichs und die Lastabschaetzung.
+  sowie fuer Stufe K der Nachweis des Achsausgleichs.
 - Akku, Sicherung, Leitungen und Not-Aus-Schaltung auslegen.
 - Verhalten der Antriebe ohne Kommandos klaeren (P1).
 - Verzoegerung und Verstaerkung am Menschen einstellen; die Standardwerte sind
