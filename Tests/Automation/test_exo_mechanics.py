@@ -37,6 +37,18 @@ class ExoMechanicsTests(unittest.TestCase):
         self.assertLessEqual(self.scad["stop_extension_deg"], fault_extension + 10)
         self.assertLessEqual(self.scad["stop_flexion_deg"], fault_flexion + 10)
 
+    def test_knee_stops_follow_the_tighter_knee_limits(self):
+        margin = core_value(self.core, "kneeRangeMarginDeg")
+        self.assertLess(margin, core_value(self.core, "rangeMarginDeg"))
+        fault_extension = -core_value(self.core, "kneeMinDeg") + margin
+        fault_flexion = core_value(self.core, "kneeMaxDeg") + margin
+        # Hyperextension: the controller trips within a few degrees and the stop follows closely.
+        self.assertLessEqual(fault_extension, 3)
+        self.assertGreaterEqual(self.scad["knee_stop_extension_deg"], fault_extension + 2)
+        self.assertLessEqual(self.scad["knee_stop_extension_deg"], fault_extension + 3)
+        self.assertGreaterEqual(self.scad["knee_stop_flexion_deg"], fault_flexion + 2)
+        self.assertLessEqual(self.scad["knee_stop_flexion_deg"], fault_flexion + 10)
+
     def test_readme_quotes_the_current_limits(self):
         readme = (ROOT / "Design/Exo/README.md").read_text(encoding="ascii")
         margin = core_value(self.core, "rangeMarginDeg")

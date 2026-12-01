@@ -49,9 +49,10 @@ def estimate(p, case):
                        "stress_mpa": round(stress, 1)})
 
     w, t_arm, t_bar, d = p["bar_w_mm"], p["arm_t_mm"], p["bar_t_mm"], p["joint_bolt_d_mm"]
+    t_strut = p["strut_t_mm"]
     add("E01", "Abtriebsarm", "Biegung am Nabenrand", 6 * torque / (t_arm * w ** 2))
     add("E02", "Abtriebsarm", "Biegung im Lochquerschnitt", torque * (w / 2) / (t_arm * (w ** 3 - d ** 3) / 12))
-    add("E03", "Strebe", "Biegung im Lochquerschnitt", torque * (w / 2) / (t_bar * (w ** 3 - d ** 3) / 12))
+    add("E03", "Strebe", "Biegung im Lochquerschnitt", torque * (w / 2) / (t_strut * (w ** 3 - d ** 3) / 12))
 
     r_in, r_out = stop_geometry(p)
     stop_force = torque * case["stop_impact_factor"] / r_in
@@ -64,7 +65,7 @@ def estimate(p, case):
     add("E06", "Gehaeuseschrauben M3", "Scherung je Schraube", housing_force / bolts["M3"], "shear", True)
     joint_force = torque / p["hole_pitch_mm"]
     add("E07", "Strebenschrauben M6", "Scherung je Schraube, Kraeftepaar im Lochraster", joint_force / bolts["M6"], "shear", True)
-    add("E08", "Strebe", "Lochleibung an den Strebenschrauben", joint_force / (d * t_bar))
+    add("E08", "Strebe", "Lochleibung an den Strebenschrauben", joint_force / (d * t_strut))
 
     block = p["hinge_block_mm"]
     add("E09", "Motorplatte", "Biegung im Hals unter dem Gelenkblock", 6 * torque / (p["plate_t_mm"] * block[1] ** 2))
@@ -79,6 +80,12 @@ def estimate(p, case):
     insert_arm = math.sqrt(2) * (outer - 2 * wall - 0.4) / 2
     add("E14", "Schrauben Rohreinsatz M6", "Scherung je Schraube", torque / insert_arm / bolts["M6"], "shear", True)
 
+    # Sideways force at the cuff with the abduction joint blocked or at its end: the free
+    # joint normally lets the leg unit swing, so this is a boundary case.
+    side = case["lateral_load_n"] * p["hip_to_cuff_mm"]
+    add("E15", "Strebe", "Biegung flach durch Querkraft an der Manschette", 6 * side / (w * t_strut ** 2))
+    add("E16", "Abtriebsarm", "Biegung flach durch Querkraft an der Manschette", 6 * side / (w * t_arm ** 2))
+
     length = p["pelvis_clear_width_mm"]
     tube_j = mid ** 3 * wall
     flat_j = p["frame_bar_h_mm"] * t_bar ** 3 / 3
@@ -91,10 +98,10 @@ def estimate(p, case):
         info.append({"id": "I02", "material": name,
                      "text": "Zum Vergleich: Flachstab gleicher Hoehe statt Rohr, Grad", "value": twist(flat_j)})
         info.append({"id": "I03", "material": name, "text": "Durchbiegung der Strebe an der Manschette in Bewegungsrichtung, mm",
-                     "value": round(cuff_force * lever ** 3 / (3 * material["e_mpa"] * t_bar * w ** 3 / 12), 2)})
+                     "value": round(cuff_force * lever ** 3 / (3 * material["e_mpa"] * t_strut * w ** 3 / 12), 2)})
         info.append({"id": "I04", "material": name,
                      "text": "Seitliche Auslenkung der Strebe an der Manschette je %g N Querkraft, mm" % case["lateral_test_force_n"],
-                     "value": round(case["lateral_test_force_n"] * lever ** 3 / (3 * material["e_mpa"] * w * t_bar ** 3 / 12), 1)})
+                     "value": round(case["lateral_test_force_n"] * lever ** 3 / (3 * material["e_mpa"] * w * t_strut ** 3 / 12), 1)})
     info.append({"id": "I05", "material": None, "text": "Kraft der Manschette am Oberschenkel bei Spitzenmoment, N",
                  "value": round(cuff_force, 1)})
     info.append({"id": "I06", "material": None, "text": "Mittlerer Druck unter der Manschette bei Spitzenmoment, kPa",
@@ -110,21 +117,33 @@ def estimate(p, case):
         else:
             check["utilisation"] = {name: round(check["stress_mpa"] * factor / (shear * material["yield_mpa"]), 2)
                                     for name, material in case["materials"].items()}
+    # Fatigue: stress amplitude at the working torque in the drilled sections, raised by a
+    # notch factor for the hole, against an assumed endurance limit.
+    working = case["working_torque_nm"] / case["peak_torque_nm"]
+    fatigue = []
+    for check_id in ("E02", "E03"):
+        source = next(check for check in checks if check["id"] == check_id)
+        amplitude = source["stress_mpa"] * working * case["notch_factor_hole"]
+        fatigue.append({"id": "F" + check_id[1:], "part": source["part"], "amplitude_mpa": round(amplitude, 1),
+                        "utilisation": {name: round(amplitude * case["fatigue_safety_factor"] / material["endurance_mpa"], 2)
+                                        for name, material in case["materials"].items()}})
     lugs = case["hang_lugs"]
     area = lugs["net_width_mm"] * lugs["thickness_mm"]
     lug_rows = [{"module": name, "mass_kg": mass,
                  "stress_mpa": round(mass * GRAVITY * lugs["dynamic_factor"] / area, 2),
                  "utilisation": round(mass * GRAVITY * lugs["dynamic_factor"] / area * factor / lugs["print_strength_mpa"], 2)}
                 for name, mass in lugs["modules"].items()]
-    return checks, info, lug_rows
+    return checks, info, lug_rows, fatigue
 
 
 def report():
     case = json.loads(LOAD_CASE.read_text(encoding="utf-8"))
-    checks, info, lugs = estimate(scad_parameters(PARAMETERS.read_text(encoding="ascii")), case)
+    checks, info, lugs, fatigue = estimate(scad_parameters(PARAMETERS.read_text(encoding="ascii")), case)
     return {"schema_version": 1, "status": "ROUGH_ESTIMATE_NOT_A_STRENGTH_APPROVAL",
             "peak_torque_nm": case["peak_torque_nm"], "safety_factor": case["safety_factor"],
-            "stop_impact_factor": case["stop_impact_factor"], "checks": checks, "info": info, "hang_lugs": lugs}
+            "stop_impact_factor": case["stop_impact_factor"], "working_torque_nm": case["working_torque_nm"],
+            "notch_factor_hole": case["notch_factor_hole"], "fatigue_safety_factor": case["fatigue_safety_factor"],
+            "lateral_load_n": case["lateral_load_n"], "checks": checks, "fatigue": fatigue, "info": info, "hang_lugs": lugs}
 
 
 def render(data):
@@ -134,10 +153,12 @@ def render(data):
         "**Erzeugt von `tools/suit_loads.py`; nicht von Hand aendern.** Eingaben:",
         "[Parameters.scad](Parameters.scad) und [LoadCase.json](LoadCase.json).", "",
         "Status: `ROUGH_ESTIMATE_NOT_A_STRENGTH_APPROVAL`. Balken- und Schraubenformeln am",
-        "Nennquerschnitt mit angenommenen Werkstoffwerten. Nicht enthalten: Ermuedung,",
-        "Kerbwirkung, Schweiss- und Klebestellen, Knicken und Beulen, Lasten quer zur",
-        "Bewegungsebene, Sturz, Fertigungsfehler und jede Messung. Eine Auslastung unter 1",
-        "heisst nur, dass diese eine Rechnung den Querschnitt nicht ausschliesst.", "",
+        "Nennquerschnitt mit angenommenen Werkstoffwerten. Kerbwirkung und Ermuedung sind",
+        "nur an den gebohrten Querschnitten mit pauschalen Faktoren erfasst, Querlast nur als",
+        "ein Grenzfall. Nicht enthalten: Schweiss- und Klebestellen, Knicken und Beulen,",
+        "Verdrehung um die Beinachse, Sturz, Fertigungsfehler und jede Messung. Eine",
+        "Auslastung unter 1 heisst nur, dass diese eine Rechnung den Querschnitt nicht",
+        "ausschliesst.", "",
         "Lastfall: %g Nm Spitzenmoment an einem Hueftantrieb, Sicherheitsfaktor %g gegen" % (
             data["peak_torque_nm"], data["safety_factor"]),
         "die Streckgrenze, Stossfaktor %g am Anschlag. Auslastung = Spannung mal" % data["stop_impact_factor"],
@@ -157,7 +178,20 @@ def render(data):
             cells = " | ".join(("**%s**" % util[n]) if util[n] > 1 else str(util[n]) for n in names)
             lines.append("| %s | %s | %s | %s | %s |" % (check["id"], check["part"], check["check"], check["stress_mpa"], cells))
     lines += bolt_lines
-    lines += ["", "Fett: Auslastung ueber 1, der Querschnitt reicht in dieser Rechnung nicht.", "",
+    lines += ["", "Fett: Auslastung ueber 1, der Querschnitt reicht in dieser Rechnung nicht.",
+              "E15 und E16 gelten fuer %g N Querkraft an der Manschette bei blockiertem Abspreizgelenk;" % data["lateral_load_n"],
+              "im Normalfall weicht das freie Gelenk dieser Kraft aus.", "",
+              "## Ermuedung an den gebohrten Querschnitten", "",
+              "Spannungsamplitude bei %g Nm Arbeitsmoment mal Kerbfaktor %g, Sicherheitsfaktor %g gegen" % (
+                  data["working_torque_nm"], data["notch_factor_hole"], data["fatigue_safety_factor"]),
+              "eine angenommene Dauerfestigkeit. Aluminium hat keine echte Dauerfestigkeit; der Wert",
+              "ist ein Handbuchwert fuer sehr hohe Lastspielzahlen.", "",
+              "| ID | Teil | Amplitude MPa | " + " | ".join(names) + " |",
+              "| --- | --- | --- | " + " | ".join("---" for _ in names) + " |"]
+    for row in data["fatigue"]:
+        cells = " | ".join(("**%s**" % row["utilisation"][n]) if row["utilisation"][n] > 1 else str(row["utilisation"][n]) for n in names)
+        lines.append("| %s | %s | %s | %s |" % (row["id"], row["part"], row["amplitude_mpa"], cells))
+    lines += ["",
               "## Verformung und Kraefte", "", "| ID | Groesse | Werkstoff | Wert |", "| --- | --- | --- | --- |"]
     for row in data["info"]:
         lines.append("| %s | %s | %s | %s |" % (row["id"], row["text"], row["material"] or "-", row["value"]))
@@ -191,7 +225,8 @@ def main(argv=None):
     for path, text in outputs.items():
         path.write_text(text, encoding="utf-8")
     worst = max((value, check["id"]) for check in data["checks"] for value in check["utilisation"].values())
-    print("%d Nachweise, hoechste Auslastung %s (%s)" % (len(data["checks"]), worst[0], worst[1]))
+    metal = max(value for check in data["checks"] for name, value in check["utilisation"].items() if not name.startswith("PETG"))
+    print("%d Nachweise, hoechste Auslastung %s (%s), in Metall und Schrauben %s" % (len(data["checks"]), worst[0], worst[1], metal))
     return 0
 
 

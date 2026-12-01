@@ -256,6 +256,15 @@ int main() {
     for (int i = 0; i < 100; i++) tick(c, 0, 0, 60, 60);
     CHECK(c.torqueNm(KNEE_R) == 0);
 
+    Controller hyper = ready(true);                                   // Knie: enge Grenze gegen Ueberstreckung
+    for (int i = 0; i < 20; i++) tick(hyper, 0, 0, -0.1f * i, 0);
+    CHECK(hyper.fault() == FAULT_NONE);                               // -1,9 Grad: noch erlaubt
+    for (int i = 20; i <= 45; i++) tick(hyper, 0, 0, -0.1f * i, 0);
+    CHECK(hyper.fault() == FAULT_RANGE);                              // unter -3 Grad: Stoerung
+    Controller hipOnly = ready(true);
+    for (int i = 0; i <= 45; i++) tick(hipOnly, -0.1f * i, 0);
+    CHECK(hipOnly.fault() == FAULT_NONE);                             // Huefte hat bei -4,5 Grad Reserve
+
     Controller k = ready(true);                                       // Knie ohne Rueckmeldung
     for (int i = 0; i < 6; i++) {
       now_ms += 10;

@@ -42,9 +42,10 @@ struct Config {
   float slewNmPerS = 20.0f;      // maximale Momentenaenderung
   float rampInS = 2.0f;          // Einblenden nach dem Einschalten der Unterstuetzung
   float hipMinDeg = -25.0f, hipMaxDeg = 100.0f;
-  float kneeMinDeg = -2.0f, kneeMaxDeg = 110.0f;
+  float kneeMinDeg = 0.0f, kneeMaxDeg = 110.0f;
   float softZoneDeg = 10.0f;     // Moment in Richtung Anschlag laeuft hier auf null aus
-  float rangeMarginDeg = 8.0f;   // weiter ausserhalb: Stoerung
+  float rangeMarginDeg = 8.0f;   // Huefte: weiter ausserhalb Stoerung
+  float kneeRangeMarginDeg = 3.0f;  // Knie enger: Ueberstreckung ist schon bei wenigen Grad kritisch
   float maxSpeedDegS = 500.0f;
   uint32_t feedbackTimeoutMs = 50;
   int8_t maxDriverTempC = 70;
@@ -156,7 +157,7 @@ class Controller {
       if (d.tempC > cfg.maxDriverTempC) return trip(FAULT_OVERTEMP);
       if (!calibrated_) continue;
       if (fabsf(d.speedDegS) > cfg.maxSpeedDegS) return trip(FAULT_OVERSPEED);
-      if (d.angleDeg < minDeg(i) - cfg.rangeMarginDeg || d.angleDeg > maxDeg(i) + cfg.rangeMarginDeg)
+      if (d.angleDeg < minDeg(i) - marginDeg(i) || d.angleDeg > maxDeg(i) + marginDeg(i))
         return trip(FAULT_RANGE);
     }
 
@@ -202,6 +203,7 @@ class Controller {
 
   float minDeg(uint8_t j) const { return j < KNEE_R ? cfg.hipMinDeg : cfg.kneeMinDeg; }
   float maxDeg(uint8_t j) const { return j < KNEE_R ? cfg.hipMaxDeg : cfg.kneeMaxDeg; }
+  float marginDeg(uint8_t j) const { return j < KNEE_R ? cfg.rangeMarginDeg : cfg.kneeRangeMarginDeg; }
 
   void zeroAll() {
     for (uint8_t i = 0; i < JOINT_COUNT; i++) j_[i].torqueNm = 0;

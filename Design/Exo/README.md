@@ -25,7 +25,7 @@ bis P3 durchlaufen ist.
 | `strut` | X01-O | Flachstab mit Lochreihe im Raster 25 mm |
 | `cuff` | X01-O | Halbring hinter dem Oberschenkel mit zwei Gurtschlitzen; der Gurt schliesst vorn |
 
-Reihenfolge von innen nach aussen: Abtriebsarm, 4 mm Luft fuer die
+Reihenfolge von innen nach aussen: Strebe, Abtriebsarm, 4 mm Luft fuer die
 Schraubenkoepfe, Motorplatte, Antrieb. Der Antrieb liegt damit ganz aussen;
 sein Abtrieb zeigt zum Koerper.
 
@@ -52,34 +52,59 @@ Spitzenmoment rund 790 N, bei der Softwaregrenze von 9 Nm rund 320 N
 (Moment geteilt durch Radius, ohne Stoss). Die Bloecke im Modell sind
 Platzhalter fuer diese Stelle, keine bemessenen Anschlaege.
 
-**Stufe K.** `show_stage_k=true` blendet in der Vorschau einen Antrieb am Knie
-ein. Kniemodul, Unterschenkelstrebe und der Ausgleich der wandernden Knieachse
-sind nicht konstruiert.
+**Stufe K (Knie).** `show_stage_k=true` zeigt die Kniestufe als Konzept:
+
+| Teil (`part`) | ID | Aufgabe |
+| --- | --- | --- |
+| `knee_plate` | X01-K | Ring am Antriebsgehaeuse mit Hals zur Oberschenkelstrebe (zwei Bohrungen im Lochraster) und beiden Knieanschlaegen |
+| `shank_strut` | X01-U | Unterschenkelstrebe: oben zwei Bohrungen fuer den Abtriebsarm, unten ein Langloch |
+| `shank_cuff` | X01-U | Manschette, die im Langloch 30 mm entlang der Strebe gleitet |
+
+Der Abtriebsarm ist derselbe wie an der Huefte. Die Oberschenkelstrebe wird
+mit `show_stage_k=true` bis zum Knie verlaengert. Weil die Knieplatte im
+Lochraster haengt, liegt die Knieachse bis zu 12,5 mm neben dem gemessenen
+Wert; fuer eine genaue Lage das Raster verkleinern oder die Strebe passend
+bohren.
+
+Die Knieanschlaege liegen bei 5 Grad Ueberstreckung und 118 Grad Beugung. Die
+Steuerung hat dafuer eine eigene, engere Kniegrenze bekommen: Stoerung unter
+-3 Grad und ueber 113 Grad (vorher -10 und 118). Ein Test haelt beide
+zusammen.
+
+Das Knie ist kein Scharnier: Seine Achse wandert beim Beugen. Das Modell hat
+trotzdem eine feste Achse und gleicht den Fehler nur dadurch aus, dass die
+Unterschenkelmanschette entlang der Strebe gleitet. Ob das reicht oder das
+Gelenk quer belastet wird, ist ungeprueft und der Hauptgrund, warum Stufe K
+erst nach bestandener Stufe H an den Koerper kommt (Nachweisstufe P7). Die
+Kniestufe ist in der Lastabschaetzung nicht enthalten.
 
 ## Lastabschaetzung und Werkstoff
 
-`python3 tools/suit_loads.py` rechnet 14 Querschnitte und Schrauben fuer 22 Nm
-Spitzenmoment mit Sicherheitsfaktor 3 nach und schreibt
+`python3 tools/suit_loads.py` rechnet 16 Querschnitte und Schrauben fuer 22 Nm
+Spitzenmoment mit Sicherheitsfaktor 3 nach, dazu die Ermuedung an den
+gebohrten Querschnitten, und schreibt
 [LoadEstimate.md](LoadEstimate.md). Eingaben sind `Parameters.scad` und
 [LoadCase.json](LoadCase.json); nach jeder Aenderung dort neu ausfuehren
 (`--check` meldet veraltete Ausgaben).
 
 Ergebnis mit den Standardwerten:
 
-- **Aluminium EN AW-6061-T6 und Stahl S235:** alle Querschnitte unter 0,5
-  Auslastung, die Schrauben unter 0,5. Am hoechsten liegen der Anschlagblock
-  (mit Stossfaktor 2) und die Schrauben des Rohreinsatzes.
-- **Gedrucktes PETG:** jeder tragende Querschnitt ueber 1, bis 5,4 am Anschlag.
+- **Aluminium EN AW-6061-T6 und Stahl S235:** alle Querschnitte und Schrauben
+  unter 0,7 Auslastung. Am hoechsten liegt der Grenzfall Querkraft (50 N an
+  der Manschette bei blockiertem Abspreizgelenk); dafuer sind Abtriebsarm und
+  Strebe 8 statt 5 bis 6 mm dick. Ermuedung an den Bohrungen bei 9 Nm
+  Arbeitsmoment mit Kerbfaktor 3: Auslastung 0,5 in Aluminium.
+- **Gedrucktes PETG:** jeder tragende Querschnitt ueber 1, bis 7,7 im Grenzfall
+  Querkraft.
   Motorplatte, Abtriebsarm, Strebe, Seitenarm, Rohr und Einsatz sind deshalb
   Metallteile. Gedruckt werden nur Manschettenpolster, Abdeckungen und die
   Steuerbox.
-- Die Strebe ist seitlich weich: 10 N Querkraft an der Manschette lenken sie
-  in Aluminium rund 6 mm aus. Das gleicht kleine Fehler der Achslage aus,
-  fuehrt das Bein aber seitlich kaum.
+- Die Strebe gibt seitlich nach: 10 N Querkraft an der Manschette lenken sie
+  in Aluminium rund 1,4 mm aus.
 
 Das ist eine Ueberschlagsrechnung am Nennquerschnitt mit Handbuchwerten, keine
-Festigkeitsfreigabe. Ermuedung, Kerben, Lasten quer zur Bewegungsebene und ein
-Sturz sind nicht erfasst. Vor dem ersten Einsatz am Koerper stehen eine
+Festigkeitsfreigabe. Kerben und Ermuedung sind nur pauschal erfasst, Querlast
+nur als ein Grenzfall; Verdrehung um die Beinachse und ein Sturz fehlen. Vor dem ersten Einsatz am Koerper stehen eine
 Belastungsprobe am Pruefstand und die Pruefung durch jemanden, der Tragwerke
 auslegt.
 
@@ -211,12 +236,13 @@ openscad --hardwarnings -D 'part="lever"' -o rig_lever.stl Design/Exo/X01TestRig
 | side | l, r | Spiegelt Motorplatte, Abtriebsarm und Manschette |
 | hip_flex_deg | -36 bis 112 | Beugung in der Gesamtansicht, begrenzt durch die Anschlaege |
 | abduction_deg | 0 bis 30 | Abspreizen in der Gesamtansicht |
-| show_stage_k | true, false | Platzhalter fuer den Knieantrieb |
+| show_stage_k | true, false | Kniestufe einblenden; verlaengert die Oberschenkelstrebe |
+| knee_flex_deg | -5 bis 118 | Kniebeugung in der Gesamtansicht, begrenzt durch die Knieanschlaege |
 
 ## Was fehlt
 
-- Festigkeit: Es gibt eine Ueberschlagsrechnung, keinen Nachweis. Ermuedung,
-  Kerben, Querlasten und die Belastungsprobe fehlen.
+- Festigkeit: Es gibt eine Ueberschlagsrechnung, keinen Nachweis. Die
+  Belastungsprobe und die Pruefung durch eine fachkundige Person fehlen.
 - Lagerung und Sicherung des Abspreizgelenks, Schraubensicherung, Passung der
   Zentrierung.
 - Abstuetzung des Gegenmoments am Becken: Der Rahmen haengt an zwei
@@ -225,7 +251,5 @@ openscad --hardwarnings -D 'part="lever"' -o rig_lever.stl Design/Exo/X01TestRig
 - Drehung der Manschette um die Beinachse, Polster, Schnellverschluss.
 - Kabelweg, Halter fuer Akku, Sicherung und Not-Aus.
 - Freigang zu den Ruestungsschalen und zum Traeger T01.
-- Stufe K vollstaendig. Sie ist bewusst nicht vorgezeichnet: Am Knie muss der
-  Anschlag gegen Ueberstreckung enger sitzen als die heutige Stoergrenze der
-  Steuerung (-10 Grad), und die wandernde Achse braucht einen Ausgleich. Beides
-  wird erst festgelegt, wenn Stufe H am Pruefstand und am Koerper gelaufen ist.
+- Stufe K: Es gibt Konzeptgeometrie, aber keine Lastabschaetzung, keinen
+  Nachweis des Achsausgleichs und keine Erprobung der Knieregelung.

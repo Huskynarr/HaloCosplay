@@ -62,7 +62,7 @@ Beinmodule und wird nicht einzeln geoeffnet.
 | Datei | Modul | Inhalt | Verschlussflaechen |
 | --- | --- | --- | --- |
 | `LegModule.scad` | M1, M2 | Oberschenkel, Kniepad, Schienbein, Schuhcover | 2, dazu der Fersengurt |
-| `TorsoModule.scad` | M3 | Zwei Rueckenfluegel, zwei Fronttueren, geteilter Guertel, vier Aufnahmen | 3 |
+| `TorsoModule.scad` | M3 | Traegerplatte, vier T-Schienen, zwei Rueckenfluegel, zwei Fronttueren, geteilter Guertel, vier Aufnahmen | 3 |
 | `ArmModule.scad` | M4, M5 | Oberarm, Unterarm | 2 |
 | `HelmetModule.scad` | M6 | Vordere Schale, hintere Schale | 1 |
 
@@ -77,7 +77,7 @@ openscad --hardwarnings -D 'piece="rear"' -o helmet_rear.stl HelmetModule.scad
 | --- | --- |
 | ArmModule | side=l/r; open_fraction=0..1; elbow_flex_deg=0..150; piece=assembly/rear/front; segment=both/upperarm/forearm |
 | LegModule | side=l/r; open_fraction=0..1; knee_flex_deg=0..150; piece=assembly/rear/front; segment=all/thigh/shin/kneepad/shoe |
-| TorsoModule | side=l/r; open_fraction=0..1; piece=assembly/rear/door/belt_rear/belt_door |
+| TorsoModule | side=l/r; open_fraction=0..1; piece=assembly/rear/door/belt_rear/belt_door/rail/carrier |
 | HelmetModule | hinge_side=l/r; open_fraction=0..1; piece=assembly/front/rear |
 
 `assembly` ist eine Bewegungsansicht. Zum Drucken ein einzelnes Teil waehlen.
@@ -122,15 +122,32 @@ Laschen oben an den Rueckenfluegeln nehmen die Armmodule auf, zwei unten am
 Guertel die Beinmodule. Drei Verschlussflaechen liegen an der vorderen
 Mittelfuge: zwei an den Tueren, eine am Guertel.
 
-Nicht modelliert: der Traeger im Ruecken, die Fuehrung der Fluegel, Scharniere,
-Schulterhauben (in der Vorschau als grauer Platzhalter), Kragen und Servicepod.
-Ohne Traeger haelt die Huelle nichts zusammen; sie zeigt nur Teilung und
-Schnittstellen.
+**Traeger und Schienen.** Hinter dem Ruecken liegt eine Traegerplatte
+(`piece="carrier"`, mit den Demo-Werten 393 x 344 x 4 mm). Sie ist groesser als
+der Bauraum und wird aus Plattenmaterial geschnitten, nicht gedruckt. Auf ihr
+sitzen vier gedruckte T-Schienen (`piece="rail"`), je zwei Schrauben von der
+Platte her. Jeder Rueckenfluegel traegt innen zwei Schuhe mit T-Nut und laeuft
+damit auf zwei Schienen; ein Block am aeusseren Schienenende haelt den Fluegel
+5 mm hinter dem vollen Weg auf. Vier Schlitze in der Platte nehmen
+Schultergurte und Hueftgurt auf.
+
+**Scharniere.** Tuer und Rueckenfluegel sowie die beiden Guertelhaelften je
+Seite sind an der geraden Seitenflaeche durch abwechselnde Scharnieraugen und
+einen 3-mm-Stift verbunden; die Tuer faehrt mit dem Fluegel aus.
+
+Nicht modelliert: das Gurtzeug, eine Rastung der Fluegel in den Endlagen, ein
+Offenhalter der Tueren, Schulterhauben (in der Vorschau als grauer
+Platzhalter), Kragen und Servicepod. Die Traegerplatte ist nicht bemessen:
+Sie traegt ueber die Schienen den ganzen Torso und ueber dessen Laschen Arm-
+und Beinmodule, und ob gedruckte T-Schienen das halten, zeigt erst eine
+Belastungsprobe.
 
 ### Helm (M6)
 
 Ein unten flach abgeschnittenes Ellipsoid aus Breite, Tiefe und Hoehe des
-Profils. Die hintere Schale schwenkt um eine seitliche virtuelle Achse, der
+Profils. Die hintere Schale schwenkt an drei Scharnieraugen um einen seitlichen
+3-mm-Stift (mittleres Auge an der hinteren, die beiden aeusseren an der
+vorderen Schale; sie sitzen auf Hoehe der groessten Breite), der
 einzige Verschluss sitzt auf der Gegenseite unten und ist mit der Hand dieser
 Seite erreichbar. `hinge_side` legt die Seite fest. Die Halsoeffnung ist mit
 den Demo-Werten innen etwa 110 x 132 mm gross und damit kleiner als ein Kopf;
@@ -150,9 +167,8 @@ bis 110 Grad keine Durchdringung der Haelften.
 
 Gedruckt ist davon nichts. Offen sind das Spiel am eigenen Drucker, die
 Sicherung des Stifts, die Haltbarkeit der Augen quer zur Schicht und ein
-Offenhalter. Torso und Helm drehen weiter um virtuelle Achsen: Am Torso
-fehlt der Traeger, an dem Fluegel und Tueren laufen, am Helm folgt die Fuge
-einer gekruemmten Flaeche.
+Offenhalter. Torso und Helm haben Scharnieraugen gleicher Bauart; sie sind in
+den Abschnitten dort beschrieben.
 
 ### Teilung zu langer Teile
 
@@ -235,10 +251,10 @@ python3 tools/suit_clamshell.py --profile Design/Parametric/Profiles/Demo.json -
 
 Bauraum und Dichte sind Eingaben. Die Voreinstellung (325 x 320 x 325 mm,
 1,24 g/cm3 fuer PLA) ist eine Annahme; den nutzbaren Bauraum am eigenen Drucker
-pruefen. Mit den Demo-Werten passen 22 von 30 Teilen. Zu lang sind die
+pruefen. Mit den Demo-Werten passen 26 von 34 Teilen. Zu lang sind die
 vorderen Oberschenkel- und Schienbeinhaelften sowie Tueren und Rueckenfluegel
 des Torsos; sie waeren je einmal zu teilen. Die Schalen wiegen nach dieser
-Rechnung zusammen etwa 8,9 kg: Torso 3,0 kg, je Bein 2,0 kg, je Arm 0,7 kg,
+Rechnung zusammen etwa 9,0 kg: Torso 3,0 kg, je Bein 2,0 kg, je Arm 0,7 kg,
 Helm 0,6 kg.
 
 Grenzen der Rechnung:
@@ -305,6 +321,6 @@ Halsoeffnung.
 
 ClamshellPlan.json laesst Kaufteile, Massen, Kraefte und Tests bewusst offen.
 Checklists.csv enthaelt acht Kassetten, sechs Module und zwei uebergreifende Nachweise.
-PrintPlan.csv enthaelt 30 Druckteile mit Bauraumvergleich und Massenschaetzung.
+PrintPlan.csv enthaelt 34 Druckteile mit Bauraumvergleich und Massenschaetzung.
 Softwareerfolg bestaetigt nur den Export. Selbststaendiges Anziehen entsteht
 erst durch erreichbare Verschluesse und dokumentierte reale Gesamtproben.

@@ -4,6 +4,10 @@
   "peak_torque_nm": 22.0,
   "safety_factor": 3.0,
   "stop_impact_factor": 2.0,
+  "working_torque_nm": 9.0,
+  "notch_factor_hole": 3.0,
+  "fatigue_safety_factor": 2.0,
+  "lateral_load_n": 50.0,
   "checks": [
     {
       "id": "E01",
@@ -11,11 +15,11 @@
       "check": "Biegung am Nabenrand",
       "kind": "normal",
       "bolt": false,
-      "stress_mpa": 24.4,
+      "stress_mpa": 18.3,
       "utilisation": {
-        "EN AW-6061-T6": 0.3,
-        "S235": 0.31,
-        "PETG gedruckt (Annahme, quer zur Schicht)": 3.66
+        "EN AW-6061-T6": 0.23,
+        "S235": 0.23,
+        "PETG gedruckt (Annahme, quer zur Schicht)": 2.75
       }
     },
     {
@@ -24,11 +28,11 @@
       "check": "Biegung im Lochquerschnitt",
       "kind": "normal",
       "bolt": false,
-      "stress_mpa": 24.7,
+      "stress_mpa": 18.5,
       "utilisation": {
-        "EN AW-6061-T6": 0.31,
-        "S235": 0.32,
-        "PETG gedruckt (Annahme, quer zur Schicht)": 3.7
+        "EN AW-6061-T6": 0.23,
+        "S235": 0.24,
+        "PETG gedruckt (Annahme, quer zur Schicht)": 2.77
       }
     },
     {
@@ -37,11 +41,11 @@
       "check": "Biegung im Lochquerschnitt",
       "kind": "normal",
       "bolt": false,
-      "stress_mpa": 29.6,
+      "stress_mpa": 18.5,
       "utilisation": {
-        "EN AW-6061-T6": 0.37,
-        "S235": 0.38,
-        "PETG gedruckt (Annahme, quer zur Schicht)": 4.44
+        "EN AW-6061-T6": 0.23,
+        "S235": 0.24,
+        "PETG gedruckt (Annahme, quer zur Schicht)": 2.77
       }
     },
     {
@@ -96,11 +100,11 @@
       "check": "Lochleibung an den Strebenschrauben",
       "kind": "normal",
       "bolt": false,
-      "stress_mpa": 27.5,
+      "stress_mpa": 17.2,
       "utilisation": {
-        "EN AW-6061-T6": 0.34,
-        "S235": 0.35,
-        "PETG gedruckt (Annahme, quer zur Schicht)": 4.12
+        "EN AW-6061-T6": 0.21,
+        "S235": 0.22,
+        "PETG gedruckt (Annahme, quer zur Schicht)": 2.58
       }
     },
     {
@@ -176,6 +180,54 @@
       "utilisation": {
         "Schraube 8.8": 0.49
       }
+    },
+    {
+      "id": "E15",
+      "part": "Strebe",
+      "check": "Biegung flach durch Querkraft an der Manschette",
+      "kind": "normal",
+      "bolt": false,
+      "stress_mpa": 51.6,
+      "utilisation": {
+        "EN AW-6061-T6": 0.65,
+        "S235": 0.66,
+        "PETG gedruckt (Annahme, quer zur Schicht)": 7.74
+      }
+    },
+    {
+      "id": "E16",
+      "part": "Abtriebsarm",
+      "check": "Biegung flach durch Querkraft an der Manschette",
+      "kind": "normal",
+      "bolt": false,
+      "stress_mpa": 51.6,
+      "utilisation": {
+        "EN AW-6061-T6": 0.65,
+        "S235": 0.66,
+        "PETG gedruckt (Annahme, quer zur Schicht)": 7.74
+      }
+    }
+  ],
+  "fatigue": [
+    {
+      "id": "F02",
+      "part": "Abtriebsarm",
+      "amplitude_mpa": 22.7,
+      "utilisation": {
+        "EN AW-6061-T6": 0.48,
+        "S235": 0.28,
+        "PETG gedruckt (Annahme, quer zur Schicht)": 9.08
+      }
+    },
+    {
+      "id": "F03",
+      "part": "Strebe",
+      "amplitude_mpa": 22.7,
+      "utilisation": {
+        "EN AW-6061-T6": 0.48,
+        "S235": 0.28,
+        "PETG gedruckt (Annahme, quer zur Schicht)": 9.08
+      }
     }
   ],
   "info": [
@@ -195,13 +247,13 @@
       "id": "I03",
       "material": "EN AW-6061-T6",
       "text": "Durchbiegung der Strebe an der Manschette in Bewegungsrichtung, mm",
-      "value": 1.03
+      "value": 0.64
     },
     {
       "id": "I04",
       "material": "EN AW-6061-T6",
       "text": "Seitliche Auslenkung der Strebe an der Manschette je 10 N Querkraft, mm",
-      "value": 5.6
+      "value": 1.4
     },
     {
       "id": "I01",
@@ -219,13 +271,13 @@
       "id": "I03",
       "material": "S235",
       "text": "Durchbiegung der Strebe an der Manschette in Bewegungsrichtung, mm",
-      "value": 0.34
+      "value": 0.21
     },
     {
       "id": "I04",
       "material": "S235",
       "text": "Seitliche Auslenkung der Strebe an der Manschette je 10 N Querkraft, mm",
-      "value": 1.8
+      "value": 0.4
     },
     {
       "id": "I01",
@@ -243,13 +295,13 @@
       "id": "I03",
       "material": "PETG gedruckt (Annahme, quer zur Schicht)",
       "text": "Durchbiegung der Strebe an der Manschette in Bewegungsrichtung, mm",
-      "value": 35.49
+      "value": 22.18
     },
     {
       "id": "I04",
       "material": "PETG gedruckt (Annahme, quer zur Schicht)",
       "text": "Seitliche Auslenkung der Strebe an der Manschette je 10 N Querkraft, mm",
-      "value": 191.7
+      "value": 46.8
     },
     {
       "id": "I05",

@@ -173,6 +173,13 @@ def pieces(values):
                     f"door_{side}" if name == "torso" else f"belt_{half}_{side}")
                 add(piece, "torso_module", (width / 2, depth / 2, height + (lug * LUG_HEIGHT_MM if half == "rear" else 0)),
                     quarter * wall * height / 1000)
+    # Four T rails of the torso carrier; the carrier itself is cut from sheet and not printed.
+    rail_length = 40 + values["entry_slide_mm"] + 10 + 8
+    head, stem, step = values["rail_mm"]
+    for side in SIDES:
+        for level in ("lower", "upper"):
+            add(f"rail_{level}_{side}", "torso_module", (rail_length, 2 * step + 1, head + 10),
+                rail_length * (head * step + stem * (step + 1)) / 1000)
     width, depth, height = values["helmet_mm"]
     shell = (_cut_ellipsoid_mm3(width / 2, depth / 2, 0.55 * height, 0.45 * height) -
              _cut_ellipsoid_mm3(width / 2 - wall, depth / 2 - wall, 0.55 * height - wall, 0.45 * height)) / 1000
@@ -200,6 +207,7 @@ def print_plan(values, build_volume=DEFAULT_BUILD_VOLUME_MM, density=DEFAULT_DEN
         # One lap joint, placed 25 mm above the middle so it clears the latch land there.
         split = None
         if parts == 2 and piece["id"].split("_")[0] in ("thigh", "shin", "upperarm", "forearm", "rear", "door"):
+            # (rails start with "rail" and are never split)
             cut = round(piece["bbox_mm"][2] / 2 + 25, 1)
             if max(cut + values["split_lap_mm"], piece["bbox_mm"][2] - cut) <= volume[2]:
                 split = cut
@@ -295,13 +303,17 @@ def modules(values):
         "id": "torso_module", "module": "M3", "kind": "torso", "label": "Torsomodul", "side": None,
         "source": "TorsoModule.scad",
         "segments": ["rear_wing_l", "rear_wing_r", "door_l", "door_r",
-                     "belt_rear_l", "belt_rear_r", "belt_door_l", "belt_door_r"],
+                     "belt_rear_l", "belt_rear_r", "belt_door_l", "belt_door_r",
+                     "rail_lower_l", "rail_upper_l", "rail_lower_r", "rail_upper_r", "carrier"],
+        "carrier_sheet_mm": [round(2 * (width / 4 + 20 + values["entry_slide_mm"] + 5 + 15), 1),
+                             round(0.8 * height, 1), values["carrier_t_mm"]],
+        "hinge_pins_mm": [round(height + 6, 1), round(values["belt_height_mm"] + 6, 1)],
         "overall_height_mm": round(height + values["belt_gap_mm"] + values["belt_height_mm"], 3),
         "clear_entry_width_mm": round(width - 2 * values["wall_mm"] + 2 * values["entry_slide_mm"], 3),
-        "opening_side": "Rueckenfluegel fahren seitlich aus, danach schwenken die Fronttueren nach aussen",
+        "opening_side": "Rueckenfluegel fahren auf T-Schienen seitlich aus, danach schwenken die Fronttueren am Scharnier nach aussen",
         "hang_points": "Zwei Laschen oben an den Rueckenfluegeln (Armmodule), zwei unten am Guertel (Beinmodule)",
         "belt_link": "Guertel haengt textil unter dem Brustteil; keine starre Verbindung ueber die Taille",
-        "not_modelled": "Traeger, Fuehrung der Fluegel, Schulterhauben, Kragen und Servicepod",
+        "not_modelled": "Gurtzeug am Traeger, Schulterhauben, Kragen, Servicepod, Offenhalter und Rastung der Fluegel",
         "latch_lands": 3, "target_hand_latches": 3, **open_fields,
     }
     h_width, h_depth, h_height = values["helmet_mm"]
@@ -312,7 +324,8 @@ def modules(values):
         "source": "HelmetModule.scad", "segments": ["helmet_front", "helmet_rear"],
         "neck_opening_mm": [round((h_width - 2 * values["wall_mm"]) * neck, 1),
                             round((h_depth - 2 * values["wall_mm"]) * neck, 1)],
-        "opening_side": "Hintere Schale schwenkt um eine seitliche virtuelle Achse; Verschluss auf der Gegenseite unten",
+        "opening_side": "Hintere Schale schwenkt an drei Scharnieraugen um einen seitlichen Stift; Verschluss auf der Gegenseite unten",
+        "hinge_pins_mm": [round(3 * values["hinge_knuckle_mm"] + 6, 1)],
         "not_modelled": "Visier, Polster, Halsabdeckung, Lueftung, Elektronik und jede Schutzwirkung",
         "latch_lands": 1, "target_hand_latches": 1, **open_fields,
     }
@@ -328,6 +341,7 @@ def parameters(report):
         "wall_mm": p["wall"], "seam_gap_mm": 2.0,
         "hinge_offset_mm": 8.0, "opening_deg": 110.0,
         "hinge_pin_d_mm": 3.0, "hinge_knuckle_mm": 20.0, "hinge_clearance_mm": 0.4, "split_lap_mm": 15.0,
+        "carrier_t_mm": 4.0, "rail_mm": [14.0, 6.0, 5.0], "rail_clearance_mm": 0.4,
         "elbow_gap_mm": joint_gap, "elbow_relief_mm": 50.0,
         "knee_gap_mm": joint_gap, "knee_relief_mm": 95.0, "ankle_gap_mm": 25.0, "boot_height_mm": 110.0,
         "belt_height_mm": 110.0, "belt_gap_mm": 20.0,
@@ -382,10 +396,11 @@ def plan(report, values, build_volume=DEFAULT_BUILD_VOLUME_MM, density=DEFAULT_D
             "limits": [
                 "Module: Laschen und Verschlussflaechen sind unbemessene Platzhalter; Gelenkspalte, Freischnitte und Beugewinkel sind Annahmen.",
                 "Verschluss-Lochbild entsteht nur aus eingetragenen Datenblattwerten; ohne Eintrag bleiben die Flaechen ungebohrt.",
-                "Torso und Helm sind Huellen aus Breite, Tiefe und Hoehe; Traeger, Fuehrungen, Visier und Polster fehlen.",
+                "Torso und Helm sind Huellen aus Breite, Tiefe und Hoehe; Gurtzeug, Visier und Polster fehlen. Die Traegerplatte ist nicht bemessen.",
                 "Runde, gerade Huellen aus Umfaengen; reale Breite, Tiefe und anatomische Verjuengung fehlen.",
                 "Arm- und Beinmodule haben gedruckte Scharnieraugen fuer einen Kaufstift; Spiel, Stift und Haltbarkeit sind unerprobt.",
-                "Torso und Helm drehen weiter um virtuelle Achsen; Kaufverschluesse sind nirgends integriert.",
+                "Torso und Helm haben ebenfalls gedruckte Scharnieraugen; die Torsofluegel laufen auf gedruckten T-Schienen an einer Traegerplatte. Alles unerprobt.",
+                "Kaufverschluesse sind nirgends integriert; Offenhalter und Rastungen fehlen.",
                 "Keine 3D-Kollisionspruefung, Lastbemessung, Passform- oder Alleinanziehfreigabe.",
                 "Handschale, Schulterhauben und Halsabdeckung benoetigen separate offene Schnittstellen.",
             ]}
@@ -525,6 +540,8 @@ def export(profile_path, out, concept=False, build_volume=DEFAULT_BUILD_VOLUME_M
                                      "opening_deg": "concept_assumption", "elbow_gap_mm": "profile_allowance",
                                      "hinge_pin_d_mm": "concept_assumption", "hinge_knuckle_mm": "concept_assumption",
                                      "hinge_clearance_mm": "concept_assumption", "split_lap_mm": "concept_assumption",
+                                     "carrier_t_mm": "concept_assumption", "rail_mm": "concept_assumption",
+                                     "rail_clearance_mm": "concept_assumption",
                                      "elbow_relief_mm": "concept_assumption", "strap_width_mm": "concept_assumption",
                                      "latch_pad_mm": "concept_assumption",
                                      "knee_gap_mm": "profile_allowance", "knee_relief_mm": "concept_assumption",

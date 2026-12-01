@@ -29,9 +29,18 @@ hip_to_knee_mm = 430;            // only for the stage K placeholder
 stop_extension_deg = 36;
 stop_flexion_deg = 112;
 
+// Stage K (knee), concept only. The knee stops must lie outside the knee fault limits of
+// exo_core.h (-3 and +113 degrees with the defaults); hyperextension leaves almost no room.
+knee_stop_extension_deg = 5;
+knee_stop_flexion_deg = 118;
+knee_to_cuff_mm = 250;           // knee axis to the centre of the shank cuff
+shank_cuff_d_mm = 120;           // shank diameter at the cuff, without padding
+knee_slide_mm = 30;              // free travel of the shank cuff along the strut
+
 // Material placeholders. No part is sized for load.
 plate_t_mm = 5;
-arm_t_mm = 6;
+arm_t_mm = 8;
+strut_t_mm = 8;                  // thicker than the other bars: sideways bending, see LoadEstimate.md
 arm_gap_mm = 4;                  // room for the housing screw heads
 bar_w_mm = 30;
 bar_t_mm = 5;
