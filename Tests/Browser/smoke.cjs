@@ -217,14 +217,20 @@ async function downloadJSON(page, button) {
     await page.locator('#doc a[rel~="sponsored"]').first().waitFor();
     assert.match(await page.locator('#doc a[rel~="sponsored"]').first().textContent(), /Affiliate/);
     assert.equal(await page.locator('#doc a[href*="pololu.com"]').getAttribute('rel'), 'noopener noreferrer');
-    await page.route('**/vendor/model-viewer-*.js', route => route.abort());
+    // Existing bookmarks now lead to the accessible, offline part selector.
+    const models = [];
+    page.on('request', request => { if (/model-viewer|\.glb(?:$|[?#])/.test(request.url())) models.push(request.url()); });
     await page.goto(base + '/web/index.html#3d-viewer');
-    await page.waitForFunction(() => document.querySelector('#mv-banner')?.textContent.includes('konnte nicht geladen'));
+    await page.locator('.part-row[aria-selected="true"][data-id="helm"]').waitFor();
+    assert.equal(await page.locator('model-viewer').count(), 0);
+    await page.locator('.part-row[data-id="helm"]').press('ArrowDown');
+    assert.equal(await page.locator('.part-row[aria-selected="true"]').getAttribute('data-id'), 'visier');
+    await page.locator('#part-panel .pp-all').waitFor();
     await page.locator('.part-row[data-id="hud"]').click();
     assert.match(await page.locator('#part-panel').textContent(), /XREAL One Pro/);
     await page.evaluate(() => document.fonts.ready);
-    assert.equal(await page.evaluate(() => document.fonts.check('16px Barlow') && document.fonts.check('600 16px "Chakra Petch"')), true, 'Local fonts load');
-    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.hidden') || document.body).boxSizing), 'border-box', 'Local Tailwind build applies');
+    assert.equal(await page.evaluate(() => document.fonts.check('16px Barlow') && document.fonts.check('700 16px "Chakra Petch"')), true, 'Local fonts load');
+    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.hidden') || document.body).boxSizing), 'border-box', 'Local theme applies');
     assert.deepEqual(external, [], 'Main page loads nothing from third-party hosts');
     // Mobile: the closed menu is not reachable by keyboard, the skip link focuses the article and keeps the route.
     await page.setViewportSize({width: 390, height: 800});
@@ -240,9 +246,10 @@ async function downloadJSON(page, button) {
     await page.setViewportSize({width: 1440, height: 1000});
     assert.equal(await page.locator('#sidebar').evaluate(node => getComputedStyle(node).visibility), 'visible');
     page.off('request', recordExternal);
-    await page.goto(base + '/web/index.html#3d-viewer');
+    await page.goto(base + '/web/index.html#ruestungsteile');
     await page.locator('.part-row[data-id="hud"]').click();
     await page.locator('#part-panel a[href="products/?part=hud"]').click();
+    assert.deepEqual(models, [], 'No renderer or model requests');
     await page.locator('.card').first().waitFor();
     assert.equal(await page.locator('.card').count(), 3);
     await page.goto(base + '/web/index.html#product-catalog');

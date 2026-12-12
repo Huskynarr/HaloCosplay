@@ -20,12 +20,12 @@
   }
   function render() {
     const opts = options(), matches = lib.filter(data, opts);
-    $('#count').textContent = matches.length + ' von ' + data.products.length + ' Eintraegen';
+    $('#count').textContent = matches.length + ' von ' + data.products.length + ' Einträgen';
     $('#empty').hidden = matches.length !== 0;
-    const context = [opts.guide && 'Anleitung: ' + opts.guide, opts.part && 'Ruestungsteil: ' + opts.part, opts.product && 'Produktauswahl: ' + opts.product].filter(Boolean);
+    const context = [opts.guide && 'Anleitung: ' + opts.guide, opts.part && 'Rüstungsteil: ' + opts.part, opts.product && 'Produktauswahl: ' + opts.product].filter(Boolean);
     $('#context').hidden = !context.length;
-    $('#context').textContent = context.join(' / ') + (context.length ? ' — Alle Eintraege ueber „Filter zuruecksetzen“.' : '');
-    $('#cards').innerHTML = matches.map(p => '<article class="card' + (quantities[p.id] ? ' chosen' : '') + '" id="product-' + p.id + '"><span class="badge ' + p.status + '">' + esc(lib.status[p.status]) + '</span><h2>' + esc(p.name) + '</h2><p>' + esc(p.compatibility) + '</p><p class="quantity-note">Planungsmenge: ' + esc(p.quantity_note) + '</p><div class="links">' + p.links.map(l => lib.linkHTML(l, tag)).join('') + '</div><p class="verified">' + esc(p.links.filter(l => l.checked_on).map(l => 'Quelle geprueft: ' + l.checked_on).join(' / ') || (p.links.every(l => l.kind === 'search') ? 'Shop-Suche: konkretes Produkt noch auszuwaehlen.' : 'Quelle hinterlegt; erneute Quellenpruefung offen.')) + '</p><div class="guides">' + p.guides.map(g => '<a href="../index.html#' + esc(g) + '">' + esc(g.split('/').pop().replace('.md', '')) + '</a>').join('') + '</div><button class="add" type="button" data-add="' + p.id + '" aria-pressed="' + Boolean(quantities[p.id]) + '">' + (quantities[p.id] ? 'Aus Merkliste entfernen' : 'Zur Merkliste hinzufuegen') + '</button></article>').join('');
+    $('#context').textContent = context.join(' / ') + (context.length ? ' — Alle Einträge über „Filter zurücksetzen“.' : '');
+    $('#cards').innerHTML = matches.map(p => '<article class="card' + (quantities[p.id] ? ' chosen' : '') + '" id="product-' + p.id + '"><span class="badge ' + p.status + '">' + esc(lib.status[p.status]) + '</span><h2>' + esc(p.name) + '</h2><p>' + esc(p.compatibility) + '</p><p class="quantity-note">Planungsmenge: ' + esc(p.quantity_note) + '</p><div class="links">' + p.links.map(l => lib.linkHTML(l, tag)).join('') + '</div><p class="verified">' + esc(p.links.filter(l => l.checked_on).map(l => 'Quelle geprüft: ' + l.checked_on).join(' / ') || (p.links.every(l => l.kind === 'search') ? 'Shop-Suche: konkretes Produkt noch auszuwählen.' : 'Quelle hinterlegt; erneute Quellenprüfung offen.')) + '</p><div class="guides">' + p.guides.map(g => '<a href="../index.html#' + esc(g) + '">' + esc(g.split('/').pop().replace('.md', '')) + '</a>').join('') + '</div><button class="add" type="button" data-add="' + p.id + '" aria-pressed="' + Boolean(quantities[p.id]) + '">' + (quantities[p.id] ? 'Aus Merkliste entfernen' : 'Zur Merkliste hinzufügen') + '</button></article>').join('');
   }
   function renderSelection() {
     const entries = Object.entries(quantities);
@@ -48,8 +48,11 @@
     const button = event.target.closest('[data-add]'); if (!button) return;
     const id = button.dataset.add;
     if (quantities[id]) delete quantities[id]; else quantities[id] = 1;
-    render(); renderSelection();
-    document.querySelector('[data-add="' + id + '"]').focus({preventScroll: true});
+    const added = Boolean(quantities[id]);
+    button.setAttribute('aria-pressed',String(added));
+    button.textContent = added ? 'Aus Merkliste entfernen' : 'Zur Merkliste hinzufügen';
+    button.closest('.card').classList.toggle('chosen',added);
+    renderSelection();
   });
   $('#selected').addEventListener('click', event => { const button = event.target.closest('[data-remove]'); if (button) { delete quantities[button.dataset.remove]; renderSelection(); render(); $('#selection-title').setAttribute('tabindex', '-1'); $('#selection-title').focus({preventScroll:true}); } });
   $('#selected').addEventListener('change', event => {
