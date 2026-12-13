@@ -2,6 +2,8 @@
   'use strict';
 
   if (window.HaloMonitoring) return;
+  // The local edition is self-contained, including when previewed behind HTTPS.
+  if (document.documentElement?.hasAttribute('data-local-only')) return;
 
   // Public client DSN only. The administration token never belongs in this file.
   const DSN = 'https://0d3226ac2cb6712901dd6bc0942f4b69@logging.gardenpiratez.de/57';

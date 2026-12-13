@@ -50,19 +50,20 @@ nur - inhaltliche Aenderungen erfolgen weiterhin in den .md-Dateien des Repos.
   dort eingetragen bzw. vermieden werden. Das Inline-Skript des Cortana-Viewers
   ist per SHA-256 freigegeben; nach einer Aenderung nennt
   `node --test Tests/Automation/guide.test.cjs` den neuen Hash.
-- **Lokal ausgeliefert:** Tailwind-CSS (`vendor/tailwind.css`, gebaut aus den
-  tatsaechlich verwendeten Klassen), Schriften (`fonts/`) und model-viewer.
-  Nach neuen Tailwind-Klassen in `index.html`, `app.js`, `content.js`,
-  `guide.js` oder `products/products.js` das CSS neu bauen, siehe
-  [vendor/README.md](vendor/README.md).
+- **Lokal ausgeliefert:** Gemeinsame Stile aus `theme.css`, lokale Schriften
+  und die statische Helmzeichnung. Hinweise zu den Bibliotheken stehen
+  in [vendor/README.md](vendor/README.md). Die Ansicht `#ruestungsteile` verbindet Material, Kapitel und
+  Produkte. Alte Lesezeichen mit `#3d-viewer` oeffnen dieselbe Teileauswahl.
 - **Offline:** `sw.js` im Repository-Wurzelverzeichnis speichert nach dem ersten
   Online-Besuch die Seite, den Konfigurator, Budget, Katalog und alle Guides aus
   `content.js`. Online wird immer zuerst das Netz gefragt; der Speicher dient nur
   als Rueckfall bei fehlendem oder haengendem Netz (zum Beispiel in der Messehalle).
   PDFs, STL- und CAD-Dateien werden nicht gespeichert. Neue Dateien, die die
   Hauptseite direkt laedt, in die Liste `SHELL` in `sw.js` eintragen.
-- **Noch extern:** Nur das Sentry-SDK (`monitoring.js`) und, falls
-  `models/spartan.glb` fehlt, das Platzhaltermodell von modelviewer.dev.
+  Beim direkten Start im Konfigurator laesst sich die Offline-Kopie ueber
+  den Schalter `Offline vorbereiten` bewusst anlegen. Die Messwerte bleiben
+  getrennt. Das Speichern der Profile im Browser ist eine eigene Entscheidung.
+- **Lokale Ausgabe:** Seiten mit `data-local-only` laden kein externes SDK.
 
 ## V4-Baukasten
 
@@ -86,6 +87,9 @@ Sie versenden keine Formulardaten. Ein Export bleibt ein Entwicklungsprofil,
 keine Druck-, Sicherheits- oder Zulassungsfreigabe.
 
 ## Fehlererfassung mit Sentry
+
+Hinweis zur lokalen Ausgabe: Der folgende Abschnitt beschreibt die fruehere
+Einbindung. Die lokalen Einstiegsseiten deaktivieren die Fehleruebertragung.
 
 Seit 2026-11-19 verwenden Bauhandbuch, Konfigurator, Budgetplaner, Produktkatalog
 und Cortana-Viewer die gemeinsame [Initialisierung](monitoring.js). Sentry-Projekt:
