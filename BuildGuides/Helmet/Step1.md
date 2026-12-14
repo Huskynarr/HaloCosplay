@@ -1,110 +1,189 @@
-# Helmet Step 1: Shell, Visor, Innenraum
+<a name="helmet-step-1-shell-visor-innenraum"></a>
 
-> **Level:** [F] Fortgeschritten | [P] Profi  |  **Varianten:** V2/V3 (3D-Druck mit HUD)  |  **Voraussetzungen:** Massband, 3D-Drucker und Slicer, Schleif-/Klebewerkzeug; Begriffe siehe `Documentation/Guides/Glossar.md`
+# Helm Schritt 1 - Schale, Visier und Innenraum
+
+Fuer die erste Probe reichen Karton, Massband, Lineal und eine Kopie der
+Helmkontur. Fuer die gedruckte Schale brauchst du zusaetzlich ein
+passendes Modell und einen Slicer.
 
 ## Ziele
 
-- Stabiler Helm mit klarer Sicht und Platz fuer Elektronik
-- Passform: eng genug dass er nicht wackelt, weit genug fuer Polster + Luefter + OLED
+Baue eine Schale, die mit den vorgesehenen Polstern stabil sitzt, sich ohne
+Haengenbleiben abnehmen laesst und direkte Sicht durch das Visier bietet.
+Ein Cosplay-Helm dient als Kostuemteil und bietet keinen geprueften Kopf- oder
+Augenschutz. Die [CPSC-Hinweise fuer Kostuemmasken](https://www.cpsc.gov/Newsroom/News-Releases/2013/Halloween-Safety-Tips-for-Selecting-Costumes-and-Decor)
+geben Orientierung zu Sitz, Sicht und Belueftung.
+
+**Projektstand.** Referenz, Koerpermasse und Optionen stehen im
+[Projektprofil](../../Documentation/Guides/Mjolnir-Konfiguration.md). Die
+Anleitung setzt keinen bestaetigten Musterbau voraus. Ein HUD ist optional.
+**Dateibeispiel.** Der [Quellenkatalog](../../Resources/STL-Quellen.md#1-konkrete-modellkandidaten)
+listet ein Chief-Paket von Galactic Armory in Varianten mit und ohne Helm.
+Pruefe bei deiner Datei, welche Schalenteile, Verbinder und Visierhilfen
+vorliegen. Innenmasse und Visierkontur am importierten Modell abnehmen.
 
 ## Skalierung und Vorbereitung
 
-1. **Kopfumfang messen** - Massband um die breiteste Stelle (Stirn ueber Hinterkopf), typisch 56-62 cm
-2. **Kopfhoehe messen** - Kinn bis Scheitel
-3. **STL skalieren:**
-   - Galactic Armory: Standard-Skalierung ist 183 cm / 91 kg. Anpassen nach eigenen Massen
-   - MakerWorld MJOLNIR GEN3: kommt bei 20% - auf 100% hochskalieren, dann nach Koerpermassen anpassen
-   - **Tipp:** Innenraum des Helms muss mindestens Kopfumfang + 3-4 cm sein (Polsterung + Luefter)
-4. **Testdruck:** Ein kleines Segment drucken und am Kopf pruefen bevor der ganze Helm gedruckt wird
+1. **Am Kopf messen.** Mit der spaeter getragenen Brille, Haube oder Frisur
+   messen. Umfang als Kontrollmass notieren. Zusaetzlich die groesste
+   Kopfbreite samt Ohren, Stirn bis Hinterkopf, Scheitel bis Kinn und
+   die Augenhoehe relativ zum Scheitel erfassen. Breite und Tiefe lassen
+   sich mit zwei senkrecht gehaltenen Pappen und einem Lineal abnehmen.
+   Brillenbuegel, Nasenspitze und den Weg von Kinn und Hinterkopf beim
+   Aufsetzen beruecksichtigen. Die
+   [Massanpassung](../../Documentation/Guides/Mjolnir-Massanpassung.md) hilft bei
+   den Messpunkten.
+2. **Im Modell messen.** Erst den
+   [Importmassstab](../../Documentation/Guides/3D-Druck.md#modell-importieren-und-auf-mass-bringen)
+   klaeren. Dann in Schnitten die engste Einstiegskontur, die Innenbreite an
+   Stirn und Ohren, Tiefe und Hoehe sowie die Sichtoeffnung auf Augenhoehe
+   messen. Die Dicke der tatsaechlichen Polster an ihren Kontaktstellen sowie
+   den Platzbedarf von Brille und Einbauten eintragen. Platz fuer Polster und
+   Einstieg laesst sich nicht mit einem gemeinsamen Umfangszuschlag bestimmen.
+3. **Einheitlich skalieren und Achsen einzeln nachmessen.** Teile, die dieselbe
+   Modellbasis haben, gemeinsam skalieren. Bei anderen Dateien das jeweilige
+   Gegenmass kontrollieren. **Rechenbeispiel.** Sind an derselben Stelle
+   160 mm Innenbreite gemessen und 168 mm erforderlich, ist der Faktor
+   `168 / 160 = 1,05`. Bei aktuell 100 % entspricht das 105 %. Steht der
+   Slicer bereits auf 80 %, ergibt der gleiche Faktor 84 %. Das Beispiel
+   liefert nur ein Startmass fuer diese Stelle. Wenn Einstieg oder Tiefe
+   weiterhin knapp sind oder der Visierausschnitt falsch sitzt, die betroffene
+   Kontur gezielt anpassen. Nach jeder Aenderung Visierfalz, Steckfugen und
+   nicht mit skalierbare Kaufteile erneut abgleichen.
+4. **Mit kleinen Lehren beginnen.** Lehren am angepassten Modell abnehmen.
+   Fuer die erste Annaeherung reichen stumpfkantige Pappschablonen. Fuer
+   kritische Fugen folgen Probedrucke im Endmaterial.
+
+| Lehre | Praktische Probe | Bei Abweichung |
+| --- | --- | --- |
+| Einstiegsring oder geteilte Lehre der unteren Oeffnung | Auf- und Absetzbewegung mit Brille und Haube langsam nachstellen. Kinn, Ohren und Hinterkopf muessen ohne Kraft passieren. | Hakt der Einstieg trotz ausreichendem Innenraum, Oeffnung oder abnehmbares Teil ueberarbeiten. |
+| Ring in Stirn- und Ohrenhoehe mit Probe-Polstern | Auf der vorgesehenen Hoehe halten. Seitendruck und Druck auf Brillenbuegel pruefen. | Kontaktstellen, Innenkontur oder Polsterstaerke anpassen. |
+| Frontschablone mit Visieroeffnung auf Sitzhoehe | Geradeaus, seitlich und nach unten auf Bodenmarkierungen schauen. Augenlage und Unterkante des Sichtfelds markieren. | Sitzhoehe oder Ausschnitt korrigieren, solange der volle Druck noch aussteht. |
 
 ## 3D-Druck des Helms
 
 ### Splitting
 
-- Helm passt nicht in einem Stueck auf den H2C (ca. 280-320 mm hoch, 250-280 mm breit)
-- **Horizontaler Schnitt** auf Visor-Hoehe oder **vertikaler Schnitt** (linke/rechte Haelfte)
-- Bambu Studio Cut Tool (Taste C) nutzen, Schwalbenschwanz-Verbinder aktivieren
-- Bei Galactic Armory Dateien: bereits vorgeschnitten
+Kuppel, Gesichtsteil, Kiefer und Lueftungseinsaetze in der vorgesehenen
+Endgroesse als Baugruppe pruefen. Vorhandene Teilungen auf Hoehenversatz,
+Anschlag und Zugang zur Klebenaht pruefen. Passt der Helm in der gewaehlten
+Lage samt Stuetzen und Brim in den
+[realen Druckbereich](../../Documentation/Guides/3D-Druck.md#drucker-spezifikationen-h2c),
+ist eine zusaetzliche Teilung optional. Bei einem neuen Schnitt
+Visierauflage, Clipaufnahmen und Abnahmefuge moeglichst intakt lassen.
+Eine Probe mit beiden Fugenseiten zeigt, ob die Segmente buendig sitzen.
 
 ### Druckeinstellungen
 
-- **Material:** PETG empfohlen (schlagfest, hitzebestaendig)
-- **Schichthoehe:** 0.16-0.20 mm (Helm ist das Highlight-Stueck)
-- **Waende:** 4-6 (Stabilitaet!)
-- **Infill:** 10-15% Gyroid
-- **Orientierung:** Visier/Gesichtsseite nach unten auf das Druckbett - Dome druckt aufwaerts
-- **Supports:** Tree Supports, nur auf Druckplatte
-- Geschaetzte Druckzeit: 18-28 Stunden (2-3 Teile)
+Mit einem [passenden Druckprofil](../../Documentation/Guides/3D-Druck.md#slicer-einstellungen-bambu-studio)
+starten. Fuer die Kuppel Schichtstufen und Stuetzen vergleichen. Beim
+Gesichtsteil die Lage nach der Qualitaet von Visierfalz und Lueftungsschlitzen
+waehlen. In der Vorschau gezielt in Falz, Kinnkante und Clipaufnahmen
+hineinzoomen. Polsterflaechen und Kabeldurchgaenge muessen zugaenglich bleiben.
+Drucke zuerst ein kleines Stueck vom Visierfalz mit Clipaufnahme. Pruefe es mit
+einem Stueck des vorgesehenen Visiermaterials und dem zugehoerigen Clip.
 
 ### Zusammenbau
 
-1. Stuetzstrukturen sauber entfernen (Zange, Cutter)
-2. Klebenaehte anschleifen (120er Koernung)
-3. **CA-Kleber (Sekundenkleber)** fuer initiale Fixierung - haelt sofort
-4. **Epoxy (2K)** entlang der Innennaehte fuer strukturelle Staerke - 24h aushaerten lassen
-5. Passstifte/Schwalbenschwaenze erleichtern die Ausrichtung
+1. An abgekuehlten Teilen Stuetzen entfernen und Kontaktkanten entgraten.
+   Den Falz mit einer Visierprobe abgleichen, bevor du an der Auflage Material
+   abtraegst.
+2. Segmente auf dem Tisch ohne Klebstoff zusammenstecken. Mittellinie,
+   Augenoeffnung, Kiefer und Nacken auf Symmetrie und Versatz pruefen. Den
+   Visierumriss anhalten. Klaffende Fugen zuerst korrigieren.
+3. Klebung an einem gedruckten Nahtmuster im gleichen Material testen.
+   Klebstoff fuer den konkreten Kunststoff waehlen und Vorbereitung,
+   Verarbeitung und Aushaertung nach Herstellerangaben ausfuehren. Siehe
+   [Klebetechniken](../../Documentation/Guides/Klebetechniken.md).
+4. Ausgehaertete Schale ausserhalb des Kopfs pruefen. Bei vorsichtigem Druck
+   wie beim Anfassen und Aufsetzen soll keine Naht knacken oder aufgehen.
+   Innen sollen keine scharfen Kanten oder losen Teile bleiben.
 
 ## Oberflaechenbearbeitung
 
-Detailliert in `Documentation/Guides/Lackierung-Finishing.md`, hier die Helm-Kurzversion:
-
-1. **Schleifen:** 120 > 240 > Filler Primer > 320 > Filler Primer > 400 (2-3 Zyklen)
-2. **Naehte spachteln:** Bondo Spot Putty oder XTC-3D auf die Klebelinien, schleifen bis unsichtbar
-3. **Finale Grundierung:** gleichmaessige Schicht normaler Primer
-4. **Qualitaetscheck:** Helm gegen Licht halten - Unebenheiten werden sichtbar
+Nahtueberstaende von Hand angleichen und den Materialabtrag an duennen
+Kanten kontrollieren. An einem Reststueck pruefen, ob Schleifbild, Fueller
+und Grundierung zusammenpassen. Die Schale mit seitlich einfallendem Licht
+auf Wellen und Poren pruefen. Visierfalz, Clipsitz und Trennfuge aussparen,
+wo Beschichtung die Passung veraendert. Das Finish folgt nach der
+Passprobe in [Schritt 2](Step2.md#3-lackierung).
 
 ## Visor
 
 ### Vakuumformen
 
-1. **Visor-Buck drucken** - Positivform der Visor-Oeffnung, 1-2 mm kleiner als die Oeffnung
-   - Infill: 30-50% (muss Vakuumdruck standhalten)
-   - Glaett-Finish (schleifen + Primer)
-2. **PETG-Folie (0.75-1 mm)** in Rahmen einspannen
-3. Auf ca. 140-155 C erwaermen bis die Folie durchhaengt
-4. Ueber Buck legen und Vakuum anlegen (Staubsauger reicht fuer DIY)
-5. Abkuehlen lassen, mit Schere/Dremel zuschneiden
+Ein klares, zur Schale passendes Fertigvisier ist der einfachste Ausgangspunkt
+fuer die Sichtprobe. Bei einer eigenen tiefgezogenen Scheibe zuerst die
+Visierauflage an der **fertig angepassten** Schale erfassen. Auflage und
+Beschnittlinie getrennt markieren, damit der Rand an den Haltepunkten
+ueberlappt. Eine Druckdatei fuer das Visier kann als Form- oder
+Passreferenz dienen. Fuer die Sichtprobe brauchst du eine klare Scheibe.
+
+Wenn eine Werkstatt vakuumformt, gib ihr die Zielkontur, die Positionen der
+Clips und die benoetigte Sichtflaeche. Formmaterial, Entformbarkeit,
+Plattenmaterial und Prozess nach Anlagen- und Materialvorgaben abstimmen.
+Der [Formech-Leitfaden](https://formech-site.files.svdcdn.com/production/pdf/Vacuum-Forming-Guide-for-the-Classroom-Aug-24-v1.pdf?dm=1724841479)
+erklaert Form, Entlueftung und Beschnitt. Am abgekuehlten Rohteil mit
+Beschnittreserve den Sitz an der Schale pruefen. Durch die Sichtzone auf
+ein Linienraster schauen. Wellen, Doppelkonturen oder Unschaerfen vor dem
+endgueltigen Beschnitt klaeren. Die Umrissprobe noch einmal an allen Clips
+anhalten und den Rand erst dann bis zur markierten Linie anpassen.
 
 ### Toenung
 
-1. **iDye Poly (Gold/Orange)** im Heisswasserbad - dauerhafte Faerbung
-2. **Krylon Looking Glass** auf die INNENSEITE spruehen (in die Luft spruehen, Visor durch Nebel fuehren)
-3. Mehrere duenne Durchgaenge fuer gewuenschte Reflexion
-4. Optional: duenner Klarlack ueber Chrome-Schicht innen zum Schutz
+Zuerst die klare Scheibe in Einbaulage als Vergleich pruefen. Falls eine
+Toennung gewuenscht ist, ein passendes getoentes Visier waehlen oder ein
+materialvertraegliches Produkt an einem Reststueck nach Herstellerangaben
+erproben. Konturen und Kontrast bei hellem und gedaempftem Licht mit der
+klaren Variante vergleichen. Beim fertigen Visier die Sichtprobe
+wiederholen. Bei zu geringer Sicht die klare Variante einsetzen.
 
 ### Einbau
 
-- Visor von innen mit 3D-gedruckten Clips oder Epoxy-Punkten befestigen
-- **Nicht vollstaendig verkleben** - Visor muss austauschbar sein (geht kaputt, beschlaegt, etc.)
-- 1-2 mm Spalt oben und unten fuer Luftzirkulation
+Visier spannungsarm in die Auflage setzen und mit erreichbaren, abnehmbaren
+Haltern sichern. Der Rand soll abgedeckt sein oder glatt anliegen. Das Visier
+ausserhalb des Kopfs leicht in Ein- und Ausbaurichtung belasten und den Helm
+neigen. Die Scheibe darf sich dabei nicht loesen oder in die Sichtzone
+wandern. Einmal aus- und wieder einbauen. Die geplanten Luftwege an Visier
+und Schale dabei frei lassen. Der [Luefter-Guide](../../Documentation/Guides/Elektronik-Luefter.md#helm-luft-zum-visier)
+beschreibt die Luftfuehrung.
 
 ## Innenraum vorbereiten
 
 ### Polsterung
 
-- **Airsoft/Taktik-Helm-Padding Kit** (Klett-Rueckseite, Memory Foam)
-- An den Seiten und oben positionieren - NICHT an Visor-Oeffnung oder Luefter-Positionen
-- Klett-basiert = abnehmbar fuer Reinigung und Repositionierung
-- **Kinnriemen** montieren (Motorrad- oder Fahrrad-Typ)
+Mit abnehmbaren Polstern an Stirn, Scheitel, Seiten oder Hinterkopf
+anfangen und die Auflagepunkte einzeln verschieben. Die Schale soll beim
+Nicken weder rutschen noch ein Auge verdecken. Ein drueckender Brillenbuegel
+oder ein harter Punkt an Ohr oder Schlaefe zeigt, wo die Auflage geaendert
+werden muss. Polster von Sichtoeffnung und Luftwegen fernhalten. Falls ein
+Kostuemverschluss vorgesehen ist, ihn mit den spaeter getragenen Handschuhen
+greifen und oeffnen koennen. Auch mit Halsabschluss und Kragen testen.
 
 ### Platz reservieren fuer Elektronik
 
-Beim Innenausbau Platz freilassen fuer:
-- OLED-Display: 3-5 cm vor dem dominanten Auge
-- Pi Zero 2 W: Nackenbereich
-- 2x 40 mm Luefter: unten hinten (Intake) + oben hinten (Exhaust)
-- Kabelkanal: seitlich vom Pi zum Display
-- Quick-Disconnect: Nacken/Hals-Uebergang
-
-Halterungen fuer OLED und Pi koennen mitgedruckt oder separat gedruckt und eingeklebt werden.
+Den Platzbedarf der vorgesehenen Bauteile mit leichten Attrappen pruefen.
+In einer zweiten Sitzprobe mit sicher befestigten, stromlosen Originalteilen
+kontrollieren, ob sich die Gewichtsverteilung und der Sitz veraendern. Halter, Stecker und Kabelboegen mit abbilden. Luefter
+und Halter duerfen weder die Oeffnung verengen noch den Kopf beruehren.
+Kabel so fuehren, dass Brillenbuegel und Polster beim Absetzen frei bleiben.
+Fuer ein optionales HUD zunaechst die Sichtzone mit einer Attrappe
+kontrollieren. Montage und Abschaltprobe stehen in
+[Schritt 2](Step2.md#oled-display-montieren).
 
 ## Passform-Check
 
-Bevor du zum Finish (Step 2) gehst:
+Erst im Stand mit einer zweiten Person pruefen. Vergleiche die Sicht mit
+und ohne Helm bei gleicher Kopfhaltung. Fuer die erste Bewegungsprobe
+einen freien, ebenen Bereich nutzen.
 
-- [ ] Helm sitzt stabil auf dem Kopf (wackelt nicht)
-- [ ] Visor gibt ausreichend Sicht (nach vorne, nach unten zu den Fuessen)
-- [ ] Kinn/Nacken nicht zu eng (Kopf muss rein- und rauskoennen!)
-- [ ] Genug Platz fuer Elektronik (Display, Pi, Luefter)
-- [ ] Polsterung bequem bei 30+ Minuten Tragen
-- [ ] Luftzirkulation moeglich (nicht alles luftdicht verschlossen)
+- [ ] Einstieg und Absetzen gelingen ohne Kraft und ohne Haengenbleiben, auch mit Brille, Haube und vorgesehenem Kragen.
+- [ ] Die Augen bleiben bei Nicken und Kopfrotation auf Hoehe der Oeffnung. Polster und Schalenkante druecken nicht.
+- [ ] Markierungen vorne, seitlich und am Boden sind direkt erkennbar, auch bei gedaempftem Licht und ohne Elektronik.
+- [ ] Das Visier sitzt fest und laesst sich zum Reinigen oder Austauschen wieder ausbauen. Luftwege bleiben mit Polstern frei.
+- [ ] Das Innenraum-Muster laesst Platz fuer Kopf, Befestigungen und Steckwege. Keine lose Komponente kann in Richtung Gesicht geraten.
+
+Wenn die Sicht fehlt, das Visier beschlaegt, der Helm drueckt oder sich
+verkantet, Helm abnehmen und die betroffene Stelle nacharbeiten. Bei freier
+Sicht, gutem Sitz und leichtem Absetzen geht es zu
+[Schritt 2 - Elektronik und Finish](Step2.md).

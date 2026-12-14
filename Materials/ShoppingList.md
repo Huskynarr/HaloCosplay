@@ -1,21 +1,29 @@
 # Materialsammlung und Einkaufsreferenzen
 
-Aktuelle Produktzuordnung: [zentraler Produktkatalog](../web/products/) und
-[Einkaufslinks mit Auswahlkriterien](Einkaufsliste-Links.md). Budgetwerte in dieser
-Datei sind Planungswerte, keine aktuellen Shop-Angebote.
+Fuer die [erste Unterarmprobe](../Documentation/Guides/Start-Hier.md)
+reichen Papier, Stift, Lineal, Schere, Klebeband und dein Handschuh. Wenn
+der Papierschnitt passt, waehle den naechsten Einkauf nach Bauweise.
+
+| Was willst du zuerst pruefen? | Material fuer ein Muster | Vor dem Grosseinkauf klaeren |
+| --- | --- | --- |
+| [EVA-Schale](../Documentation/Guides/Foam-Bau.md) | EVA-Rest der geplanten Staerke, geeigneter Kleber, Band und Verschluss | Bleibt die Naht beim Oeffnen geschlossen? Bleibt die Armbeuge frei? |
+| [Gedruckter Unterarm](../Documentation/Guides/3D-Druck.md) | Ein kurzer Querschnitt aus dem geplanten Material, bei Bedarf vom Druckservice | Passen Hand und Polster durch die Engstelle? Brauchst du eine Teilung? |
+| [Hybridteil](../Documentation/Guides/Klebetechniken.md) | Ein gebogener EVA-Rest und ein Druckdetail mit passender Auflage | Hebt sich die Kante beim Biegen ab? |
+| [Helm](../BuildGuides/Helmet/Step1.md) | Kartonschablone der Oeffnung, Polsterreste, klares Visiermuster | Stimmen Einstieg, Augenlinie und Platz fuer eine Brille? |
+
+Die Preisbereiche unten sind Rechenannahmen in EUR. Angebote fuer deine
+Auswahl findest du ueber den [Produktkatalog](../web/products/) und die
+[Einkaufslinks mit Auswahlkriterien](Einkaufsliste-Links.md).
 
 ## Projektbezogenes Budget
 
 Die [MJOLNIR-Stueckliste](Mjolnir-BOM.md) ist ein editierbares Beispiel.
 Eine eigene Liste im [Budget-Editor](../web/budget/) bearbeiten oder per
 `suit_budget.py --bom ... --out ...` auswerten. Mengen und Preise richten
-sich nach Profil, Ausstattung, Fertigung und vorhandenem Material. Die
-folgenden Variantenbudgets sind getrennte Planungsbeispiele und werden nicht addiert.
-
-Diese Liste ist nach Kategorien gegliedert. Preise sind Richtwerte (EUR).
-
-**Direkte Kauflinks zu allen Posten:** `Materials/Einkaufsliste-Links.md`
-(Bambu Lab Store, Amazon, Otto, Conrad, Berrybase, supermagnete - Stand Juni 2026).
+sich nach Profil, Ausstattung, Fertigung und vorhandenem Material.
+Mehrere Zeilen decken denselben Zweck ab. Uebernimm nur die Produkte, die
+du am Muster erprobt hast. Rechne Bedarf und Verschnitt fuer jedes Material
+getrennt nach dem [Zuschnitt oder Slicer-Ergebnis](../Documentation/Guides/Kosten.md).
 
 ## Filament (3D-Druck, H2C)
 
@@ -24,7 +32,7 @@ Diese Liste ist nach Kategorien gegliedert. Preise sind Richtwerte (EUR).
 | PETG (Hauptmaterial) | 4-5 kg | 80-125 EUR | Bambu Lab PETG, Overture, eSun |
 | PLA+ (Details/Prototypen) | 1 kg | 20-25 EUR | fuer feine Teile und Tests |
 | TPU (Dichtungen/Flex) | 0.5 kg | 15-20 EUR | Gelenke, Halsmanschette |
-| **Filament gesamt** | | **~115-170 EUR** | +10-15% Reserve fuer Fehldrucke |
+| **Alle drei Materialien im Beispiel** | | **115-170 EUR** | Zusaetzliche Proben separat kalkulieren |
 
 ## Oberflaechenbearbeitung
 
@@ -33,29 +41,37 @@ Diese Liste ist nach Kategorien gegliedert. Preise sind Richtwerte (EUR).
 | Schleifpapier Set (120-800er) | 10-15 EUR | Nass- und Trockenschliff |
 | Filler Primer (Spray, 2-3 Dosen) | 15-25 EUR | Rust-Oleum Filler Primer |
 | XTC-3D Epoxy (Smooth-On) | 25-35 EUR | Selbstnivellierende Beschichtung |
-| Bondo Spot Putty | 8-12 EUR | Fuer Naehte und grosse Luecken |
-| CA-Kleber + Aktivator | 8-12 EUR | Schnellfueller, Verklebung |
-| Epoxy (2K) | 10-15 EUR | Strukturelle Verklebung |
+| Feinspachtel | 8-12 EUR | Kleine Vertiefungen am starren Muster. Klaffende Naehte zuerst neu anpassen. |
+| CA-Kleber + Aktivator | 8-12 EUR | Materialvertraeglichkeit an Druckresten testen |
+| Epoxy (2K) | 10-15 EUR | [Klebeprobe](../Documentation/Guides/Klebetechniken.md) mit gleicher Kontaktflaeche |
 | Kontaktkleber (Pattex/Barge) | 8-15 EUR | Foam-Verklebung (V1/Hybrid-Teile) |
 
 ## Lackierung
 
 | Material | Preis ca. | Hinweis |
 | --- | --- | --- |
-| Rust-Oleum Oregano Satin (3-4 Dosen) | 30-50 EUR | Hauptfarbe Master Chief |
+| Grundfarbe (im Beispiel 3-4 Dosen) | 30-50 EUR | [Farbprobe mit Klarlack](../Documentation/Guides/Lackierung-Finishing.md#referenz-und-farbproben) bei Tageslicht mit deiner Ruestungsvorlage vergleichen |
 | Schwarz matt (1-2 Dosen) | 8-15 EUR | Gelenke, Vertiefungen |
 | Gunmetal/Silber metallic (1 Dose) | 8-12 EUR | Mechanische Details |
 | Matte Clear Coat (2-3 Dosen) | 15-25 EUR | Versiegelung |
 | Acrylfarben (Schwarz, Braun, Silber) | 10-15 EUR | Weathering, Wash, Dry Brush |
 | Rub 'n Buff Silver Leaf | 8-10 EUR | Abplatzer/Kratzer |
 
-## Visor
+<a name="visor"></a>
+
+## Visier
+
+Nimm die Kontur am Helm mit Papier ab. Frage bei einem fertigen Einsatz
+nach Abmessungen, Kruemmung und Befestigungsrand. Fuer die Eigenfertigung
+brauchst du zusaetzlich ein Formwerkzeug und Material fuer Fehlversuche.
+Pruefe die [Durchsicht am eingesetzten Muster](../Documentation/Guides/Lackierung-Finishing.md#toenung-und-durchsicht)
+auch bei gedaempftem Licht. Lass eine dunkle oder verzerrende Scheibe weg.
 
 | Material | Preis ca. | Hinweis |
 | --- | --- | --- |
-| PETG-Folie (0.75-1 mm) | 10-20 EUR | Vakuumformen |
-| iDye Poly (Gold/Orange) | 5-8 EUR | Faerbung |
-| Krylon Looking Glass | 10-15 EUR | Innenseitige Verspiegelung |
+| Klare PETG-Platte fuer einen Formversuch | 10-20 EUR | Abmessungen inklusive Spannrand und Eignung zum Formen pruefen |
+| Fertiges Visier oder vorgetoentes Muster | Angebot einholen | Nur bei passender Form und freier Sicht verwenden |
+| Loesbare Halterung | Nach Entwurf | Zum Reinigen und Wechseln mit Handschuhen erproben |
 
 ## Elektronik - Kernkomponenten
 
@@ -63,10 +79,9 @@ Diese Liste ist nach Kategorien gegliedert. Preise sind Richtwerte (EUR).
 | --- | --- | --- |
 | Raspberry Pi Zero 2 W | 15-20 EUR | HUD-Controller |
 | microSD Karte (64 GB) | 8-12 EUR | Pi OS + Software |
-| Transparentes OLED 1.51" SSD1309 | 15-25 EUR | I2C/SPI, 128x64 |
-| PiSugar 3 Plus (5000 mAh) | 40-50 EUR | UPS fuer Pi |
+| Waveshare Transparent OLED 1,51 Zoll, SSD1309 | 15-25 EUR | Werkseitig SPI. Die [HUD-Demo](../Documentation/Guides/Elektronik-HUD.md) nutzt I2C. Modulkonfiguration vor Kauf klaeren. |
+| Optionale Versorgung fuer einen separaten Pi-Aufbau | Angebot einholen | Fuer den Zero 2 W nennt [PiSugar](https://docs.pisugar.com/docs/product-wiki/battery/pisugar3/pisugar-3-series) die Varianten 3 und 3 Air. Im Helmkonzept sitzt die Versorgung ausserhalb des Helms. |
 | Arduino Nano (Clone) | 5-8 EUR | LED/Luefter-Steuerung |
-| **Elektronik Kern gesamt** | **~85-115 EUR** | |
 
 ## Elektronik - LEDs
 
@@ -78,14 +93,13 @@ Diese Liste ist nach Kategorien gegliedert. Preise sind Richtwerte (EUR).
 | 74AHCT125 Level Shifter | 2-3 EUR | 3.3V -> 5V (Pi zu LEDs) |
 | 330-470 Ohm Widerstaende (10x) | 1-2 EUR | Datenleitung |
 | 1000 uF Kondensatoren (5x) | 2-3 EUR | Stromglaettung |
-| **LEDs gesamt** | **~30-50 EUR** | |
 
 ## Elektronik - Stromversorgung
 
 | Komponente | Preis ca. | Hinweis |
 | --- | --- | --- |
 | 10.000 mAh USB Powerbank (schlank) | 15-25 EUR | LED/Luefter Power |
-| Optional: 2. Powerbank | 15-25 EUR | Fuer 8+ Stunden |
+| Optionale Ersatz-Powerbank | 15-25 EUR | Laufzeit mit realer Last messen und [Bedarf berechnen](../Documentation/Guides/Elektronik-Strombudget.md) |
 | Sicherungen (2-3 A, 3-5 A je nach Pfad) | 3-5 EUR | Nahe Batterie; nie groesser als Stecker/Kabel |
 
 ## Elektronik - Luefter und Audio
@@ -109,62 +123,62 @@ Diese Liste ist nach Kategorien gegliedert. Preise sind Richtwerte (EUR).
 | Kabel Set (AWG 18, 22, 26) | 10-15 EUR | Power + Signal |
 | Schrumpfschlauch Sortiment | 5-8 EUR | Isolierung |
 | Spiralschlauch (6 mm) | 5-8 EUR | Kabelfuehrung im Suit |
-| **Kabel/Stecker gesamt** | **~35-55 EUR** | |
 
 ## Unteranzug und Befestigung
 
 | Material | Preis ca. | Hinweis |
 | --- | --- | --- |
 | Schwarzer Morphsuit/Kompressions-Suit | 20-40 EUR | Basis-Unteranzug |
-| Klettergurt oder MOLLE-Guertel | 30-60 EUR | Lastverteilung |
+| Verstellbarer Kostuemguertel | 30-60 EUR | [Gurtfuehrung](../Documentation/Guides/Unteranzug-Befestigung.md) mit Oberschenkeln und im Sitzen testen |
 | 25 mm Nylon-Gurtband (5 m) | 8-12 EUR | Befestigungsgurte |
 | Quick-Release Schnallen (10x) | 8-15 EUR | ITW Nexus / Duraflex |
 | Industrial Velcro / 3M Dual Lock | 10-15 EUR | Mittlere Teile |
 | Neodym-Magnete 10x3 mm (30x) | 10-15 EUR | Leichte Teile |
 | 6 mm EVA-Foam (Polsterung) | 8-12 EUR | Innenauskleidung |
 | Airsoft Helm-Padding Kit | 10-15 EUR | Memory-Foam Pads |
-| Kinnriemen (Motorrad/Fahrrad) | 5-10 EUR | Helm-Sicherheit |
-| **Befestigung gesamt** | **~110-195 EUR** | |
+| Optionaler Kostuemverschluss | 5-10 EUR | Mit Handschuhen oeffnen und schnelles Absetzen pruefen. Der Kostuemhelm bietet keinen Aufprallschutz. |
 
 ## Komfort und Con-Tag
 
 | Material | Preis ca. | Hinweis |
 | --- | --- | --- |
-| PCM-Kuehlweste | 100-200 EUR | 14 Grad C konstant, kein Kondenswasser (Elektronik!), siehe `Documentation/Guides/Unteranzug-Befestigung.md` |
+| PCM-Kuehlweste | 100-200 EUR | Platzbedarf und Feuchtigkeit am Muster pruefen, siehe [Kuehlweste und Unteranzug](../Documentation/Guides/Unteranzug-Befestigung.md) |
 | Alternative: evaporative Kuehlweste | 30-60 EUR | leichter/guenstiger, aber Verdunstungsfeuchte |
 | Taktische Handschuhe (schwarz) | 15-30 EUR | Basis fuer Spartan-Haende |
 | Balaclava/Sturmhaube (duenn, schwarz) | 8-15 EUR | unter dem Helm, Schweiss + Halsabschluss |
 | Gaffer-Tape (schwarz) | 10-15 EUR | Con-Reparaturkit |
 | Kabelbinder-Sortiment (schwarz) | 8-10 EUR | Con-Reparaturkit |
-| **Komfort gesamt** | **~70-130 EUR** (ohne PCM-Weste) | Reparaturkit + Ersatzsicherungen/-magnete einpacken |
 
-## V3-Zusatz-Hardware (AR, POV, Profi)
+<a name="v3-zusatz-hardware-ar-pov-profi"></a>
 
-Nur fuer V3 (Stufe-C-AR nach `Documentation/Guides/Elektronik-AR-Display.md` und
-`Documentation/Guides/V3-Systemarchitektur.md`). Kommt ZUSAETZLICH zur Elektronik oben.
+## Optionale Technik fuer V3
+
+Waehle einzelne Funktionen aus dem [V3-Entwurf](../Documentation/Guides/V3-Systemarchitektur.md).
+Ein Kamerabild auf einem Display ist ein [stationaerer Versuch](../Documentation/Guides/Elektronik-AR-Display.md).
+Lass die direkte Sicht beim Gehen frei. Plane Versorgung und Rechner
+je nach gewaehltem Aufbau nur einmal ein.
 
 | Komponente | Preis ca. | Hinweis |
 | --- | --- | --- |
-| Raspberry Pi 5 (8 GB) | 180-210 EUR | AR-Rechner (Passthrough); Preisstand 2026 (RAM-Knappheit) |
+| Raspberry Pi 5 (8 GB) | 180-210 EUR | Rechner fuer den Kameraversuch auf der Werkbank |
 | Pi Camera Module 3 (CSI) | 30-40 EUR | Passthrough-Kamera |
-| Aktiver Kuehler fuer Pi 5 | 6-10 EUR | Pflicht im Helm |
+| Aktiver Kuehler fuer Pi 5 | 6-10 EUR | Luftweg und Temperatur am geplanten Einbauort unter Last pruefen |
 | Helm-Display 5-7" (HDMI/DSI) | 40-80 EUR | je nach Optik-Konzept |
 | ESP32 Dev Board | 8-12 EUR | SensorFeeder (IMU, Akku, Luefter) |
-| MPU6050 IMU-Modul | 5-8 EUR | Heading fuers HUD |
+| MPU6050 IMU-Modul | 5-8 EUR | Beschleunigung und Drehrate |
 | 5V/5A Step-Down (Pololu D24V50F5/UBEC) | 15-25 EUR | LiPo -> 5V-Schienen |
 | 3S LiPo 5.000 mAh (XT60) | 35-50 EUR | nur mit BMS/Schutz, siehe Batterie-Guide |
 | LiPo-Balancer-Ladegeraet | 30-50 EUR | NIE im Kostuem laden |
 | 20.000 mAh USB-C PD Powerbank | 30-50 EUR | Alternative zur LiPo-Loesung |
 | Mini-Action-Cam (POV) | 150-400 EUR | autark, Insta360/DJI, optional |
 | Voice-Changer-Modul | 20-40 EUR | falls nicht DIY ueber PAM8403/MAX4466 |
-| **V3-Zusatz gesamt** | **~400-750 EUR** (ohne Action-Cam) | + Exoskelett-Material laut `Documentation/Guides/Exoskelett.md` |
 
 ## Schuhe
 
-- Platform/Chunky Sneaker als Basis
-- Buffalo London Sneaker High: https://www.zalando.de/buffalo-london-sneaker-high-black-bub12n001-q11.html
-- Buffalo London Sneaker Low: https://www.zalando.de/buffalo-london-sneaker-low-black-bub12o001-q11.html
-- Weitere Hinweise: `Materials/Shoes.md`
+Probiere zuerst ein vorhandenes Paar mit den vorgesehenen Socken. Plane
+fuer die [abnehmbaren Schuhabdeckungen](Shoes.md) Papier, EVA-Reste oder
+Druckproben und verstellbare Baender ein. Die Sohle bleibt frei. Pruefe
+beim Abrollen, ob sich Kappe und Ferse gegeneinander bewegen koennen.
 
 ## Prop-Waffe (optional)
 
@@ -190,23 +204,26 @@ Die frueheren Beispiel-ASINs werden nicht als gepruefte Angebote weitergefuehrt.
 | Farben/Lack | Baumarkt, Amazon, Airbrush-Fachhandel |
 | Magnete | supermagnete.de, Amazon |
 
-## Kosten-Zusammenfassung (V2 mit H2C)
+<a name="kosten-zusammenfassung-v2-mit-h2c"></a>
 
-| Kategorie | Preis ca. |
-| --- | --- |
-| Filament | 115-170 EUR |
-| Oberflaechenbearbeitung | 75-115 EUR |
-| Lackierung | 80-130 EUR |
-| Visor | 25-45 EUR |
-| Elektronik komplett | 175-290 EUR |
-| Unteranzug + Befestigung | 110-195 EUR |
-| Schuhe | 60-120 EUR |
-| Komfort und Con-Tag (ohne PCM-Weste) | 70-130 EUR |
-| Prop-Waffe (optional) | 40-75 EUR |
-| **Gesamt (V2)** | **~750-1.270 EUR** |
-| V3-Zusatz-Hardware (optional, ohne Action-Cam) | +400-750 EUR |
+## Einkauf fuer zwei gedruckte Unterarmschalen
 
-**Hinweis:** Diese Beispielrechnung umfasst Material und setzt einen bereits verfuegbaren Drucker voraus. Drucker, Tools (Loetkolben, Dremel, Airbrush etc.), Fehldrucke, Versand und Nachkaeufe sind je Projekt separat einzutragen. Fuer die Gesamtbudget-Planung siehe `Documentation/Guides/Kosten.md` und den [Budget-Editor](../web/budget/).
+Angenommen, der Slicer meldet fuer beide Schalen samt Stuetzen 690 g
+PETG. Mit 80 g fuer Proben und 240 g passendem Restmaterial fehlen
+530 g. Bei 1-kg-Rollen kommt eine Rolle auf die Einkaufsliste.
+
+| Einkaufseinheit | Anzahl | Angenommener Einzelpreis | Betrag |
+| --- | ---: | ---: | ---: |
+| PETG, 1 kg | 1 | 22 EUR | 22 EUR |
+| Gurtband, 5 m | 1 | 9 EUR | 9 EUR |
+| Passende Schnallen, 2er-Pack | 2 | 4 EUR | 8 EUR |
+| Gemeinsamer Versand | 1 | 6 EUR | 6 EUR |
+| **Einkaufsbetrag** | | | **45 EUR** |
+
+Der Entwurf hat zwei Verschluesse pro Seite. Drucker, Werkzeug und
+Polster sind vorhanden. Strom und Lackierung sind separat zu kalkulieren.
+Fuer einen anderen Entwurf ersetze die Mengen im [Budget-Editor](../web/budget/)
+und notiere, welche Angebote noch fehlen.
 
 ## Optionales Nebelmodul
 

@@ -38,8 +38,8 @@ main{width:100%;min-width:0;padding:clamp(1.7rem,3vw,3.8rem) clamp(2rem,4vw,4.6r
 #doc:focus-visible{outline-offset:7px}
 .cover{display:grid;grid-template-columns:1.16fr 1fr;align-items:center;position:relative;background:radial-gradient(ellipse at 75% 50%,#2F3A31 0,transparent 58%),#151F26;border-radius:12px;overflow:hidden;border:1px solid #425144}
 .cover-copy{padding:clamp(1.45rem,2.7vw,3rem) 0 clamp(1.45rem,2.7vw,3rem) clamp(1.4rem,2.8vw,3rem);position:relative;z-index:1}
-.cover h1{font-size:clamp(3.2rem,5.25vw,5.25rem);letter-spacing:.015em;line-height:1;color:#f5fbfb}
-.cover h1 span{display:block;color:var(--olive);font-size:.5em;letter-spacing:-.025em;line-height:1.2;margin-top:.2em}
+.cover h1{font-size:clamp(2.35rem,4.35vw,4.8rem);letter-spacing:.015em;line-height:1;color:#f5fbfb}
+.cover h1 span{display:block;text-wrap:balance;color:var(--olive);font-size:.5em;letter-spacing:-.025em;line-height:1.2;margin-top:.2em}
 .cover p{max-width:47ch;color:#cfdee5;font-size:1.15rem;line-height:1.55;margin:1.2rem 0 1.7rem}
 .cover img{display:block;width:100%;height:auto}
 .cover-links{display:flex;gap:.5rem 1.3rem;align-items:center;flex-wrap:wrap}
@@ -57,6 +57,8 @@ main{width:100%;min-width:0;padding:clamp(1.7rem,3vw,3.8rem) clamp(2rem,4vw,4.6r
 #step-label{color:var(--gold);font-size:.99rem;font-weight:600;margin:0 0 .35rem}
 #start-journey{flex:none;color:var(--accent);border-color:currentColor}
 #path-info,footer{color:var(--dim);font-size:1rem}
+.topic-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:0 2rem;list-style:none;padding:0}
+.topic-links a{display:flex;align-items:center;min-height:44px;padding:.65rem 0;border-top:1px solid var(--line);font-size:1.08rem}
 .reference details{border-top:1px solid var(--line)}
 .reference summary{padding:1rem 0;font-size:1.12rem}
 .reference p{max-width:74ch;color:var(--dim)}
@@ -142,8 +144,8 @@ td:first-child{min-width:3rem}
  .cover{display:block;background:radial-gradient(ellipse at 84% 18%,#30382D,transparent 60%),#151F26}
  .cover-copy{padding:1.15rem}
  .cover img{position:absolute;right:-5%;top:.2rem;width:43%}
- .cover h1{font-size:clamp(1.82rem,8.2vw,3.15rem);line-height:1.1;max-width:63%;min-height:24vw;display:flex;flex-direction:column;justify-content:center}
- .cover h1 span{font-size:.57em}
+ .cover h1{font-size:clamp(1.42rem,7.15vw,3.15rem);line-height:1.1;max-width:63%;min-height:24vw;display:flex;flex-direction:column;justify-content:center}
+ .cover h1 span{font-size:max(1rem,.57em)}
  .cover p{font-size:1.035rem;margin:.95rem 0 1.15rem}
  .cover-links{align-items:flex-start;gap:.15rem .65rem}
  .cover-links .btn{width:100%}
@@ -167,6 +169,28 @@ td:first-child{min-width:3rem}
  .cover-copy{padding:.85rem}
  .variant-pick span strong{display:block}
  .variant-pick{overflow-wrap:anywhere;font-size:.9rem}
- .cover h1{font-size:1.72rem}
+ .cover h1{font-size:1.42rem}
 }
 @media(max-height:32rem){header,.side-top{position:static}:root{scroll-padding-top:.5rem}#sidebar{top:0;height:100vh}}
+.pdf-links{display:grid;gap:.7rem;margin:1.5rem 0}
+.pdf-links .part-row{justify-content:space-between;flex-wrap:wrap}
+#doc:not(.home) .topic-links{max-width:none;padding:0}
+#doc:not(.home) .topic-links li{margin:0}
+#doc:not(.home) .topic-links p{color:var(--dim);margin:0 0 1.35rem;font-size:1rem;line-height:1.45}
+.contents{border-block:1px solid var(--line);margin-block:1.2rem}
+.contents summary{color:var(--accent)}
+.article-end{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;max-width:57rem;margin:2.5rem auto 0;border-top:1px solid var(--line);padding-top:1rem}
+@media print{
+  :root{color-scheme:light}
+  :root,body,#doc *{color:black!important;background:white!important}
+  header,#breadcrumb,#sidebar,.contents,.article-end,#journey-foot,.catalog-context,.skip-link{display:none!important}
+  #layout{display:block}
+  main{padding:0}
+  #doc:not(.home){font-size:11pt}
+  #doc .scrollable{overflow:visible}
+  #doc pre{white-space:pre-wrap;width:auto}
+  table{font-size:9pt;overflow-wrap:anywhere}
+  td,th{min-width:0;padding:.3em}
+  h1,h2,h3{break-after:avoid}
+  tr,li{break-inside:avoid}
+}

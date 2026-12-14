@@ -1,146 +1,96 @@
-# Fehlerbehebung
+# Fehler an der Cosplay-Ruestung finden und beheben
 
-> **Level:** [A] Anfaenger | [F] Fortgeschritten | [P] Profi  |  **Varianten:** alle
+Stell fest, wann der Fehler zum ersten Mal auftritt. Passt die Fuge
+bereits auf dem Tisch nicht, pruefst du zuerst die Teile. Tritt der
+Fehler erst am Koerper auf, vergleiche die Schale mit und ohne ihre
+Aufhaengung. Veraendere pro Versuch eine Sache und behalte ein Muster
+des letzten funktionierenden Zustands.
 
-Haeufige Probleme und Loesungen, geordnet nach Kategorie.
+## Die Haelften der Druckschale passen nicht zusammen
 
-## Elektronik
+Lege die Teile ohne Kleber aneinander. Richte eine markante Kante und
+die Mitte der Naht aus. Fixiere sie lose mit Krepp. Vergleiche die beiden
+Enden und schau von innen gegen das Licht.
 
-### Display bleibt schwarz
-
-| Pruefschritt | Wie | Erwartet |
-| --- | --- | --- |
-| I2C-Adresse | `i2cdetect -y 1` | 0x3C oder 0x3D sichtbar |
-| Spannung | Multimeter an VCC/GND | 3.3V (NICHT 5V!) |
-| Kabel | SDA und SCL vertauschen und testen | Oft falsch angeschlossen |
-| Verbindung | Stecker fest? Kabel durchmessen | Durchgang auf allen 4 Leitungen |
-
-Falls `i2cdetect` keine Adresse zeigt: I2C nicht aktiviert (`raspi-config` pruefen) oder Hardware-Defekt.
-
-### Pi startet staendig neu
-
-| Ursache | Diagnose | Loesung |
-| --- | --- | --- |
-| Unterspannung | `vcgencmd get_throttled` (nicht 0x0) | Dickeres USB-Kabel, staerkere Powerbank (min 2A) |
-| USB-Kabel zu duenn/lang | Spannung am Pi messen (muss >4.8V sein) | Kurzes, dickes Kabel (max 30 cm fuer Daten) |
-| Defekte SD-Karte | Boot-Schleife, kein SSH | SD-Karte neu flashen, Marken-SD nutzen |
-| Zu viel Last | Passiert bei vielen Peripheriegeraeten | Peripherie einzeln testen, Sternverkabelung |
-
-### LEDs flackern
-
-| Ursache | Diagnose | Loesung |
-| --- | --- | --- |
-| Fehlende gemeinsame Masse | GND von LED-Strip und Arduino/Pi nicht verbunden | ALLE GND zusammenfuehren! |
-| Datenleitung zu lang | Signal degradiert ueber >30 cm | Kabel kuerzen, 330 Ohm Widerstand am Data-In |
-| Fehlender Kondensator | Spannungsspitzen beim Einschalten | 1000 uF Elko an +5V/GND des Strips |
-| Level-Mismatch | Pi 3.3V Signal an 5V LED | 74AHCT125 Level Shifter einsetzen |
-| Falscher LED-Typ im Code | WS2812B vs SK6812 | LED-Typ in der Library korrekt setzen |
-
-### Luefter machen Geraeusche
-
-| Ursache | Loesung |
+| Beobachtung | Naechster Versuch |
 | --- | --- |
-| Lose Montage | Fester mit Klett fixieren, Gummi-Unterlegscheibe |
-| Unwucht | Anderen Luefter versuchen (Billig-Luefter haben oft Unwucht) |
-| Kabelkontakt | Kabel beruehrt Luefterblatt - umverlegen |
-| Resonanz mit Helm | Weichen Schaumstoff zwischen Luefter und Helmwand |
+| Die Fuge schliesst nur unter Druck. | Loese das Krepp und lege die Schnittkante auf die Kontur aus dem Modell. Steht ein Ende hoch, pruefe Verzug und Drucklage. |
+| Der Versatz wird zum Ende hin immer groesser. | Vergleiche Dateistand, Einheit und die Skalierung beider Segmente im Slicer. Pruefe auch, ob das linke und rechte Teil vertauscht sind. |
+| Nur die Seite am Druckbett klemmt. | Vergleiche die untersten Schichten mit der Wand darueber. Drucke den Rand als kurzen Abschnitt mit korrigierter erster Schicht. |
+| Ohne Passstift liegt die Naht sauber an. | Pruefe den Sitz einzeln. Markiere am Stift die Einstecktiefe und vergleiche sie mit der Aufnahme. Suche nach Resten von Stuetzmaterial. |
+| Eine Schicht trennt sich beim Anpassen. | Lege das Teil beiseite. Untersuche am Probedruck, wo die Trennung zur Druckrichtung liegt. Vergleiche Profil, Materialzustand und Schichtbild. |
 
-### Audio brummt/rauscht
+Bei einer sichtbaren Stufe im Visierfalz lohnt sich eine
+[zweite Drucklage](3D-Druck.md#druckorientierung) fuer diesen Ausschnitt.
+Vergleiche, bei welcher Lage du die Stuetzen entfernen kannst, ohne die
+Auflagekante zu beschaedigen.
 
-| Ursache | Loesung |
+## Die EVA-Naht reisst beim Oeffnen
+
+Wiederhole die Bewegung mit einem gebogenen Reststueck. Sieh dir beide
+Seiten der offenen Fuge an.
+
+- **Kleber nur auf einer Seite.** Vergleiche die beiden Oberflaechen.
+  Pruefe, ob die Platte auf einer Seite eine andere Haut, Staub oder
+  eine Beschichtung hat. Wiederhole die [Klebeprobe](Klebetechniken.md#klebeprobe-anlegen-und-beurteilen)
+  mit der vorgesehenen Vorbereitung.
+- **Schaum neben der Naht gerissen.** Beobachte, ob die gesamte Bewegung
+  an einem kurzen Einschnitt endet. Verlege die Oeffnung an eine andere
+  Kante oder vergroessere am Papiermuster den Bereich, der sich bewegen darf.
+- **Die Naht steht schon ohne Bewegung offen.** Lege die Segmente einzeln
+  an die Vorlage. Stimmen die Radien nicht ueberein, korrigiere die
+  [Form und die Schnittwinkel](Foam-Bau.md) vor dem naechsten Klebeversuch.
+
+## Der Lack platzt ab oder wird an einer Kante blank
+
+Ziehe einen weichen Papierstreifen zwischen den montierten Teilen durch.
+Klemmt er beim Beugen, suche am Nachbarteil nach der passenden Abriebspur.
+Pruefe die Ueberlappung zuerst mit einem unlackierten Muster. Eine weitere
+Lackschicht nimmt an dieser Stelle noch mehr Platz weg.
+
+Laesst sich die Farbe auch am unbewegten Reststueck loesen, beschichte
+drei Reste derselben Platte. Lass den ersten nach der Grundierung, den
+zweiten nach der Farbe und den dritten nach dem Klarlack stehen. Vergleiche
+die Muster nach der jeweils vorgesehenen Aushaertung in derselben Biegung.
+So kannst du den [Lackaufbau](Lackierung-Finishing.md) ab der ersten
+fehlerhaften Schicht erneut pruefen.
+
+## Helm und Schalen passen einzeln
+
+Beginne mit der [Anprobe nach Koerperregion](Anfaengerfehler.md).
+Wenn zwei Schalen gegeneinander schlagen, markiere die erste Beruehrung
+auf beiden Kanten. Wiederhole die Bewegung mit nur einer Schale am Gurt.
+Wandert schon diese, pruefe die [Aufhaengung](Unteranzug-Befestigung.md),
+bevor du Material von der anderen abschneidest.
+
+## Das Visier beschlaegt oder spiegelt
+
+Bleib stehen und nimm den Helm ab. Pruefe die Sicht im Sitzen und mit
+Begleitung erneut. Schalte Effektlicht und Anzeige aus. Verschwindet die
+Stoerung sofort, decke am abgesetzten Helm nacheinander die Lichtquellen
+ab. Ein Lichtreflex braucht eine andere Korrektur als Feuchtigkeit.
+
+Vergleiche bei Beschlag die [Luftwege](Elektronik-Luefter.md) am leeren
+Helm und mit eingesetzten Polstern. Pruefe auch die Austritte hinten
+mit dem Kragen in Position. Verwende nur fuer die konkrete Scheibe und
+Beschichtung freigegebene Pflegemittel. Bei eingeschraenkter direkter Sicht
+bleibt der Helm ab.
+
+## Die Elektronik funktioniert nur ausserhalb der Ruestung
+
+Teste das betroffene Modul ungetragen an der Werkbank. Schalte den Aufbau
+vor Aenderungen aus. Vergleiche mit dem letzten funktionierenden Aufbau,
+einschliesslich Kabeln und Steckern. Bei Beschaedigung oder ungewoehnlicher
+Erwaermung den Versuch abbrechen und die [Sicherheitshinweise](Sicherheit.md)
+beachten.
+
+| Symptom | So grenzt du es ein |
 | --- | --- |
-| Fehlender AC-Koppelkondensator | 47 uF Elko zwischen MAX4466 Out und PAM8403 In |
-| Ground Loop | Alle GND an einem Punkt zusammenfuehren |
-| Zu lange Audiokabel | Kabel so kurz wie moeglich |
-| Mikrofonposition | Mikrofon weiter vom Luefter entfernt montieren |
+| Display bleibt schwarz | Vergleiche Modulrevision, Schnittstellenmodus und Anschlussplan mit der Herstellerdemo. Der [HUD-Code](Elektronik-HUD.md) erwartet eine bestimmte Schnittstelle. |
+| Rechner startet beim Einschalten der Effekte neu | Pruefe im [Strombudget](Elektronik-Strombudget.md), welche Verbraucher sich eine Versorgung teilen und wann sie gleichzeitig anlaufen. |
+| LEDs flackern | Vergleiche einen konstanten Effekt am einzelnen Modul mit dem Gesamtsystem. Notiere, ob die Stoerung mit Helligkeit, Kabelweg oder Bewegung zusammenhaengt. |
+| Luefter klappert | Pruefe am stromlosen Modul, ob Gitter, Polster oder Leitung ans Laufrad reichen. Vergleiche die Befestigung am Tisch und an der Schale. |
+| Stimme brummt oder pfeift | Vergleiche das [Audiomodul](Elektronik-Audio.md) einzeln und zusammen mit dem Luefter. Pruefe Mikrofonlage und Abstand zum Lautsprecher, bevor du den Einbau aenderst. |
 
-## 3D-Druck
-
-### Teile passen nicht zusammen
-
-| Ursache | Loesung |
-| --- | --- |
-| Thermische Schrumpfung | 0.2-0.3 mm Toleranz auf Passflaechen |
-| Unterschiedliche Skalierung | Alle Teile einer Region mit gleichem Faktor drucken |
-| Elephant's Foot | First-Layer-Kalibrierung pruefen, Elephant Foot Compensation 0.1-0.15 mm |
-| Warping | Brim nutzen (8 mm+), Bauraum geschlossen halten |
-
-**Quick Fix:** Passflaeche mit Dremel/Schleifpapier nacharbeiten, Spalt mit CA-Kleber + Bondo fuellen.
-
-### Layer-Trennung (Delamination)
-
-| Ursache | Loesung |
-| --- | --- |
-| Zu niedrige Drucktemperatur | +5-10 C auf Hotend |
-| Zugluft/offener Bauraum | Tueren schliessen, nicht neben Fenster |
-| Zu hohe Druckgeschwindigkeit | Fuer kritische Teile auf 150 mm/s reduzieren |
-| Feuchtes Filament | Filament trocknen (60 C, 4-6 Stunden) |
-
-### Support-Narben auf sichtbarer Flaeche
-
-| Loesung |
-| --- |
-| Druckorientierung aendern (sichtbare Seite aufs Bett oder nach oben) |
-| Support Z-Gap auf 0.2 mm erhoehen |
-| Support Interface 100% Dichte mit Concentric Pattern |
-| Narben nachschleifen + Filler Primer |
-
-## Mechanik / Passform
-
-### Ruestung passt nicht
-
-| Problem | Loesung |
-| --- | --- |
-| Zu eng (geht nicht ueber Arm/Bein) | Skalierung +3-5%, oder Oeffnung vergroessern (Dremel) |
-| Zu weit (rutscht, wackelt) | Mehr Polsterung innen (EVA Foam Spacer), Gummiband |
-| Kann nicht sitzen | Oberschenkel-Befestigung lockerer machen, Segmente kuerzer |
-| Schultern blockieren Arme | Schulterstueck-Ausschnitt vergroessern |
-| Helm zu eng | Polsterung duenner machen, Innenraum nachschleifen |
-| Helm zu weit | Dickere Polsterung, Kinnriemen enger |
-
-### Teile fallen ab
-
-| Ursache | Loesung |
-| --- | --- |
-| Klett zu schwach | Industrial Velcro oder 3M Dual Lock verwenden |
-| Magnete zu schwach | Groessere Magnete (12x3 statt 10x3), oder stapeln |
-| Magnete falsch gepolt | Raus nehmen, richtig einsetzen, Polaritaet markieren! |
-| Gurt zu locker | Kuerzen, Schnalle enger stellen |
-| Schweiss loest Kleber | Mechanische Befestigung (Nieten, Schrauben) statt nur Kleber |
-
-## Lackierung
-
-### Farbe blaettert ab
-
-| Ursache | Loesung |
-| --- | --- |
-| Fehlende/schlechte Grundierung | Richtig grundieren (Filler Primer, anschleifen, Primer, anschleifen) |
-| Zu dicke Farbschichten | Mehrere DUENNE Schichten, je 15-20 Min trocknen |
-| Nicht durchgetrocknet | Zwischen Schichten mindestens 24h warten |
-| Falscher Lack auf Plastik | Lack fuer Kunststoff verwenden (Krylon Fusion, Rust-Oleum 2X) |
-| Flex-Bereich (Gelenke) | Flexiblen Klarlack nutzen, oder diese Bereiche nicht dick lackieren |
-
-### Weathering sieht unnatuerlich aus
-
-| Problem | Loesung |
-| --- | --- |
-| Zu gleichmaessig | Weathering sollte UNGLEICHMAESSIG sein - fokussiere auf Kanten und logische Abnutzungsstellen |
-| Zu viel auf einmal | Langsam aufbauen, Schicht fuer Schicht, zwischendurch zuruecktreten und bewerten |
-| Falsches Silber | Mattes Silber/Gunmetal nutzen, KEIN glaenzendes Chrome |
-| Wash trocknet fleckig | Wash duenner anmischen, schneller abwischen, auf kleinen Bereich konzentrieren |
-
-### Visor beschlaegt
-
-| Loesung |
-| --- |
-| Luefter pruefen (Intake + Exhaust richtig herum?) |
-| Anti-Beschlag-Spray (z.B. fuer Schwimmbrillen) innen auftragen |
-| Kleinen Spalt oben/unten am Visor lassen (Luftzirkulation) |
-| Bei hoher Luftfeuchtigkeit: mehr Pausen, Helm oefter abnehmen |
-
-**Ausfuehrliche Loesungen** (Cat Crap, Pinlock-Technik, Nasenabweiser, Kinndeflektoren): siehe `Documentation/Guides/Praxis-Tipps-Fortgeschritten.md` Abschnitt 2.
-
-## Weiterfuehrend
-
-- **Fortgeschrittene Praxis-Tipps:** `Documentation/Guides/Praxis-Tipps-Fortgeschritten.md`
-- **LED-Visor-Forschung:** `Documentation/Guides/LED-Visor-Forschung.md`
+Halte fest, womit sich der Fehler wiederholen liess. Teste nach der
+Korrektur denselben Ablauf und anschliessend das [Ablegen des Kostuems](Checklisten.md).

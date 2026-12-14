@@ -15,6 +15,48 @@ Dann im Browser oeffnen:
 
     http://localhost:8000/web/
 
+## Werkstattanleitungen und Sitemap
+
+Die Auswahl in `articleGroups` am Ende von [content.js](content.js) ordnet
+jeder Bauanleitung eine Adresse, einen Titel und eine Kurzbeschreibung zu.
+Die Inhalte bleiben in den verlinkten Markdown-Dateien. Die Seiten unter
+[anleitungen/](anleitungen/) lassen sich ohne JavaScript lesen. In der
+App fuehren dieselben Themen zu den bisherigen Lesezeichen mit Fortschritt.
+
+Die Gliederung nach Themen mit Kurzbeschreibungen und der maschinenlesbare
+Index orientieren sich an der [Beispielsammlung von Flowith](https://github.com/flowith-ai/awesome-gpt-6.3-astra).
+Der [JSONL-Index](anleitungen/index.jsonl) enthaelt pro Zeile eine Anleitung
+mit Titel, Thema, Quelle, Kurzbeschreibung, URL und direkten Links zu den
+Ueberschriften der Ebenen 2 und 3. Suche z.B. mit
+`rg -i 'armbeuge' web/anleitungen/index.jsonl`. Alle Inhalte kommen aus diesem
+Projekt. Der [Skalierungsrechner](skalierung/) veranschaulicht das Beispiel
+im [Druckkapitel](../Documentation/Guides/3D-Druck.md) mit eigenen Messwerten.
+
+Nach Aenderungen an einer dieser Anleitungen ab Repository-Wurzel ausfuehren
+und die geaenderten HTML-Dateien mit einchecken:
+
+    node tools/suit_articles.cjs
+    python3 tools/suit_sitemap.py
+    node --test Tests/Automation/articles.test.cjs
+
+Der Generator verwendet die vorhandene lokale Marked-Version. Bei einer
+entfernten Seite auch deren alten Ausgabeordner entfernen. Der Test
+prueft den Stand der HTML-Dateien, Links und Sprungmarken. Die Sitemap
+enthaelt nur kanonische HTML-Adressen, keine Markdown-Dateien oder
+Weiterleitungen.
+
+Die deutschen Markdown-Quellen bleiben ASCII. Die Webansicht setzt
+eindeutige Wortformen aus [orthography.js](orthography.js) in Fliesstext
+mit Umlauten und Eszett. Neue Schreibweisen bei Bedarf ergaenzen.
+Mehrdeutige Woerter wie Masse und Massen fuer das Gewicht beibehalten,
+fuer Abmessungen z.B. Messwerte schreiben. Codebeispiele und Linkziele
+werden nicht umgeschrieben.
+
+Die Druckvorlage liegt unter `Documentation/Guides/Unterarm-Passprobe.svg`.
+Bei einer Aenderung die PDF-Datei in A4 quer neu exportieren, z.B. mit
+`cairosvg Documentation/Guides/Unterarm-Passprobe.svg -o Documentation/Guides/Unterarm-Passprobe.pdf`.
+Die Kontrolllinie ist 100 mm lang, die Streifen je 260 mm.
+
 ## Deploy
 
 Der Deploy erfolgt automatisch via `.github/workflows/pages.yml` bei jedem push

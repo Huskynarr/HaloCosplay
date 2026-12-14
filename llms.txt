@@ -5,15 +5,28 @@
 > Enthalten sind Bauraum-CAD, Konfigurator, Budget-Editor, Bauanleitungen und
 > Elektronikbeispiele. Keine fertigen Halo-Detailmodelle oder Hardwarefreigaben.
 
-Web-App: https://huskynarr.is-a.dev/HaloCosplay/
+Web-App: https://huskynarr.is-a.dev/HaloCosplay/web/
 Repository: https://github.com/Huskynarr/HaloCosplay
+
+## Praktische Bauanleitungen
+
+- [Alle Bauanleitungen als HTML](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/)
+- [Kapitelindex als JSONL](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/index.jsonl) mit Thema, Kurzbeschreibung, kanonischer URL, Quelldatei und verlinkten Abschnitten je Anleitung
+- [Erste Unterarmschale aus Papier](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/unterarmschale/)
+- [Master-Chief-Ruestung zusammenbauen](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/master-chief-ruestung/)
+- [EVA-Foam schneiden und formen](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/eva-foam/)
+- [3D-Druck und Skalierung](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/3d-druck/)
+- [STL-Skalierungsrechner fuer Armschienen](https://huskynarr.is-a.dev/HaloCosplay/web/skalierung/)
+- [Helm und Visier anpassen](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/helm/)
+- [Unteranzug und Gurte](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/befestigung/)
+- [Lackierung und Gebrauchsspuren](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/lackierung/)
 
 ## Einstieg und Konfiguration
 
-- [Eigenes Projekt konfigurieren](https://huskynarr.is-a.dev/HaloCosplay/Documentation/Guides/Mjolnir-Konfiguration.md)
+- [Eigenes Projekt konfigurieren](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/projektprofil/)
 - [Mehrprofil-Konfigurator](https://huskynarr.is-a.dev/HaloCosplay/web/configurator/)
 - [Budget-Editor](https://huskynarr.is-a.dev/HaloCosplay/web/budget/)
-- [Messdefinitionen](https://huskynarr.is-a.dev/HaloCosplay/Documentation/Guides/Mjolnir-Massanpassung.md)
+- [Messdefinitionen](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/masse-nehmen/)
 - [Parametrisches CAD](https://huskynarr.is-a.dev/HaloCosplay/Design/Parametric/README.md)
 
 Template.json enthaelt 32 unbekannte Masse, Demo.json ausschliesslich
@@ -26,10 +39,10 @@ Festigkeitsbemessung oder Herstellerintegration.
 
 - [Systementwurf](https://huskynarr.is-a.dev/HaloCosplay/Documentation/Guides/Mjolnir-Systementwurf.md)
 - [Fertigung und Schnittstellen](https://huskynarr.is-a.dev/HaloCosplay/Documentation/Guides/Mjolnir-Fertigung.md)
-- [Ruestungsreferenz](https://huskynarr.is-a.dev/HaloCosplay/Documentation/Guides/Authentizitaet-Referenz.md)
-- [Bauwege](https://huskynarr.is-a.dev/HaloCosplay/Documentation/Guides/Varianten.md)
+- [Ruestungsreferenz](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/mark-vi-mark-vii/)
+- [Bauwege](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/foam-oder-3d-druck/)
 - [Exoskelett und eigener Traeger](https://huskynarr.is-a.dev/HaloCosplay/Documentation/Guides/Exoskelett.md)
-- [Elektronik](https://huskynarr.is-a.dev/HaloCosplay/Documentation/Guides/Mjolnir-Elektronik.md)
+- [Elektronik](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/elektronik/)
 - [Einkauf fuer einen Prototyp](https://huskynarr.is-a.dev/HaloCosplay/Materials/Mjolnir-Einkauf-Prototyp.md)
 
 ## Nachweise und Betrieb
@@ -38,7 +51,7 @@ Festigkeitsbemessung oder Herstellerintegration.
 - [Physische Abnahme](https://huskynarr.is-a.dev/HaloCosplay/Tests/TestReports/Mjolnir-Abnahme.md)
 - [Messebetrieb](https://huskynarr.is-a.dev/HaloCosplay/Documentation/Guides/Mjolnir-Messebetrieb.md)
 - [Messeanzeige](https://huskynarr.is-a.dev/HaloCosplay/Code/Exhibition/README.md)
-- [Sicherheit](https://huskynarr.is-a.dev/HaloCosplay/Documentation/Guides/Sicherheit.md)
+- [Sicherheit](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/sicherheit/)
 - [Convention-Regeln](https://huskynarr.is-a.dev/HaloCosplay/Documentation/Guides/Convention-Regeln.md)
 
 Nachweise gehoeren zum jeweiligen Projekt und zur dokumentierten Revision.

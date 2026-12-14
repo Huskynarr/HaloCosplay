@@ -5,7 +5,6 @@
   "use strict";
 
   var ROOT = "../"; // app in /web/, markdown at repo root
-  var TOP_DIRS = ["Documentation/", "Code/", "Materials/", "Resources/", "Design/", "BuildGuides/", "Tests/", "Progress/"];
   var NS = "mfm:";
   var VARIANTS = ["V4", "V1", "V2", "V3"];
   var PARTS = "ruestungsteile";
@@ -39,12 +38,19 @@
   var G = window.SuitGuide;
   // Markdown is repository content, but it is still rendered as untrusted
   // input: parse, then sanitize, and fail closed if the sanitizer is missing.
-  function renderMarkdown(md) {
+  const byFile = new Map(ARTICLES.map(article => [article.file, article]));
+  function renderMarkdown(md, file) {
     // Limit this normalization to raw HTML tokens, keeping code examples intact.
     // Avoid inline-handler CSP warnings at parse time. DOMPurify still validates
     // the entire output and drops data attributes (guide.js).
     const renderer = new marked.Renderer();
-    renderer.html = raw => raw.replace(/(\s)on([a-z]+)(?=\s*=)/gi, '$1data-ignored-$2');
+    if (byFile.has(file) || file === 'Materials/ShoppingList.md') renderer.text = guideText;
+    renderer.html = raw => {
+      // Preserve old section links as inert fragments through sanitization.
+      const alias = /^<a name="([a-z0-9-]+)">$/.exec(raw);
+      if (alias) return '<a href="#' + alias[1] + '">';
+      return raw.replace(/(\s)on([a-z]+)(?=\s*=)/gi, '$1data-ignored-$2');
+    };
     return G.sanitize(window.DOMPurify, marked.parse(md, {renderer}));
   }
   function hashStr(s) { var h = 0, i; for (i = 0; i < s.length; i++) { h = (h << 5) - h + s.charCodeAt(i); h |= 0; } return Math.abs(h).toString(36); }
@@ -69,19 +75,18 @@
   }
 
   var home, library = false, initialTitle, mobile, request;
-  function label(text) {
-    return text.replace(/Ruestung/g,'Rüstung').replace(/Waerme/g,'Wärme').replace(/Anfaenger/g,'Anfänger')
-      .replace(/Masse nehmen/g,'Maße nehmen').replace(/Masse und Passform/g,'Maße und Passform')
-      .replace(/Schubduesen/g,'Schubdüsen').replace(/Uebersicht/g,'Übersicht').replace(/uebersicht/g,'übersicht');
-  }
   function navLink(item, num) {
     var a = document.createElement('a');
     var pages = {'profile-configurator':'configurator/', 'budget-planner':'budget/', 'product-catalog':'products/'};
-    a.href = pages[item.file] || '#' + item.file;
+    const article = byFile.get(item.file);
+    if (article) {
+      a.href = 'anleitungen/' + article.slug + '/';
+      a.dataset.guide = item.file;
+    } else a.href = pages[item.file] || '#' + item.file;
     a.className = 'navlink';
     a.setAttribute('data-file', item.file);
     if (num) a.setAttribute('data-step',String(num).padStart(2,'0'));
-    a.textContent = label(item.title);
+    a.textContent = item.title;
     return a;
   }
   function buildNav() {
@@ -167,7 +172,7 @@
           if (!response.ok) throw Error();
           const source = await response.text();
           const template = document.createElement('template');
-          template.innerHTML = renderMarkdown(source);
+          template.innerHTML = renderMarkdown(source, entry.file);
           entry.text = template.content.textContent.replace(/\s+/g,' ').trim();
         } catch { missed++; }
       }));
@@ -231,12 +236,19 @@
     return true;
   }
   function postProcess(root, file) {
+    const article = byFile.get(file);
     var heads = root.querySelectorAll("h1, h2, h3, h4, h5, h6");
     var ids = G.headingIds(Array.prototype.map.call(heads, function (h) { return h.textContent; }));
     Array.prototype.forEach.call(heads, function (h, i) { if (ids[i]) h.id = headingId(ids[i]); });
+    if (article && root.querySelector('h1')) root.querySelector('h1').textContent = article.title;
     root.querySelectorAll("a[href]").forEach(function (a) {
-      var link = G.rewriteLink(a.getAttribute("href"), file, TOP_DIRS);
-      if (link.kind === "external") {
+      var link = G.rewriteLink(a.getAttribute("href"), file, G.topDirs);
+      if (link.kind === 'anchor' && link.anchor && !a.hasChildNodes() && !ids.includes(link.anchor)) {
+        const marker = document.createElement('span');
+        marker.id = headingId(link.anchor);
+        ids.push(link.anchor);
+        a.replaceWith(marker);
+      } else if (link.kind === "external") {
         a.target = "_blank"; a.rel = "noopener noreferrer";
         if (window.SuitProducts && window.SuitProductData && SuitProducts.affiliate(link.href, SuitProductData.affiliate.amazon_de_tag)) {
           a.rel += " sponsored nofollow";
@@ -266,7 +278,7 @@
       if (/^data:/i.test(src)) { if (!/^data:image\/(png|jpeg|gif|webp);/i.test(src)) img.remove(); }
       else if (/^https?:/i.test(src)) { img.remove(); return; }
       else {
-        var asset = G.rewriteLink(src, file, TOP_DIRS);
+        var asset = G.rewriteLink(src, file, G.topDirs);
         if (asset.kind === "asset") img.setAttribute("src", ROOT + asset.path); else { img.remove(); return; }
       }
       img.setAttribute("loading", "lazy");
@@ -276,7 +288,9 @@
     root.querySelectorAll('input[type="checkbox"]').forEach(function (cb, i) {
       cb.disabled = false;
       cb.setAttribute("aria-label", cb.closest("li")?.textContent.trim().slice(0,120) || "Aufgabe " + (i+1));
-      var key = "task:" + file + ":" + i;
+      // Edited lists used to store unrelated tasks at the same numeric position.
+      const revised = article && cb.closest("li");
+      var key = "task:" + file + ":" + (revised ? hashStr(revised.textContent.trim()) : i);
       cb.checked = store.get(key) === "1";
       cb.addEventListener("change", function () { store.set(key, cb.checked ? "1" : "0"); });
     });
@@ -303,10 +317,8 @@
     const next = steps()[i], start = home.querySelector('#start-journey');
     home.querySelectorAll('[data-v]').forEach(button => button.setAttribute('aria-pressed',String(variant === button.dataset.v)));
     home.querySelector('#step-label').textContent = jr().label + ' · ' + (finished ? 'Alle Kapitel gelesen' : 'Kapitel ' + (i+1) + ' von ' + p.total);
-    home.querySelector('#step-title').textContent = label(next.title);
-    home.querySelector('#path-info').textContent = variant === 'V4'
-      ? 'V4 führt dich vom Projektprofil bis zum Messebetrieb. V1 bis V3 bleiben als frühere Bauwege verfügbar.'
-      : 'Historischer Lesepfad mit ' + label(jr().tag).replace('guenstig','günstig') + '. Deine Einstellungen im V4-Profil bleiben erhalten.';
+    home.querySelector('#step-title').textContent = next.title;
+    home.querySelector('#path-info').textContent = jr().tag;
     start.href = '#' + next.file;
     start.querySelector('span').textContent = finished ? 'Erneut lesen' : p.d ? 'Weiterlesen' : 'Pfad starten';
   }
@@ -320,12 +332,17 @@
     docEl.classList.add('home');
     $('#breadcrumb').hidden = true;
     document.title = initialTitle;
+    $('meta[name="description"]').content = $('meta[property="og:description"]').content;
     renderHome();
     window.scrollTo(0,0);
   }
   function showTitle() {
     const title = docEl.querySelector('h1')?.textContent;
     if (title) document.title = title + ' | Halo Cosplay';
+    const article = byFile.get(currentFile);
+    $('#print-guide').hidden = !article;
+    if (article) $('#print-guide').href = 'anleitungen/' + article.slug + '/';
+    $('meta[name="description"]').content = article?.description || $('meta[property="og:description"]').content;
     const idx = journeyIndex(currentFile);
     $('#where').textContent = idx < 0 ? '' : jr().label + ' · Kapitel ' + (idx+1) + ' von ' + steps().length;
   }
@@ -380,6 +397,7 @@
 
   function loadDoc(file, anchor) {
     currentFile = file; setActive(file); closeNav();
+    $('#print-guide').hidden = true;
     docEl.innerHTML = '<p>Kapitel wird geladen …</p>';
     $('#journey-foot').style.display = 'none';
     docEl.removeAttribute('data-loaded');
@@ -391,7 +409,7 @@
       .then(function (md) {
         if (controller.signal.aborted || currentFile !== file) return;
         const fragment = document.createElement('template');
-        fragment.innerHTML = renderMarkdown(md);
+        fragment.innerHTML = renderMarkdown(md, file);
         postProcess(fragment.content, file);
         docEl.replaceChildren(fragment.content);
 
@@ -417,13 +435,13 @@
       label: "Mark VII GEN3 - Full",
       url: "https://content.halocdn.com/media/Default/community/CosplayGuides/mk7_cosplayguide_fullsize-a95f71a129ae4094aef3ea0b6121fca4.pdf",
       size: "ca. 40 MB",
-      note: "Vollaufloesung - Masszeichnungen, Turnaround, Detail-Views. Am PC/Tablet nutzen."
+      note: "Gesamtansichten ab Seite 7, Helm ab Seite 16, Unterarm ab Seite 48."
     },
     {
       label: "Mark VII GEN3 - Mobile",
       url: "https://content.halocdn.com/media/Default/community/CosplayGuides/mk7_cosplayguide_mobile-c9b71de988af42f9b6f6010ef44a2417.pdf",
       size: "ca. 25 MB",
-      note: "Komprimierte Version fuer Smartphones (gleicher Inhalt)."
+      note: "Kleinere Datei für unterwegs."
     }
   ];
 
@@ -432,11 +450,10 @@
     $("#journey-foot").style.display = "none";
 
     docEl.innerHTML =
-      '<h1>Offizielle Cosplay-Guides (343 Industries)</h1>' +
-      '<p style="color:var(--dim)">Die offiziellen Referenz-PDFs von 343 Industries zum Mark VII (MJOLNIR GEN3) - ' +
-      'mit Turnaround-Ansichten und Detail-Views. Mark VII ist keine exakte Vorlage fuer Chiefs Mark VI GEN3. ' +
-      'Die Dateien liegen beim Herausgeber; fuer die Convention ohne Wlan vorher herunterladen.</p>' +
-      '<div class="part-legend">' + COSPLAY_PDFS.map(function (p) {
+      '<h1>Halo Infinite – Cosplay-Vorlagen für Mark VII</h1>' +
+      '<p>Die PDFs von 343 Industries zeigen die Multiplayer-Rüstung aus mehreren Blickwinkeln. Nutze sie für Konturen, Farben und Details. Die Maße für die Passform nimmst du am eigenen Körper.</p>' +
+      '<p>Du baust Master Chief aus der Kampagne? Orientiere dich an <a href="#Documentation/Guides/Authentizitaet-Referenz.md">Mark VI GEN3 und den Ansichten der Kampagnenrüstung</a>.</p>' +
+      '<div class="pdf-links">' + COSPLAY_PDFS.map(function (p) {
         return '<a class="part-row" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' +
           '<span class="part-name">' + esc(p.label) + ' &#8599;<br><span style="color:var(--dim);font-size:.95rem">' + esc(p.note) + '</span></span>' +
           '<span class="part-var">PDF, ' + esc(p.size) + '</span></a>';
@@ -445,65 +462,65 @@
         '<div class="cg-credit-head">Quelle &amp; Lizenz</div>' +
         '<p><strong>Autor:</strong> Andy Salisbury (Community Communications Manager, 343 Industries)</p>' +
         '<p><strong>Titel:</strong> Official Cosplay Guide: MARK VII</p>' +
-        '<p><strong>Veroeffentlicht:</strong> Juni 2021, anlaesslich der Halo-Infinite-Multiplayer-Reveal</p>' +
+
         '<p><strong>Original-Artikel:</strong> ' +
         '<a href="https://www.halowaypoint.com/en-us/news/official-cosplay-guide-mark-vii" target="_blank" rel="noopener">' +
         'Halo Waypoint Blog &#8599;</a></p>' +
         '<p><strong>Kapitelindex und Hinweise:</strong> ' +
-        '<a href="#Resources/CosplayGuides/README.md">README</a></p>' +
+        '<a href="#Resources/CosplayGuides/README.md">Seitenübersicht der PDF</a></p>' +
         '<p class="cg-lic" style="color:var(--dim);font-size:.92rem;margin-top:.5em">' +
         '"Halo", "Master Chief" und "MJOLNIR" sind Marken von Microsoft/343 Industries. ' +
-        'Nutzung als nicht-kommerzielles Fan-Projekt. Kein kommerzieller Vertrieb.</p>' +
+        'Dieses Fanprojekt stellt die Unterlagen als Links zum Herausgeber bereit.</p>' +
       '</div>';
 
     window.scrollTo(0, 0);
   }
 
-  // Part references from the historical guides. No geometry or viewer dependency.
+  // Each entry points at the step that resolves the fitting question.
   var ARMOR_PARTS = [
-    { id: "helm", label: "Helm", variant: "V1-V3",
-      material: "EVA-Foam 6-10 mm (V1) oder PETG-Druck (V2/V3)",
-      desc: "Die ikonische MJOLNIR-Helmschale. In V1 aus mehreren Foam-Schalen geformt, in V2/V3 mehrteilig gedruckt, gespachtelt und verschliffen.",
-      guide: "Documentation/Guides/3D-Druck.md" },
-    { id: "visier", label: "Visier", variant: "V1-V3",
-      material: "Getöntes/verspiegeltes PETG oder Polycarbonat",
-      desc: "Das goldene Visier. Thermogeformtes PETG mit geprüfter Tönung. Lichtdurchlass, Verzerrung und Beschlagen im getragenen Helm testen.",
-      guide: "Documentation/Guides/Lackierung-Finishing.md" },
-    { id: "hud", label: "HUD (im Helm)", variant: "V2-V3",
-      material: "AR-Brille mit fertiger Optik und kompatibler Videoquelle",
-      desc: "Optionales AR-Display mit fokussierbarer Optik. Augenabstand, Sichtfeld und HDMI/DisplayPort-Schnittstelle vor Einbau prüfen. Transparentes OLED allein ist kein Near-Eye-AR.",
-      guide: "Documentation/Guides/Elektronik-AR-Display.md" },
-    { id: "brust", label: "Brustpanzer", variant: "V1-V3",
-      material: "EVA-Foam 6 mm + 2 mm Detaillagen / PETG",
-      desc: "Brust- und Rückenplatte. Trägt einen Großteil der Optik und dient als Montagepunkt für Gurte und Elektronik.",
-      guide: "Documentation/Guides/Foam-Bau.md" },
-    { id: "schulter", label: "Schulterpanzer", variant: "V1-V3",
-      material: "EVA-Foam 6 mm, warm gebogen",
-      desc: "Schulterplatten passend zur gewählten Rüstungsreferenz. Mechanische Sicherung am Tragegestell; Magnete können bei der Positionierung helfen.",
-      guide: "Documentation/Guides/Foam-Bau.md" },
-    { id: "arm", label: "Unterarm / Gauntlet", variant: "V1-V3",
-      material: "Seitlich öffnende Halbschalen mit Scharnier und Schnellverschluss",
-      desc: "Unterarmschienen seitlich um den Arm schließen. Entriegelung muss mit der anderen Hand erreichbar sein; kein Durchschlüpfen durch geschlossene Ringe.",
-      guide: "Documentation/Guides/Mjolnir-Selbstanziehen.md" },
-    { id: "hand", label: "Handschuhe + Unteranzug", variant: "V1-V3",
-      material: "Schwarzer Unteranzug + taktische Handschuhe",
-      desc: "Die schwarze Basisschicht. Trägt Magnete/Klett für die Panzerteile und bestimmt den sicheren, beweglichen Sitz.",
+    { id: "helm", label: "Helm",
+      material: "Karton für die Öffnung, Polstermuster und die Brille, die du später trägst",
+      desc: "Zeichne die engste Innenkontur der Helmschale auf Karton. Prüfe, wie du mit Ohren und Brille durch die Öffnung kommst. Markiere danach die Augenlinie am Rohling.",
+      guide: "BuildGuides/Helmet/Step1.md" },
+    { id: "visier", label: "Visier",
+      material: "Papierschablone für die Auflage und ein durchsichtiges Visiermuster",
+      desc: "Markiere die Auflage am Innenrand der Schale. Prüfe mit montierten Polstern, ob der Rand in die Sicht ragt. Vergleiche direkte Sicht und Spiegelungen mit und ohne eingeschaltetes Licht im Helm.",
+      guide: "BuildGuides/Helmet/Step1.md#visor" },
+    { id: "hud", label: "HUD im Helm",
+      material: "Attrappe in Gerätegröße mit Halter und Stecker",
+      desc: "Probiere im Sitzen, wo eine optionale Anzeige Platz hätte. Bleiben die direkte Sicht und der Weg zum Abnehmen des Helms frei? Ob ein Bild aus dieser Entfernung scharf wird, prüfst du separat mit der vorgesehenen Optik.",
+      guide: "Documentation/Guides/Mjolnir-Helmintegration.md" },
+    { id: "brust", label: "Brust und Rücken",
+      material: "Karton, Unteranzug und der vorgesehene Hüftgurt",
+      desc: "Markiere die Gurtposition und setz dich mit dem Brustmuster hin. Schiebt der Gürtel die Platte zum Hals, prüfe zuerst die Überlappung am Bauch. Nimm dann Rücken und Kragen hinzu.",
+      guide: "BuildGuides/Armor/Step1.md" },
+    { id: "schulter", label: "Schulterpanzer",
+      material: "Leichte Probehaube und verstellbares Gurtband",
+      desc: "Hebe den Arm nach vorn und zur Seite. Stößt die Haube an den Kragen, lass sie bei der nächsten Probe lose an derselben Stelle halten. So erkennst du, ob die Aufhängung den Schwenkweg begrenzt.",
       guide: "Documentation/Guides/Unteranzug-Befestigung.md" },
-    { id: "bein", label: "Oberschenkel + Beinpanzer", variant: "V1-V3",
-      material: "EVA-Foam 6 mm + Schaumfutter",
-      desc: "Seitlich öffnende Oberschenkel- und Schienbeinschalen mit separater Knieabdeckung. Passform, Öffnungswinkel und Sitz am Tragegurt testen.",
-      guide: "Documentation/Guides/Mjolnir-Selbstanziehen.md" },
-    { id: "stiefel", label: "Stiefel / Schienbein", variant: "V1-V3",
-      material: "Stabile Stiefel + Foam-Schienbein-Cover",
-      desc: "Schienbein-Panzer über festen Stiefeln. Auf sicheren Stand und Treppentauglichkeit achten.",
+    { id: "arm", label: "Unterarm",
+      material: "Zwei Papierstreifen, Klebeband und ein Handschuh",
+      desc: "Vergleiche die engste Öffnung mit der breitesten Stelle der Hand. Plane eine seitliche Öffnung, wenn die Schale am Handgelenk passt, du aber beim Anziehen hängen bleibst.",
+      guide: "Documentation/Guides/Start-Hier.md" },
+    { id: "hand", label: "Handschuhe und Handplatten",
+      material: "Handschuh mit einer provisorisch befestigten Handrückenplatte",
+      desc: "Schließe die Hand um eine Flasche und öffne die Schnalle am anderen Arm. Hebt sich dabei die Platte, markiere die Beugelinie an den Knöcheln und kürze zuerst das Papiermuster.",
+      guide: "Documentation/Guides/Unteranzug-Befestigung.md" },
+    { id: "bein", label: "Oberschenkel und Knie",
+      material: "Beinschalen am Gurt, separate Kniekappe",
+      desc: "Markiere die Kniemitte auf dem Unteranzug. Setz dich und beobachte, ob die Kappe an der oberen oder unteren Schale hängen bleibt. Teste anschließend beide Schalen ohne Kappe.",
+      guide: "BuildGuides/Armor/Step2.md" },
+    { id: "stiefel", label: "Schienbein und Schuh",
+      material: "Die vorgesehenen Schuhe und eine Abdeckung aus Karton",
+      desc: "Hebe im Sitzen die Fußspitze an. Markiere die Falte über dem Spann. Prüfe, ob die Abdeckung ausweichen kann und die Sohle rundum frei bleibt.",
       guide: "Materials/Shoes.md" },
-    { id: "akku", label: "Akku + Elektronik", variant: "V2-V3",
-      material: "Getrennte 5-V-Komfort- und 15-V-Effektversorgung",
-      desc: "Entnehmbare Powerbanks tief und seitlich am Rumpf oder nahe der Hüfte. Luftkanäle und Entriegelungen frei halten; Strombudget und Leitungswege separat planen.",
-      guide: "Documentation/Guides/Mjolnir-Einbauplan.md" },
-    { id: "exo", label: "Exoskelett", variant: "V3",
-      material: "Nach realem Lastpfad auszulegender Träger; Serien-Exo separat",
-      desc: "Eigener Rüstungsträger und optionales separat angepasstes Serien-Exoskelett. Keine nachgewiesene Lastableitung zum Boden.",
+    { id: "akku", label: "Akku und Elektronik",
+      material: "Leere Schachtel in Größe des Geräts und ein Musterkabel",
+      desc: "Probiere bei geschlossenem Torso, ob du den Schalter erreichst und das Modul herausnehmen kannst. Prüfe, wo der Stecker beim Sitzen anliegt und ob das Kabel beim Öffnen spannt.",
+      guide: "Documentation/Guides/Mjolnir-Elektronik.md" },
+    { id: "exo", label: "Exoskelett",
+      material: "Entwicklungskonzept ohne nachgewiesene Tragfunktion",
+      desc: "Für ein Kostüm mit leichten Schalen beginne mit einem anpassbaren Träger. Der geplante Bodenrahmen ist ein separates Entwicklungsprojekt. Die vorhandenen Modelle belegen keine Tragfähigkeit.",
       guide: "Documentation/Guides/Exoskelett.md" },
   ];
 
@@ -530,7 +547,7 @@
     $('#journey-foot').style.display = 'none';
     docEl.innerHTML =
       '<h1>Rüstungsteile</h1>' +
-      '<p class="parts-intro">Wähle ein Bauteil für Material, Anleitung und Katalog. Die Angaben aus V1 bis V3 dienen als Referenz für dein <a href="configurator/">V4-Profil</a>.</p>' +
+      '<p class="parts-intro">Wähle ein Teil für die nächste Anprobe. Die zugehörige Anleitung zeigt, wie du das Muster anpasst und mit den Nachbarteilen vergleichst.</p>' +
       '<div class="parts-layout">' +
         '<label class="part-picker" for="part-select">Bauteil auswählen<select id="part-select"></select></label>' +
         '<div class="part-legend" role="tablist" aria-label="Rüstungsteile" aria-orientation="vertical"></div>' +
@@ -574,11 +591,11 @@
       });
       panel.innerHTML =
         '<div class="part-title">' +
-          '<div><span class="pp-var">Referenz ' + esc(p.variant.replace('-', '–')) + '</span>' +
+          '<div><span class="pp-var">Bauteil ' + String(index + 1).padStart(2, '0') + '</span>' +
           '<h2 id="part-title">' + esc(p.label) + '</h2></div>' +
           (p.id === 'helm' ? '<img src="helmet.svg" alt="" width="134" height="105">' : '') +
         '</div><p>' + esc(p.desc) + '</p>' +
-        '<dl><dt>Material und Ausführung</dt><dd>' + esc(p.material) + '</dd></dl>' +
+        '<dl><dt>Für die Planung</dt><dd>' + esc(p.material) + '</dd></dl>' +
         '<a class="btn btn-accent pp-link" href="#' + esc(p.guide) + '">Anleitung öffnen →</a>' +
         '<div class="pp-buy"><a href="products/?part=' + p.id + '">Zum Katalog →</a></div>';
       products();
@@ -675,6 +692,14 @@
     docEl = $('#doc');
     home = $('#welcome');
     initialTitle = document.title;
+    // Keep progress and offline reading in this tab. The actual links also
+    // open the complete HTML chapters in a new tab or without JavaScript.
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[data-guide]');
+      if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      location.hash = link.dataset.guide;
+    });
     mobile = matchMedia('(max-width:62rem)');
     fitNav();
     mobile.addEventListener('change', fitNav);
@@ -695,7 +720,7 @@
       if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
       clearSearch();
       closeNav();
-      if (link.hash === location.hash && link.hash) {
+      if ((link.hash && link.hash === location.hash) || (link.dataset.guide && '#' + link.dataset.guide === location.hash)) {
         event.preventDefault();
         docEl.focus(); window.scrollTo(0,0);
       }

@@ -1,95 +1,57 @@
-# Best Practices (Cosplay + Wearables)
+# Passproben dokumentieren und die zweite Seite nachbauen
 
-> **Level:** [A] Anfaenger | [F] Fortgeschritten | [P] Profi  |  **Varianten:** alle (V1/V2/V3)
+Eine gut sitzende rechte Schulter ist die beste Vorlage fuer die linke.
+Damit du ihre Position wiederfindest, brauchst du drei Bezugspunkte, ein
+Foto von innen und ein beschriftetes Muster. Lege die Teile dazu so vor
+dich, wie du sie traegst. Rechts und links gelten aus Sicht der Person im
+Kostuem.
 
-Bewaehrte Methoden aus der 405th, RPF, Punished Props und Kamui Cosplay Community. Auf Halo-MJOLNIR Builds angepasst.
+## Ein Muster fuer die Schulter sichern
 
-## Die goldenen Regeln
+1. Zeichne auf der Innenseite die Mittellinie der Haube sowie Vorderkante
+   und Position der Gurtlasche an. Gib den Gegenstuecken dasselbe Kuerzel,
+   etwa `R-S1`.
+2. Miss die freie Gurtlaenge **zwischen** den Befestigungspunkten. Die
+   Enden, die in der Schnalle stecken, zaehlst du separat zum Zuschnitt.
+3. Fotografiere die Innenseite mit einem Lineal neben der Lasche. Markiere
+   am Gurt die Stellung der Schnalle. Jetzt kannst du die Schulter fuer
+   die Lackierung abnehmen und danach wieder auf dieselbe Laenge einstellen.
+4. Lege das flache Schnittmuster mit der Schrift nach unten auf ein neues
+   Blatt. Uebertrage Passmarken und Mittellinie gespiegelt. Markiere die
+   neue Aussenseite, bevor du Fasen oder Vertiefungen einzeichnest.
 
-1. **Passform vor Detail** - teste die Rohteile am Koerper bevor du schleifst/lackierst
-2. **Gewicht auf die Huefte** - Klettergurt/MOLLE-Guertel, nie nur Schultern belasten
-3. **Elektronik modular** - austauschbare Module mit Steckern, nichts fest verloeten was trennbar sein sollte
-4. **Jede Phase testen** - nie mehrere ungetestete Aenderungen auf einmal
+## Was wird gespiegelt und was bleibt auf einer Seite?
 
-## 3D-Druck
+Pruefe die [Spielansichten](Authentizitaet-Referenz.md) getrennt.
+Ein seitliches Modul, eine Kennung oder ein Kratzer kann nur auf einer
+Seite vorkommen. Auch die Schnalle kann auf der Gegenseite eine andere
+Position brauchen, damit du sie mit der jeweiligen Hand greifen kannst.
+Gleiche die zweite Haube zuerst lose an und vergleiche erst dann beide
+Aufhaengungen.
 
-- **Wandstaerke > Infill** - 4 Waende bei 10% Infill ist leichter und staerker als 2 Waende bei 30%
-- Teile segmentieren und Naehte an natuerlichen Panel-Linien verstecken
-- **Testdruck** eines kleinen Teils (Unterarm) bevor das ganze Set gedruckt wird
-- Skalierung pro Koerperregion individuell - nicht pauschal X% auf alles
-- Bei Skalierung Unteranzug + Polsterung als radialen Zuschlag einrechnen (Rechenweg in `Mjolnir-Massanpassung.md`; wenige Millimeter am Umfang reichen nicht)
-- Gyroid-Infill fuer omnidirektionale Festigkeit
+## Ein kurzer Werkstattzettel
 
-## Ruestung und Foam
+Das Beispiel zeigt, wie du eine Aenderung festhalten kannst. Die Zahlen
+sind erfunden und dienen nur der Illustration.
 
-- Schneidkanten sauber halten: Klingen oft wechseln, schraeg ansenken
-- Foam vor dem Versiegeln waermebehandeln (heat-seal), dann duenn grundieren
-- Kontaktkleber fuer dauerhafte Verbindungen, Heisskleber nur fuer Prototypen
-- Passform frueh testen (Sitzen, Treppen, Drehen), danach erst detaillieren
-- Gewicht sparen: Hohlraumbau, hybrid aus Foam + 3D-Details
-- **Foam-Beugestellen:** V-Schnitt an Biegepunkten, mit Stoff hinterlegen
+| Eintrag | Beispiel |
+| --- | --- |
+| Teil und Stand | Schulter rechts, Karton 2, Lasche R-S1 |
+| Ausgangslage | Freie Gurtlaenge 85 mm. Beim Vorgriff stoesst die vordere Ecke an die Brust. |
+| Aenderung | Lasche auf der Papierschale 10 mm nach hinten versetzt, Gurtlaenge beibehalten |
+| Als Naechstes ansehen | Vorgriff von der Seite fotografieren, dann Arm seitlich anheben und Helm absetzen |
+| Entscheidung | Erst nach dem Vergleich auf das Foam-Muster uebertragen |
 
-## Visor und Helm
+## Fotos vergleichbar machen
 
-- Visor doppelt testen: Sichtfeld + Beschlagverhalten
-- Lueftung vorsehen (zwei 40 mm Luefter, Intake unten, Exhaust oben)
-- Polsterung modular (Klett-Rueckseite) statt fest verklebt - Reinigung + Anpassung
-- Helm-Innenraum mindestens Kopfumfang + 3-4 cm (Polsterung + Elektronik)
-- Anti-Beschlag-Spray auf Visor-Innenseite
-- **Kinnriemen** montieren - Helm darf beim Buecken nicht runterfallen
+Markiere Kameraposition und Standpunkt am Boden. Behalte Brennweite,
+Hoehe und Bildausschnitt bei. Nimm eine Frontalansicht mit locker haengenden
+Armen und eine Seitenansicht beim Vorgriff auf. Vergleiche die Luecke
+zwischen Schulter und Brust sowie den Platz zum Helm. Fuer die Farbprobe
+legst du ein Stueck der fertigen Brustplatte neben die Schulter ins gleiche
+Licht.
 
-## Elektronik und Akku
-
-- Strain-Relief an allen Kabeln, Steckverbinder standardisieren (JST/XT30)
-- Akku nie im Kostuem laden, immer extern
-- BMS/Schutzschaltung Pflicht, Not-Aus einplanen
-- Low-Power-Design: Helligkeit runter, WLAN aus, Sleep-Zyklen
-- **Alles auf dem Tisch testen** bevor es in die Ruestung kommt
-- Quick-Disconnect am Helm-Nacken (JST + XT30 getrennt)
-- Sicherungen nahe der Batterie
-- LEDs bei 50% Helligkeit (spart 75% Strom, sieht in Hallen gut genug aus)
-
-## Befestigung und Tragesystem
-
-- Huefte traegt die Last, Schultergurte stabilisieren nur
-- Quick-Release fuer Brust/Beine einplanen
-- Innenliegende Gurtpunkte entkoppeln (Schaumstoffpuffer)
-- **Kombinations-Ansatz:** Gurte fuer Schweres, Klett+Magnete fuer Mittleres, Magnete fuer Leichtes
-- Magnete: Polaritaet IMMER markieren vor dem Einkleben
-- **Clamshell-Design** fuer Unterarme/Schienbeine (Front+Rueckhaelfte mit verstecktem Klett)
-
-## Lack und Finish
-
-- Mehrere duenne Lackschichten statt wenige dicke (3-4 Durchgaenge)
-- **Reihenfolge:** Schleifen > Filler Primer > Schleifen > Primer > Grundfarbe > Weathering > Klarlack
-- Weathering: immer von wenig nach viel (kann nicht rueckgaengig gemacht werden)
-- Dry Brushing: Pinsel fast trocken, Schwarz zuerst, dann Silber
-- Klarlack als Schutz gegen Abrieb - MATTE Oberflaeche (Glanz = Spielzeug-Look)
-- **48h Trocknungszeit** zwischen letzter Farbschicht und Klarlack
-- Touch-Up Farbe in kleinen Toepfchen aufbewahren fuer Convention-Reparaturen
-
-## Conventions
-
-- Prop-Regeln vorher pruefen, Fotos fuer Freigabe senden
-- Keine scharfen Kanten, keine Metallspitzen
-- Handler bei eingeschraenkter Sicht oder Exo - **Pflicht, nicht optional**
-- Waffenaehnliche Props in einem verschlossenen Behaeltnis (Par. 42a WaffG; blickdicht allein genuegt nicht) transportieren
-- **3-4 Stunden Bloecke** tragen, dann Pause (Helm ab, trinken, essen)
-- Reparatur-Kit und Ersatz-Akkus immer dabei
-- CamelBak-Trinkblase mit Schlauch zum Helm
-
-## Fotos und Dokumentation
-
-- **Alles fotografieren** in jeder Phase (Roh, geschliffen, grundiert, lackiert, fertig)
-- Build-Log fuehren mit Zeit, Material, Problemen - hilft beim naechsten Projekt
-- Milestone-Fotos bei 25%, 50%, 75%, 100% - enorm motivierend
-- **Fehler dokumentieren** - der wertvollste Teil des Build-Logs
-
-## Quellen (Online)
-
-- 405th Infantry Division (Halo-Cosplay Community): https://www.405th.com/
-- Punished Props Academy (Foam, Finish, Props): https://www.punishedprops.com/
-- Kamui Cosplay (Foam, Thermoplast, Buecher, deutsch): https://www.kamuicosplay.com/
-- Adafruit Learning System (Wearables/Elektronik): https://learn.adafruit.com/category/wearables
-- RPF (Replica Prop Forum): https://www.therpf.com/
-- Weitere: `Resources/Community.md`
+Bei einem [Druckteil](3D-Druck.md) sichere auch die geteilte Modelldatei
+und das Slicer-Projekt mit Ausrichtung und Skalierung. Bei [EVA-Foam](Foam-Bau.md)
+kommen Materialstaerke, Nahtprobe und beschriftete Schablone zusammen in
+eine Mappe. So kannst du spaeter ein beschaedigtes Teil einzeln ersetzen.

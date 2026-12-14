@@ -4,13 +4,13 @@
  * or build evidence - it only keeps already published pages readable offline. */
 'use strict';
 
-const CACHE = 'halo-guide-v4-local-r2';
+const CACHE = 'halo-guide-v4-local-r4';
 const NETWORK_TIMEOUT_MS = 4000;
 const REFRESH_MS = 24 * 60 * 60 * 1000;
 const STAMP = new URL('__offline-guides-stamp', self.registration.scope).href;
 // App shell, relative to this file. Tests/Automation/guide.test.cjs checks that every entry exists.
 const SHELL = [
-   'index.html', 'web/', 'web/index.html', 'web/app.js', 'web/content.js', 'web/guide.js', 'web/monitoring.js', 'web/favicon.svg',
+   'index.html', 'web/', 'web/index.html', 'web/app.js', 'web/content.js', 'web/guide.js', 'web/orthography.js', 'web/monitoring.js', 'web/favicon.svg',
   'web/theme.css', 'web/manual.css', 'web/helmet.svg', 'web/configurator/regions.js', 'web/configurator/map.js',
   'Design/Parametric/ProfileSchema.json', 'Design/Parametric/Profiles/Demo.json', 'web/cortana/index.html',
   'web/vendor/marked-12.0.2.min.js', 'web/vendor/purify-3.4.17.min.js',
@@ -22,6 +22,7 @@ const SHELL = [
   'web/configurator/', 'web/configurator/index.html', 'web/configurator/style.css', 'web/configurator/profile.js',
   'web/configurator/app.js', 'web/configurator/restore.js', 'web/configurator/offline.js',
   'web/budget/', 'web/budget/index.html', 'web/budget/style.css', 'web/budget/budget.js', 'web/budget/app.js',
+  'web/skalierung/', 'web/skalierung/index.html', 'web/skalierung/style.css', 'web/skalierung/scale.js',
 ];
 // Large downloads stay network only: they would fill the cache without helping at a convention.
 const SKIP = /\.(glb|gltf|pdf|stl|blend|zip|3mf|scad)$/i;

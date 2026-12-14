@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="297mm" height="210mm" viewBox="0 0 297 210" role="img" aria-labelledby="title desc">
+  <title id="title">Unterarm-Passprobe für eine Cosplay-Rüstung</title>
+  <desc id="desc">Zwei 260 mm lange Papierstreifen mit optionalen Verlängerungen auf 500 mm. A4 quer in Originalgröße ausdrucken und Kontrollmaß prüfen.</desc>
+  <defs>
+    <pattern id="ticks" width="10" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 0v5 M10 0v5 M5 0v3" fill="none" stroke="#1b3646" stroke-width=".34"/>
+    </pattern>
+    <pattern id="glue" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 3L3 0" stroke="#bccbc9" stroke-width=".45"/>
+    </pattern>
+    <g id="band">
+      <path d="M0 0h260v20H0z" stroke="#132f40" stroke-width=".32" fill="#fff"/>
+      <path d="M0 0h260v5H0z" fill="url(#ticks)"/>
+      <path d="M0 0v6 M50 0v6 M100 0v6 M150 0v6 M200 0v6 M250 0v6 M260 0v6" stroke="#132f40" stroke-width=".5"/>
+      <g font-size="3.7" text-anchor="middle">
+        <text x="2" y="10">0</text><text x="50" y="10">50</text><text x="100" y="10">100</text>
+        <text x="150" y="10">150</text><text x="200" y="10">200</text><text x="250" y="10">250</text>
+      </g>
+      <text x="258" y="17" font-size="3.5" text-anchor="end">Ende bei 260 mm</text>
+    </g>
+    <g id="extension">
+      <path d="M0 0h260v20H0z" stroke="#132f40" stroke-width=".32" fill="#fff"/>
+      <path d="M0 0h20v20H0z" fill="url(#glue)"/>
+      <path d="M20 0v20" stroke="#132f40" stroke-dasharray="1.5 1" stroke-width=".4"/>
+      <path d="M20 0h240v5H20z" fill="url(#ticks)"/>
+      <path d="M60 0v6 M110 0v6 M160 0v6 M210 0v6 M260 0v6" stroke="#132f40" stroke-width=".5"/>
+      <g font-size="3.7" text-anchor="middle">
+        <text x="24" y="10">260</text><text x="60" y="10">300</text><text x="110" y="10">350</text>
+        <text x="160" y="10">400</text><text x="210" y="10">450</text><text x="256" y="10">500</text>
+      </g>
+      <text x="10" y="11" text-anchor="middle" font-size="3.2" font-weight="bold">Kleben</text>
+      <text x="258" y="17" font-size="3.5" text-anchor="end">Lasche unter das Streifenende kleben</text>
+    </g>
+  </defs>
+  <rect width="297" height="210" fill="#fff"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#132f40" font-size="3.8">
+    <text x="18" y="17" font-weight="bold" letter-spacing=".6" fill="#415e39">HALO COSPLAY   /   PASSFORM</text>
+    <text x="18" y="28" font-size="8.2" font-weight="bold">Unterarmschale aus Papier</text>
+    <text x="178" y="17" font-weight="bold">Kontrollmaß · 100 mm</text>
+    <path d="M178 21v7m0-3.5h100m0-3.5v7" stroke="#132f40" stroke-width=".4" fill="none"/>
+    <text x="18" y="39">A4 quer bei 100 % drucken. Miss die Kontrolllinie nach. Stimmt die Länge nicht, miss die Streifen mit einem Lineal.</text>
+    <text x="18" y="46">Schneide A und B an der Außenkante aus. Brauchst du mehr Länge, klebe die Verlängerung an der gestrichelten Linie an.</text>
+    <use xlink:href="#band" x="18" y="54"/>
+    <use xlink:href="#band" x="18" y="78"/>
+    <use xlink:href="#extension" x="18" y="102"/>
+    <use xlink:href="#extension" x="18" y="126"/>
+    <g font-weight="bold">
+      <text x="21" y="71">A    Handgelenkseite</text>
+      <text x="21" y="95">B    Breiteste Stelle des Unterarms</text>
+      <text x="41" y="119">A    Verlängerung</text>
+      <text x="41" y="143">B    Verlängerung</text>
+    </g>
+    <text x="18" y="157" font-size="4.3" font-weight="bold" fill="#415e39">Anprobe über dem Ärmel</text>
+    <text x="18" y="165">Lege jeden Streifen locker um den Arm, die Skala nach außen. Lege die Nullkante oben auf die Skala und markiere den Wert.</text>
+    <text x="18" y="172">Markiere die Daumenseite. Verbinde die Ringe längs mit Papier. Beuge den Arm und prüfe den Platz für den Handschuh.</text>
+    <text x="18" y="179">Die Skala zeigt den Umfang deiner Papierprobe. Prüfe die Innenweite noch einmal im späteren Material.</text>
+    <path d="M18 185h260" stroke="#91aaa4" stroke-width=".3"/>
+    <text x="18" y="194">Seite   __________</text><text x="68" y="194">A   __________ mm</text><text x="121" y="194">B   __________ mm</text>
+    <text x="175" y="194">Abstand der Ringmitten   __________ mm</text>
+  </g>
+</svg>

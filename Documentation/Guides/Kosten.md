@@ -1,67 +1,127 @@
 # Kosten (Richtwerte)
 
-> **Level:** [A] Anfaenger | [F] Fortgeschritten | [P] Profi  |  **Varianten:** alle (V1/V2/V3)
-
-Alle Zahlen sind Schaetzungen und haengen stark von vorhandenen Tools, lokalen Preisen und Eigenleistung ab.
-
-**Welche Zahl gilt wofuer?** Diese Seite nennt **Gesamtbudgets** inklusive
-Werkzeug, Fehlversuchen, Versand und Nachkaeufen. Reine **Materialkosten** stehen
-nur in `Materials/ShoppingList.md` (V2: ca. 750-1.270 EUR bei vorhandenem
-Drucker). Fuer ein eigenes Profil gilt die editierbare
-[Beispiel-BOM](../../Materials/Mjolnir-BOM.md). Andere Dateien verweisen auf
-diese drei Quellen und nennen keine eigenen Summen.
+Kalkuliere deinen konkreten Aufbau in EUR. [Projektprofil](Mjolnir-Konfiguration.md)
+und [Bauwege](Varianten.md) helfen, Referenz, Material, Einsatz und optionale
+Technik getrennt festzulegen. V1, V2 und V3 sind Bezeichnungen aus den Guides.
+Ein Drucker, ein HUD oder ein Exoskelett wird dadurch nicht zum Pflichtkauf.
 
 ## Schnelluebersicht
 
-| Variante | Gesamt | Hinweis |
-| --- | --- | --- |
-| V1 Einsteiger | 800-2.700 EUR | Foam, wenig Elektronik |
-| V2 Fortgeschritten | 2.400-6.600 EUR | 3D-Druck + HUD |
-| V3 Profi | 6.000+ EUR | Erweiterte Technik, Premium-Finish; Tragstruktur nicht kalkulierbar |
+1. **Bauziel festlegen.** Liste die Teile je Baugruppe und Seite auf. Trenne
+   den ersten tragbaren Umfang oder das statische Exponat von spaeteren Extras.
+2. **Bestand aufnehmen.** Notiere, was passt und verfuegbar ist, was ausgeliehen
+   werden kann und was neu gekauft oder beauftragt werden muss.
+3. **Bedarf aus einer Probe ableiten.** Passe ein Teil an, dokumentiere
+   Verschnitt, Verbrauch und Nacharbeit und uebertrage die Werte nur auf
+   vergleichbare Teile.
+4. **Angebote eintragen.** Erfasse Einkaufseinheit, Anzahl, Preisstand und
+   Lieferkosten. Runde den Fehlbedarf auf bestellbare Einheiten auf. Halte
+   offene Positionen separat fest. Ein fehlender Preis ist kein Nullpreis.
+5. **Ausgaben und Zeit getrennt fuehren.** Erfasse Material, Verbrauchsmittel,
+   Werkzeugkauf oder -miete und Fremdleistungen. Ergaenze bei Bedarf Strom,
+   Versand, Einfuhrkosten, Transport und Veranstaltung. Eigene Stunden stehen
+   im [Zeitplan](Zeitplan.md). Einen freiwilligen Wert fuer Eigenarbeit kannst
+   du als Stunden mal eigenen Satz getrennt von den Ausgaben ausweisen.
+
+### Budget-Editor
+
+Der [Budget-Editor](../../web/budget/) startet mit einer leeren Liste. Die
+[Beispiel-BOM](../../Materials/Mjolnir-BOM.md) liefert unbestaetigte Planwerte
+fuer einen bestimmten Entwurf. Sie bildet dein Profil nicht automatisch ab.
+Auch die [Materialsammlung](../../Materials/ShoppingList.md) ist eine
+Planungshilfe mit eigenem Umfang.
+
+- Nutze ganze Anzahlen je Einkaufseinheit (Platte, Rolle, Packung oder
+  Auftrag). Bei einem festen Angebot trage denselben EUR-Betrag als Unter-
+  und Obergrenze ein. Versand kann als eigene ungetragene Position hinein.
+- Fuer das noch benoetigte Einkaufsbudget zaehlt nur der Zukauf. Soll Bestand
+  zur getragenen Masse beitragen, erfasse ihn als eigene Position mit
+  0 EUR Zukauf und der passenden Masse je Einheit. Fuehre eine Filamentrolle
+  als ungetragene Einkaufsposition und die fertigen Schalen als getragene
+  Position mit 0 EUR zusaetzlichem Zukauf. Unbekannte getragene Massen
+  bleiben leer. Die bekannte Planmasse ist eine Teilsumme, solange solche
+  Angaben fehlen.
+- Der Editor rechnet die eingestellte Kostenreserve auf die gesamte
+  eingetragene Summe. Bezifferte Proben oder Ersatzteile bereits als Positionen
+  eintragen und dieselben Posten nicht erneut als Reserve ansetzen.
+- Liste als JSON herunterladen. Der Editor speichert Aenderungen nicht
+  automatisch. [Bedienung und lokaler Start](../../web/budget/README.md).
 
 ## Detailkosten (Beispiele)
 
-Die folgenden Detailkosten sind Basiskosten. Realistische Gesamtkosten liegen oft beim 2-3x dieser Summen (Tools, Fehlversuche, Versand, Premium-Finish).
+Die folgenden Mengen und Preise dienen als Rechenannahmen fuer einzelne
+Baugruppen. Ersetze jede Annahme durch dein Schnittbild, deine Slicer-Ausgabe,
+deinen Bestand oder ein konkretes Angebot.
 
-### V1 Einsteiger
+### EVA-Foam fuer zwei Unterarmschalen
 
-| Kategorie | Kosten | Notizen |
-| --- | --- | --- |
-| Ruestung (Foam) | 150-300 EUR | Foam, Kleber, Versiegelung |
-| Helm/Visor | 80-200 EUR | DIY-Visor oder Fertighelm |
-| Prop-Waffe | 40-120 EUR | Foam/PVC |
-| Lack/Finish | 60-150 EUR | Primer, Farben, Klarlack |
-| Gurte/Trage | 40-80 EUR | Klettergurt, Gurtband |
-| Tools/Verbrauch | 30-80 EUR | Klingen, Schleifpapier |
+**Beispiel Foam-Unterarmpaar.** Lege die anprobierten Schnittmuster fuer
+beide Seiten pro Materialstaerke auf die tatsaechliche Plattengroesse.
+Beruecksichtige Nahtzugaben, soweit das Muster sie vorsieht, und Platz fuer
+Schnitt- und Klebeproben. Nutzbare Reststuecke zuerst einplanen.
 
-### V2 Fortgeschritten
+| Zukauf im Beispiel | Rechnung | Betrag |
+| --- | --- | ---: |
+| Zwei Platten, die der Zuschnittplan nach Abzug der Reste braucht | 2 x 9 EUR | 18 EUR |
+| Eine Packung Kleber | 1 x 7 EUR | 7 EUR |
+| Eine Packung Gurtband | 1 x 5 EUR | 5 EUR |
+| Gemeinsamer Versand | 1 x 6 EUR | 6 EUR |
+| Einkaufsbetrag | 18 + 7 + 5 + 6 | 36 EUR |
 
-| Kategorie | Kosten | Notizen |
-| --- | --- | --- |
-| 3D-Druck (Material) | 200-500 EUR | PLA+/PETG, je nach Umfang |
-| Helm (3D) | 100-250 EUR | Spachtel, Schleifen, Visor |
-| Ruestung (Hybrid) | 250-600 EUR | Foam + 3D-Details |
-| Elektronik (HUD) | 250-600 EUR | Pi, OLED, Akku, Luefter |
-| Lack/Finish | 100-250 EUR | Filler, Lack, Weathering |
-| Trage/Straps | 60-120 EUR | Harness, Schnelltrennung |
+Werkzeug und Material fuer das Finish sind hier vorhanden. Fuer den Einkauf
+zaehlt die ganze Packung, auch wenn Material uebrig bleibt. Wie viel davon
+fuer die naechste Baugruppe bleibt, siehst du nach dem Zuschnitt. Falls du
+Finishmaterial nachkaufst, leite den Bedarf je Schicht aus einer Flaechenprobe
+mit der geplanten Schichtfolge ab. Siehe [Foam-Bau](Foam-Bau.md) und
+[Lackierung](Lackierung-Finishing.md).
 
-### V3 Profi (erweiterte Technik)
+### Filamentbedarf und Rollenpreis
 
-Fuer eine tragende Struktur (Exoskelett/Bodenrahmen) gibt es keine belastbare
-Kalkulation: `Exoskelett.md` beschreibt Architektur und Pruefplan; eine tragende, getestete Konstruktion existiert noch nicht. Die fruehere Empfehlung
-modifizierter Trockenbau-Stelzen ist zurueckgezogen: Stelzen mit eingeschraenkter
-Helmsicht in einer Menschenmenge sind ein Sturzrisiko.
+**Beispiel Druckteile fuer eine Baugruppe.** Im Slicer mit finaler Skalierung
+und geplantem Druckprofil alle Platten rechnen. Stuetze, Haftungsrand und
+Materialwechsel mitzaehlen, soweit sie anfallen. Schon in der Slicer-Summe
+enthaltenen Verbrauch nicht doppelt addieren.
 
-| Kategorie | Kosten | Notizen |
-| --- | --- | --- |
-| Tragstruktur | offen | Erst nach Auslegung und Lasttest kalkulierbar |
-| Ruestungsmaterial (Foam/3D-Druck) | 200-600 EUR | Wie V2 |
-| Elektronik/Sensorik | 400-1.000 EUR | HUD, LEDs, Audio, Sensoren |
-| Finish/Coating | 200-600 EUR | Airbrush, Speziallacke |
-| Sicherheit/Extras | 100-300 EUR | Not-Aus, Kantenschutz, Redundanz |
+- Angenommen, die Platten ergeben 1.150 g inklusive Stuetze und Rand.
+  Hinzu kommen 100 g fuer separate Passproben und 150 g fuer einen Ersatzdruck,
+  den du konkret einplanst. Bedarf 1.150 + 100 + 150 = 1.400 g.
+- Bei 300 g passendem, nutzbarem Filament im Bestand fehlen 1.100 g.
+  Im Beispiel sind nur 1-kg-Rollen verfuegbar, also werden zwei Rollen gekauft.
+  Bei angenommenen 22 EUR je Rolle und 6 EUR Versand sind das 50 EUR.
+- Druckerzugang ist hier vorhanden. Nahtmaterial, Schleifmittel, Befestigung,
+  Finish und gegebenenfalls Druckgebuehr oder Strom kommen separat hinzu.
+  Bei einem Druckservice klaeren, ob Material, Nachdruck und Versand im
+  Angebot enthalten sind.
+
+Fuer Hybridbau beide Verfahren pro Teil erfassen. Kalkuliere die Uebergaenge
+mit einer Verbindungsprobe und eigenen Positionen fuer Halter, Klebung oder
+Gurtband. Siehe [3D-Druck](3D-Druck.md) und [Befestigung](Unteranzug-Befestigung.md).
+
+### Zusatzkosten fuer optionale Technik
+
+Fuehre Licht, Audio, HUD oder andere Extras als getrennte Teilbudgets. Zu
+einem Lichtmodul koennen neben dem Licht auch Kabel, Stecker, Halter und
+Energieversorgung gehoeren. Beispiel fuer eine Zukaufrechnung mit angenommenen
+Betraegen von 18 EUR fuer das Modul, 7 EUR fuer Anschlussmaterial, 5 EUR fuer
+Halter und 6 EUR fuer den Versand. Das ergibt 36 EUR. Eine im Beispiel
+vorhandene Versorgung fliesst nach Klaerung der Kompatibilitaet als Bestand
+ein. Arbeitszeit fuer Tischtest und Einbau separat erfassen.
+
+Beim [Bodenrahmen](Exoskelett.md#3a-neues-entwicklungsziel-ruestungslast-zum-boden)
+stehen tragende Detailkonstruktion und reale Versuche aus. Fuehre ihn als
+offenes Entwicklungsbudget ausserhalb der Summe fuer die tragbare Ruestung.
+Ein separat betrachtetes Seriengeraet hat eigene Beschaffungs- und
+Integrationskosten. Fuer ein statisches Exponat stattdessen Aufnahmen,
+Staender und Transport einplanen. Den Projektstand zeigt der
+[Nachweisstatus](../../Progress/Mjolnir-Readiness.md).
 
 ## Spartipps
 
-- Hybrid-Bauweise spart Gewicht und Geld.
-- Helm ist der beste Ort fuer Detailinvestitionen.
-- Gebrauchte Werkzeuge oder Makerspace nutzen.
+- Kaufe erst fuer die Probe. Bestelle das Material fuer weitere Teile erst,
+  wenn Groesse, Befestigung und Finish am Muster geklaert sind.
+- Vergleiche bei knappen Werkzeugressourcen Leihe, Werkstattzugang und
+  Auftragsfertigung anhand von Gesamtpreis und tatsaechlich nutzbaren Terminen.
+- Fuehre Reste nach Staerke, Material und Farbe. Plane eine Farb- oder
+  Klebeprobe aus einem passenden Rest, bevor du ein neues Gebinde oeffnest.
+- Halte fuer jede Baugruppe fest, welches Extra du bei Mehrkosten verschieben
+  kannst. Aktualisiere nach der Probe Bedarf, offene Preise und Reserve.

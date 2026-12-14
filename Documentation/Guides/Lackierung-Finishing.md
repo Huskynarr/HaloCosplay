@@ -1,241 +1,279 @@
 # Lackierung, Finishing und Weathering
 
-> **Level:** [A] Anfaenger | [F] Fortgeschritten | [P] Profi  |  **Varianten:** alle (Abschnitt 8 fuer V1-Foam, Rest fuer 3D-Druck V2/V3)  |  **Voraussetzungen:** fertig gebaute Rohteile (Foam oder 3D-Druck), belueftbarer Arbeitsplatz, Schleif-/Lackmaterial. Fachbegriffe siehe `Documentation/Guides/Glossar.md`.
-
-Dieser Guide beschreibt den vollstaendigen Finishing-Prozess von rohem 3D-Druck bis zum fertigen, convention-ready Armor-Stueck.
+Fuer starre Druckschalen aus PLA oder PETG beginnt die Arbeit bei den
+Druckrillen und Klebenaehten. Bei [EVA](#8-foam-finishing-v1) entscheidet
+die Biegeprobe, ob Grundierung, Farbe und gegebenenfalls Klarlack
+zusammen funktionieren. Lege fuer gemischte Ruestungen je ein Muster auf
+EVA und auf dem verwendeten Filament an.
 
 ## 1. Oberflaechenvorbereitung (3D-Druck)
 
-### Schleifprogression
+<a name="schleifprogression"></a>
 
-1. **80-120er Koernung** - grobe Layer Lines abschleifen, quer zu den Drucklinien
-2. **200-240er Koernung** - Oberflaeche weiter glaetten
-3. **Filler Primer auftragen** (Rust-Oleum Filler Primer Spray) - trocknen lassen
-4. **320er Koernung** - Primer anschleifen (Primer fuellt Tiefen, Schleifen schneidet Hoehen)
-5. Schritt 3-4 **2-3x wiederholen** bis Layer Lines unsichtbar sind
-6. **400er Koernung** zum Finish, optional 600-800er nass schleifen fuer Glasoberflaeche
+### Druckrillen und Klebenaehte ebnen
+
+1. Pass die Segmente an und pruefe die
+   [Klebenaht](Klebetechniken.md#schnellauswahl-nach-materialpaar), bevor
+   du die Fuge fuellst. Klebeflaechen, Passsitze und Gewinde frei halten.
+2. Entferne Stuetzreste und hohe Grate gezielt. Fuehre auf ebenen
+   Bereichen einen Schleifklotz, auf Rundungen eine flexible Unterlage.
+   Schleife mit leichtem Druck. Beginne am Restdruck mit der feinsten
+   Koernung, die die Erhebungen noch abtraegt. Eine feinere Koernung ist
+   dran, wenn vor allem Schleifspuren vom letzten Gang zu sehen sind.
+   Bei PLA kann Nassschliff von Hand die Reibungswaerme begrenzen.
+   Nutze dafuer geeignetes Schleifmittel und lass das Teil anschliessend
+   trocknen. Siehe [Prusa zu PLA](https://help.prusa3d.com/de/article/pla_2062).
+3. Kontrolliere die Flaeche mit flach einfallendem Licht. Markiere
+   Vertiefungen und Absaetze. Wenn die Wand an einer Stelle schon duenn
+   ist oder die Panel-Kante rund wird, beende dort den Abtrag. Tiefe
+   Fehlstellen gezielt fuellen oder das Segment neu drucken.
 
 ### Spachtel und Fueller
 
-- **Bondo Spot Putty** oder **3M Acryl-Green Spot Putty** - fuer Naehte zwischen Druckteilen und tiefe Layer Lines
-- **XTC-3D** (Smooth-On Epoxy-Beschichtung) - aufpinseln, selbstnivellierend, 4h Aushaertung, spart viel Schleifarbeit
-- **CA-Kleber (Sekundenkleber)** duenn aufgetragen - schneller Fueller fuer kleine Problemstellen, laesst sich gut schleifen
+Fuer eine stabile Naht mit flacher Mulde einen zum Kunststoff und
+Lacksystem passenden Spachtel punktuell aufziehen. Nach Vorgabe schleifen
+und die Raender flach auslaufen lassen. Ein schleifbarer Fueller eignet
+sich fuer flache Druckrillen auf groesseren Flaechen. Im Streiflicht
+pruefen, ob einzelne Rillen bleiben oder Details bereits zulaufen. Eine
+offene Naht oder durchgeschliffene Schale zuerst reparieren. Bei einer
+wiederkehrenden Nahtkontur die Fuge auf Bewegung und den Spachtel auf
+Schleifbarkeit pruefen.
 
 ### Letzte Grundierung
 
-- Nach dem Glaetten eine letzte Schicht **normaler Primer** (nicht Filler) fuer gleichmaessige Basis
+Staub und Rueckstaende nach Vorgabe des Lacksystems entfernen. Auf dem
+Restdruck pruefen, ob die Grundierung auf blankem Kunststoff und auf
+ausgeschliffenen Fuellerstellen haftet. Wenn der verwendete Fueller laut
+Merkblatt direkt ueberlackierbar ist und gleichmaessig deckt, kann eine
+weitere Grundierung entfallen. Siehe [Prusas Beispiel zur Nachbearbeitung
+gedruckter Teile](https://blog.prusa3d.com/postprocessing-of-3d-prints-step-by-step_29270/).
+
+| Fehlerbild am Druckteil | Korrektur |
+| --- | --- |
+| Rillen zeichnen sich nach dem Grundieren ab. | Den Fueller im Streiflicht anschleifen. Bleibt nur eine einzelne tiefe Rille, diese gezielt fuellen. |
+| Die Kante zwischen Spachtel und Druck bleibt sichtbar. | Den Uebergang mit einem Schleifklotz oder passender Unterlage auslaufen lassen und erneut duenn grundieren. |
+| Am Passsitz klemmt das Gegenstueck. | Sitz auf Lackauftrag pruefen, bei Bedarf wieder freilegen und beim naechsten Auftrag abdecken. |
 
 ## 2. Farben und Lacke
 
 ### Spruehlack (Spraydosen)
 
-- **Rust-Oleum 2X** - gute Deckung, viele Farben, guenstig, am weitesten verbreitet
-- **Montana Gold** - sehr feine Zerstaebung, duenner und glatter Auftrag, riesige Farbpalette, Premium-Option
-- **Krylon Fusion** - gute Haftung auf Kunststoff
-- Vorteil: schnell fuer grosse Flaechen
-- Nachteil: dickerer Auftrag kann feine Details verdecken
+Fuer eine grosse Panzerplatte den Spruehstrahl und die Deckung auf dem
+Muster einstellen. Abstand, Auftragsweise und Ueberlackierfenster aus
+dem Merkblatt uebernehmen. Die Bahnen neben dem Bauteil beginnen und
+enden lassen. An erhabenen Kanten und in Vertiefungen den Auftrag
+kontrollieren, damit sich dort nichts sammelt. Fuer Spruehnebel,
+Zuendquellen und Lueftung gelten die Hinweise zum konkreten Produkt.
 
 ### Airbrush
 
-- **Tamiya Acrylfarben** - feinste Pigmente, sehr duenne glatte Schichten, Gold-Standard
-- **Vallejo** und **Createx** - ebenfalls beliebt
-- Ideal fuer Farbuebergaenge, Tarnung, Weathering-Details
-- Langsamer auf grossen Flaechen - ggf. HVLP-Spritzpistole fuer Automotive-Ansatz
-
-**Praxis-Empfehlung:** Spruehlack fuer Grundfarbe auf grossen Panzerteilen, Airbrush fuer Details, Verlaeufe und Weathering.
+Mit der Airbrush lassen sich Farbverlaeufe um Aufleger und feine
+Schattierungen an Fugen setzen. Verduennung und Reinigung nach Angaben
+zur Farbe und zum Geraet waehlen. In einem Probestreifen von hell nach
+dunkel arbeiten und den Verlauf bei normalem Betrachtungsabstand
+pruefen. Pinseln und Tupfen sind Alternativen, wenn das gewaehlte Produkt
+dafuer ausgelegt ist.
 
 ## 3. Farbschema nach Ruestungsreferenz
 
 ### Referenz und Farbproben
 
-Die im Profil ausgewaehlte [Ruestungsreferenz](Authentizitaet-Referenz.md)
-bestimmt die Farbgebung. Der folgende Chief-Vergleich ist ein Beispiel.
-Die zuvor genannten Hex-/Pantonewerte sind nicht als offizielle Lackrezeptur
-fuer Chiefs Kampagnenruestung belegt und werden nicht als solche verwendet.
-Bildschirmfarben lassen sich nicht ohne Material-/Lichtvergleich auf Lack uebertragen.
+Waehle den Gruenton und den Glanzgrad nach der konkreten
+[Ruestungsreferenz](Authentizitaet-Referenz.md). Fuer einen Unterarm
+reicht als Ausgangspunkt ein Muster mit der Flaeche, einer Panel-Kante
+und einer kleinen Vertiefung. Behandle es bis einschliesslich Alterung
+und geplanter Schutzschicht wie das Bauteil. Vergleiche bei neutralem
+Licht und unter aehnlicher Beleuchtung wie am Einsatzort. An
+benachbarten Foam- und Druckteilen sollen Farbe und Glanzgrad zusammenpassen.
+Bildschirmwerte dienen der Orientierung. Ein Farbton fuer Mark VII laesst
+sich erst anhand der Referenz auf Mark VI GEN3 uebertragen.
 
-Drei Muster auf dem tatsaechlichen Grundmaterial anlegen: Grundierung, Gruenton,
-Alterung und finaler Klarlack. Rezept, Schichtfolge und Trockenzeiten notieren.
-Unter neutralem Licht und geplanter Hallenbeleuchtung mit der festgelegten
-Referenz vergleichen. Erst danach den Farbauftrag fuer alle Teile festlegen.
-
-Unteranzug dunkel und strukturiert; metallische Akzente, Markierungen und
-Visiertoenung nach derselben Referenz pruefen. Keine Mark-VII-Farbtabelle ungeprueft
-auf Mark VI GEN3 uebertragen. Visiermuster vor der Fertigung auf Sicht und Beschlag testen.
+Notiere Untergrund, Produkte, Schichtfolge und die verwendeten
+Ueberarbeitungsfenster. Lass am Muster einen Streifen auf der Stufe
+vor dem Klarlack stehen. Wenn sich der Gruenton oder der Metalleffekt
+veraendert, siehst du dadurch, welche Schicht den Unterschied macht.
 
 ## 4. Weathering (Alterungseffekte)
 
-### Schritt-fuer-Schritt
+<a name="schritt-fuer-schritt"></a>
 
-1. **Schwarze Wash** - schwarze Acrylfarbe verduennen (10:1 Wasser zu Farbe), in Vertiefungen und Panel Lines pinseln, Ueberschuss mit feuchtem Tuch abwischen. Gibt Tiefe und Schatten.
+### Schatten, Kantenabrieb und Schmutz setzen
 
-2. **Dry Brushing (Kantenwetter):**
-   - Flachen Pinsel in **schwarze Farbe** tauchen, fast alle Farbe auf Kuechenpapier abstreifen
-   - Leicht ueber Kanten, Ecken und erhabene Details ziehen = erste Verschleissschicht
-   - Zweite Schicht mit **Silber/Gunmetal Metallic** auf Ecken und Kanten = simuliert freigelegtes Metall
-
-3. **Battle Damage / Abplatzer:**
-   - **Metallic Paint Pen** oder **Rub 'n Buff (Silver Leaf)** fuer Kratzer und Schrammen
-   - In unregelmaessigen Punkten, Strichen und Splittern auftragen - nie durchgehende Linien
-   - Fokus auf Vorderkanten, Ecken, logische Aufprallstellen
-   - Fuer tiefere Schaeden: Dremel-Furchen vor dem Lackieren einarbeiten, dann Silber/Schwarz lackieren
-
-4. **Schwammtechnik:**
-   - Kuechenschwamm abreissen, in Dunkelbraun/Schwarz tauchen, Ueberschuss abtupfen, leicht auf Flaechen druecken = Schmutz-/Schmutztextur
-
-5. **Pigmentpulver:**
-   - Trockene Pigmente (Erdtoene, Rost, Russ) in Vertiefungen einpinseln und mit mattem Klarlack versiegeln
+1. **Fugen abdunkeln.** Eine Lasur mit der vom Farbhersteller
+   vorgesehenen Verduennung anmischen. Am Muster testen, ob sie in der
+   Vertiefung stehen bleibt und sich von der Flaeche abnehmen laesst,
+   ohne die Grundfarbe anzuloesen. Offene Druckrillen vorher glaetten,
+   wenn die Lasur dort keine parallelen Linien zeichnen soll.
+2. **Kanten sparsam betonen.** Fuer Trockenmalen den Pinsel auf Papier
+   abstreifen, bis nur wenig Farbe kommt. Am Unterarm Kanten waehlen,
+   die beim Ablegen oder Anstossen Kontakt haben. Dunkle Tupfer setzen
+   und einzelne Stellen mit einem helleren oder metallischen Punkt
+   akzentuieren. Bei zu gleichmaessiger Kontur Abschnitte mit Grundfarbe
+   beruhigen.
+3. **Schmutz in Ecken setzen.** Mit fast trockenem Schwamm auf dem Muster
+   beginnen und den Schwamm zwischen den Abdruecken drehen. Bei losen
+   Pigmenten zuerst pruefen, wie sich Farbton und Verteilung beim
+   Fixieren aendern. Das Muster mit der geplanten Schutzschicht
+   beurteilen.
 
 ## 5. Klarlack / Schutzschicht
 
-- **Rust-Oleum Matte Clear Coat** - am weitesten verbreitet, matte Oberflaeche ist kritisch (Glanz wirkt wie Spielzeug)
-- **Testors Dullcote** - exzellenter Matt-Finish, keine Reaktionen mit anderen Farben
-- **Krylon Matte Finish** - guenstige Alternative
+<a name="auftrags-regeln"></a>
 
-### Auftrags-Regeln
+### Klarlack am Muster beurteilen
 
-- Klarlack **nach Abschluss aller Weathering-Arbeiten** auftragen
-- Unterliegende Farbe **2-3 Tage voll durchtrocknen** lassen
-- **3-4 duenne Schichten**, keine dicke einzelne Schicht
-- **An Probestueck testen** bevor auf Ruestung auftragen
+Setze Klarlack ein, wenn der Abriebtest oder der gewuenschte Glanzgrad
+dafuer spricht. Waehle ihn passend zum Farbaufbau und halte das
+Ueberlackierfenster ein. Grifffestigkeit, Ueberlackierbarkeit und
+Belastbarkeit sind unterschiedliche Angaben. Nach dem Aushaerten mit
+einem hellen Tuch oder dem verwendeten Unteranzugstoff ueber die
+Kontaktkante reiben. Pruefe auf Farbabrieb, trueben Film und
+abgeloeste Raender. Bei Foam folgt zusaetzlich die Biegeprobe.
 
-### Fuer starke Beanspruchung (Convention)
+<a name="fuer-starke-beanspruchung-convention"></a>
 
-- **Mod Podge (Matt)** auf Hochkontakt-Bereiche (Unterarme, Brust) fuer extra Abriebschutz
-- **2K Automotive Klarlack** (Zweikomponenten) fuer maximale Haltbarkeit - erfordert Atemschutz
+### Kontaktstellen vor Abrieb schuetzen
+
+Wenn sich der Unterarm am Handschuh abreibt, pruefe zuerst Abstand
+und Kantenform. Einen reibenden Verschluss umsetzen oder seine Auflage
+austauschen. Fuer das Spritzen isocyanathaltiger Lacke nennt die
+britische Arbeitsschutzbehoerde [HSE](https://www.hse.gov.uk/pubns/indg388.htm)
+eine geeignete Spritzkabine und luftgespeisten Atemschutz. Fuer diesen
+Aufbau ein geeignetes System ohne solche Spritzprodukte waehlen oder
+Arbeiten damit einem entsprechend ausgeruesteten Fachbetrieb ueberlassen.
 
 ## 6. Visor-Herstellung
 
 ### Material
 
-- **PETG-Folie** (0.75-1.0 mm dick) - Standard, hitzebestaendig, optisch klar, formt gut
+Klares, thermogeformtes PETG oder ein passender fertiger Visiereinsatz
+kommt als Kostuemscheibe infrage. Die konkrete Plattendicke aus einem
+Formversuch und aus der geplanten Befestigung ableiten. Vor dem
+Zuschnitt eine Papierschablone fuer Augenoeffnung, Befestigungsrand und
+Einbauweg anfertigen. Eine selbst gebaute Kostuemscheibe hat keinen
+Nachweis als Augenschutz. Siehe
+[Helm-Innenausbau](Mjolnir-Helmintegration.md).
 
 ### Vakuumformen
 
-1. Visor-Buck (Positivform) drucken oder schnitzen, etwas kleiner als Helm-Oeffnung
-2. PETG-Folie in Rahmen einspannen, auf ca. 140-155 C erwaermen bis sie durchhaengt
-3. Ueber Buck legen und Vakuum anlegen
-4. Mit Schere oder Dremel zuschneiden
+1. Eine glatte, formstabile Positivform mit abgerundeten Uebergaengen
+   herstellen und den spaeteren Schnittrand markieren. Beruecksichtige
+   die Scheibendicke und den Befestigungsrand beim Einpassen.
+2. Mit derselben PETG-Sorte und Dicke einen Formversuch machen.
+   Plattentemperatur, Aufheizung und Hinweise zur Schutzfolie aus dem
+   Datenblatt der Platte und der Geraeteanleitung uebernehmen. Der
+   [VIVAK-Verarbeitungsleitfaden von Plaskolite](https://plaskolite.com/docs/default-source/fab/fab001_viv.pdf#page=7)
+   zeigt, wie Formgeometrie und Waermeverteilung die Wanddicke
+   beeinflussen.
+3. Das ausgeformte Teil abkuehlen lassen. Vor dem endgueltigen Zuschnitt
+   die Sichtzone auf Wellen, Einschluesse und Duennstellen kontrollieren.
+   Den Schnittrand entgraten und den Sitz im Helm ohne Kraft pruefen.
 
-### Gold/Chrome Toenung (Zwei-Schritt-Methode, 405th)
+<a name="goldchrome-toenung-zwei-schritt-methode-405th"></a>
 
-1. **PETG faerben:** **iDye Poly** (Gold oder Orange) im Heisswasserbad. Farbe bindet sich dauerhaft durch Hitzetransfer an den Kunststoff.
-2. **Innenseite verspiegeln:** **Krylon Looking Glass Mirror-Like Paint** auf die **Innenseite** spruehen. Technik: in die Luft spruehen und Visor durch den Nebel fuehren fuer duenne, gleichmaessige Reflexionsschicht. Mehrere Durchgaenge fuer mehr Reflexion bei Durchsicht von innen.
+### Toenung und Durchsicht
 
-**Haltbarkeit:** Chrome-Schicht auf Innenseite kann durch Feuchtigkeit/Beruehrung leiden. Kann abgewischt und neu aufgetragen werden. Optional duenner Klarlack ueber Chrome innen zum Schutz.
+Eine helle, fuer den Scheibenwerkstoff vorgesehene Toenungsfolie oder
+ein vorgetoenter Einsatz laesst sich vor dem Einbau unter verschiedenen
+Lichtbedingungen vergleichen. Folie auf einer gekruemmten Probe auf
+Blasen und Verzerrung pruefen. Fuer
+[Krylon Looking Glass](https://www.krylon.com/en/products/craft/looking-glass-paint/)
+nennt der Hersteller Glas als Untergrund. Waehle fuer PETG ein
+dafuer vorgesehenes Produkt. Im fertig gepolsterten Helm auch bei
+schwaecherem Licht nach unten und zur Seite schauen. Wenn Stufen
+oder seitliche Bewegung schlecht erkennbar sind, einen helleren oder
+klaren Einsatz waehlen.
 
-**Alternative:** Vorgefertigte Gold-Motorradvisier-Einsaetze oder Schweisskappen-Toenungsfolie innen aufkleben.
+<a name="7-zeitaufwand-finishing"></a>
 
-## 7. Zeitaufwand Finishing
+## 7. Schichtfolge und Wartezeiten planen
 
-Das Post-Processing (Schleifen, Fuellen, Grundieren, Lackieren, Weathering) braucht oft **genauso viel oder mehr Zeit wie der Druck selbst**. Plane entsprechend grosszuegig.
+Notiere am Probestueck, wann du schleifen, abkleben, ueberlackieren und
+belasten kannst. Uebertrage die Angaben aus den Merkblattern auf die
+tatsaechlichen Arbeitsgaenge. Waehle die Reihenfolge so, dass
+Befestigungsproben und Lackkorrekturen vor der Endmontage stattfinden.
 
 ## 8. Foam-Finishing (V1)
 
-Foam (EVA-Schaum, Bodenmatten oder Craft Foam) verhaelt sich beim Finishing **grundlegend anders** als ein starrer 3D-Druck. Schaum biegt und staucht sich bei jeder Bewegung - eine harte Lackschicht macht diese Bewegung nicht mit und **reisst, platzt ab oder bekommt Risse**. Die gesamte Finishing-Kette muss daher **flexibel** sein. Details zum Schaumbau selbst in `Documentation/Guides/Foam-Bau.md`.
+<a name="was-beim-foam-anders-ist"></a>
+<a name="schritt-1-hitze-sealing-schleifen-entfaellt"></a>
 
-### Was beim Foam anders ist
+### Schnittkanten und Klebenaht vorbereiten
 
-| Schritt | 3D-Druck (V2/V3) | Foam (V1) |
-|---|---|---|
-| Glaetten | Schleifen mit 80-800er | Hitze-Sealing (kein Schleifen) |
-| Grundierung | Filler Primer (hart) | Flexible Versiegelung (Plasti Dip, PVA, Mod Podge) |
-| Lack | beliebig (auf hartem Substrat) | Flexibler Lack / dehnbar |
-| Klarlack | Matt-Klarlack | Flexibler Matt-Klarlack |
-| Weathering | siehe Abschnitt 4 | identisch zu Abschnitt 4 |
+Waehle eine Probe mit derselben Kruemmung wie die
+[Unterarmnaht](Foam-Bau.md#die-naht-am-mjolnir-unterarm-schliessen).
+Schneide ausgerissene Kanten sauber nach. Kleine Unebenheiten an
+Schnittkanten vorsichtig am Reststueck glaetten. Wenn Fasern stehen
+bleiben oder die Kante rund wird, den Schnitt nacharbeiten.
+Eine belastbare Naht mit einer flachen sichtbaren Mulde kannst du
+mit einem fuer EVA geeigneten flexiblen Fueller erproben. Waermeformen
+am blanken Material abschliessen, bevor Kleber und Beschichtung
+hinzukommen.
 
-**Wichtig:** Auf rohem Foam **niemals** Rust-Oleum Filler Primer oder andere harte Fueller-Grundierungen direkt auftragen. Sie haerten starr aus und reissen beim ersten Tragen entlang der Bewegungsfalten. Auch hartes Schleifen entfaellt - Foam laesst sich nicht glaetten wie Kunststoff, sondern wird durch Hitze versiegelt.
+<a name="schritt-2-flexible-grundierung--versiegelung"></a>
+<a name="schritt-3-flexibler-lack-halo-infinite-gruen"></a>
 
-### Schritt 1: Hitze-Sealing (Schleifen entfaellt)
+### Grundierung und Farbe als System testen
 
-Foam hat eine offene, poroese Oberflaeche. Statt zu schleifen wird die Oberflaeche durch Hitze geschlossen:
+Beginne mit einer fuer EVA ausgewiesenen flexiblen Grundierung oder
+einer direkt auf EVA vorgesehenen flexiblen Farbe. Ein streichbarer
+Aufbau laesst sich an einer Schnittkante gut kontrollieren. [Rosco
+FlexBond](https://us.rosco.com/en/product/flexbond) ist ein Beispiel
+fuer eine flexible Beschichtung fuer bestimmte Schaumstoffe und mit
+Angaben zu kompatiblen Folgeschichten. Die Eignung fuer die eigene
+EVA-Platte und den Decklack separat pruefen. Verduenne nur nach Vorgabe
+des gewaehlten Produkts. Beschichte die Schnittkante und Naht mit.
+Vermeide dicke Ansammlungen in der Fuge und an der Biegekante.
 
-1. **Heissluftpistole** (oder Heissluftfoehn) auf mittlere Stufe, Abstand 5-10 cm halten
-2. Gleichmaessig ueber die Oberflaeche fahren, bis sie leicht glaenzt und sich glaettet - **nicht** zu lange auf einer Stelle (Foam schmilzt/wirft Blasen)
-3. Die Hitze schliesst die Poren und macht die Oberflaeche fester und glatter
-4. Schnittkanten und Fugen besonders behandeln, damit sie nicht Farbe aufsaugen
+<a name="schritt-4-weathering"></a>
+<a name="schritt-5-flexibler-klarlack"></a>
 
-**Tipp:** Bei sehr poroesem Schaum vor dem Sealing eine duenne Schicht Versiegelung (siehe Schritt 2) auftragen und nach Trocknung erneut leicht erhitzen.
+### Mit Alterung und Klarlack auf Biegung pruefen
 
-### Schritt 2: Flexible Grundierung / Versiegelung
+Uebernimm [Alterungseffekte](#4-weathering-alterungseffekte) erst nach
+einer Probe auf der EVA-Grundfarbe. Lasur oder Metallfarbe duerfen an
+der Biegekante keine dicke Schicht bilden. Ein geplanter flexibler
+[Klarlack](#5-klarlack--schutzschicht) gehoert zur Probe. Biege den
+fertigen, ausgehaerteten Aufbau so weit und in der Richtung, wie sich
+die Schale beim Anlegen oeffnet. Wiederhole die Bewegung und kontrolliere
+Sichtflaeche, Naht und Schnittkante im Streiflicht.
 
-Die Versiegelung verschliesst die Poren und gibt eine lackierbare, dehnbare Basis. Bewaehrte Optionen:
-
-- **Plasti Dip (Spray)** - Gummi-artige Beschichtung, sehr flexibel, exzellente Haftung auf Foam, beliebteste Wahl. 2-3 duenne Schichten. Schwarzes Plasti Dip ergibt zugleich eine dunkle Basis fuer Weathering.
-- **Verduennter PVA (Holzleim, ca. 1:1 mit Wasser)** - guenstig, mehrere Schichten aufpinseln, jede trocknen lassen. Bleibt flexibel, fuellt Poren.
-- **Mod Podge (Matt)** - aufpinseln oder spruehen, bildet flexiblen Film, gut als Poren-Sealer.
-- **Hexflex / Flexbond (Cosplay-Sealer)** - speziell fuer EVA-Foam entwickelt, sehr flexibel, fuellt Poren, ideale Basis fuer Lack.
-
-**Empfehlung:** Plasti Dip als Basis-Versiegelung, danach gleichmaessige Deckung. Mehrere duenne Schichten statt einer dicken.
-
-### Schritt 3: Flexibler Lack (Halo-Infinite-Gruen)
-
-- Auf der flexiblen Versiegelung haftet **flexibler Lack** dauerhaft, ohne zu reissen.
-- Fuer den Gruenton gilt das dokumentierte und abgenommene Materialmuster aus Abschnitt 3.
-- **Flexible Lacke:** Acryl-Bastelfarben (mit etwas Flexibilisator/Textilmedium) oder spezielle flexible Spruehlacke. Reine harte Auto-Spruehlacke koennen auf grossen Bewegungsflaechen reissen - auf duennen, gebogenen Foam-Teilen testen.
-- **Plasti Dip in Farbe** ist ebenfalls als farbige Variante erhaeltlich und bleibt dehnbar - gute Wahl fuer grosse Flaechen.
-- Mehrere duenne Schichten auftragen, Bewegungsbereiche (Gelenke, Falten) bewusst beruecksichtigen.
-
-### Schritt 4: Weathering
-
-Das Weathering ist **identisch** zum 3D-Druck-Workflow (siehe Abschnitt 4): schwarze Wash, Dry Brushing mit Schwarz und Silber/Gunmetal, Battle Damage mit Paint Pen / Rub 'n Buff, Schwammtechnik und Pigmentpulver. Auf Foam wirkt das Dry Brushing entlang der Kanten besonders gut, weil Schaumkanten ohnehin leicht abgerundet sind.
-
-### Schritt 5: Flexibler Klarlack
-
-- **Wichtig:** auch der Klarlack muss flexibel sein. Harter Matt-Klarlack auf Foam reisst genau wie harte Grundierung.
-- **Flexible Optionen:** Mod Podge (Matt) als Schutzschicht, flexibler Acryl-Klarlack, oder klares Plasti Dip / Matt-Versiegler fuer Foam.
-- 2-3 duenne Schichten, vorher alle Weathering-Arbeiten vollstaendig durchtrocknen lassen.
-- An einem Foam-Probestueck testen, ob der Klarlack die Mattigkeit bringt und beim Biegen nicht reisst.
+| Fehlerbild | Korrektur am Muster |
+| --- | --- |
+| Feine helle Linien bleiben nach dem Biegen sichtbar. | Eine zweite Probe je Schicht biegen, um die spruede Lage einzugrenzen. Schichtdicke oder Produkt aendern. Bei enger Faltung auch den Verschluss oder Radius anpassen. |
+| Der Film hebt sich an der Schnittkante ab. | Staub, Kleberreste und Eignung der Grundierung pruefen. Auf einer frischen Schnittkante den Aufbau wiederholen. |
+| Die neue Schicht runzelt sich oder bleibt klebrig. | Produktkombination, Schichtdicke und Ueberlackierfenster pruefen. Die Probe auf frischem Material mit korrigiertem Aufbau wiederholen. |
+| Am Klebestoss geht die Fuge auf. | Die [Naht](Klebetechniken.md#fehlerbilder-an-der-klebung) instand setzen. Erst danach die Oberflaeche wieder aufbauen. |
 
 ## 9. Visor-Troubleshooting
 
-Der Visor ist optisch das Herzstueck (siehe Herstellung in Abschnitt 6) und gleichzeitig die haeufigste Problemquelle. Hier die typischen Fehler und ihre Loesungen. Weitere Praxiserfahrungen in `Documentation/Guides/Praxis-Tipps-Fortgeschritten.md`.
-
 ### Beschlag (Visor laeuft von innen an)
 
-Ursache: Atemluft und Koerperwaerme kondensieren auf der kuehlen Visor-Innenseite.
-
-- **Anti-Fog-Mittel** auf die Innenseite auftragen (Tauchmasken-/Skibrillen-Anti-Fog, oder ein Tropfen Spuelmittel duenn verrieben).
-- **Belueftung verbessern:** Luftschlitze oder Oeffnungen unterhalb des Visors, damit Atemluft nicht direkt an die Scheibe stroemt.
-- **Aktive Luefter** einbauen (5 V Mini-Luefter), die Frischluft an die Innenseite fuehren - siehe `Documentation/Guides/Elektronik-Luefter.md`.
-- Atemluft per kleinem **Kanal/Maske nach unten ableiten**, weg vom Visor.
+Beim Anprobieren pruefen, ob die Atemluft direkt an die Scheibe stroemt.
+Luftweg und Auslass freihalten. Bei Bedarf [Luefter](Elektronik-Luefter.md)
+testen. Anti-Beschlag-Mittel nur verwenden, wenn es fuer das Material
+und eine vorhandene Beschichtung geeignet ist.
 
 ### Kratzer
 
-- **Politur:** feine Kunststoff-Politur (z. B. fuer Acrylglas/Plexiglas) oder Autoscheinwerfer-Politur in kreisenden Bewegungen - entfernt leichte Kratzer.
-- **Schutzfolie:** transparente Displayschutz- oder Lackschutzfolie auf die Aussenseite, vor Transport und Lagerung. Schuetzt die empfindliche getoente Oberflaeche.
-- Tiefe Kratzer lassen sich kaum entfernen - Visor dann neu vakuumformen.
+Zuerst nach Herstellerangabe reinigen. Politur nur bei Freigabe und
+an einem Materialrest erproben. Bei bleibender Sichtstoerung den Einsatz
+tauschen.
 
 ### Folie reisst oder wird zu duenn beim Vakuumformen
 
-Ursache: ungleichmaessige Erwaermung oder falsche Temperatur (siehe Abschnitt 6, PETG ca. 140-155 C).
+Form auf enge Radien und tiefe Zuege pruefen. Waermeverteilung und
+Formversuch anhand des [Plattenleitfadens](#vakuumformen) kontrollieren.
 
-- **Temperatur kontrollieren:** zu heiss = Folie wird zu duenn und reisst, zu kalt = formt nicht sauber.
-- **Gleichmaessig erhitzen:** Folie muss ueber die ganze Flaeche gleichmaessig durchhaengen, bevor das Vakuum kommt. Punktuelle Ueberhitzung fuehrt zu duennen Stellen.
-- **Buck-Form (Positivform) optimieren:** keine scharfen Kanten oder zu tiefen Hinterschnitte - die Folie zieht sich an steilen Stellen am staerksten und wird dort am duennsten. Buck leicht konisch gestalten.
-- Dickere Ausgangsfolie (1.0 mm statt 0.75 mm) verzeiht mehr.
+<a name="chrome-schicht-loest-sich"></a>
 
 ### Ungleichmaessige Toenung
 
-Ursache: ungleichmaessiges iDye-Poly-Bad (siehe Abschnitt 6).
-
-- **Bad-Zeit und Bewegung:** Visor waehrend des Faerbens staendig bewegen und vollstaendig untergetaucht halten. Standzeiten an der Oberflaeche ergeben Streifen.
-- Laengere Bad-Zeit = dunklere Toenung; gleichmaessige Zeit ueber die ganze Flaeche ist entscheidend.
-- Wasser gleichmaessig heiss halten, Farbpulver vor dem Eintauchen vollstaendig aufloesen.
-
-### Chrome-Schicht loest sich
-
-Ursache: die Krylon-Looking-Glass-Verspiegelung auf der Innenseite ist empfindlich gegen Feuchtigkeit und Beruehrung (siehe Abschnitt 6).
-
-- **Duennen Klarlack innen** ueber die Chrome-Schicht spruehen - schuetzt vor Abrieb und Feuchtigkeit. An Probestueck testen, da manche Klarlacke den Spiegeleffekt trueben.
-- Innenseite nicht mit den Fingern beruehren; nur mit weichem Tuch reinigen.
-- Bei Ablosung: Schicht abwischen und neu auftragen (in den Nebel spruehen, Visor durchfuehren).
+Wenn die Folie Streifen bildet oder sich loest, Passung auf der
+gekruemmten Scheibe und Materialfreigabe pruefen. Ein passendes Muster
+neu anlegen oder einen vorgetoenten Einsatz waehlen.
 
 ### Zu dunkel - schlechte Sicht von innen
 
-Ursache: zu viele Looking-Glass-Schichten oder zu lange iDye-Toenung. Von aussen sieht der Visor toll aus, von innen sieht man fast nichts.
-
-- **Weniger Looking-Glass-Schichten** auftragen - jede Schicht reduziert die Durchsicht. Lieber zu wenig und nachlegen.
-- Toenung heller halten (kuerzere iDye-Bad-Zeit).
-- Kompromiss finden: genug Reflexion fuer den Look, aber sichere Sicht. Vor der Convention mit aufgesetztem Helm in verschiedenen Lichtverhaeltnissen testen (siehe `Documentation/Guides/Praxis-Tipps-Fortgeschritten.md`).
-- Bei HUD-Helmen (V2/V3) muss die Sicht zusaetzlich fuer das Display ausreichen.
+Bei eingebauter Scheibe im schwachen Licht erneut pruefen. Bei
+eingeschraenkter Sicht einen helleren oder klaren Einsatz montieren.

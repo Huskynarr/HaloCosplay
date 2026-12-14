@@ -1,95 +1,66 @@
-# Die 15 haeufigsten Anfaengerfehler
+# Die Cosplay-Ruestung drueckt, rutscht oder blockiert
 
-> **Level:** [A] Anfaenger | [F] Fortgeschritten  |  **Varianten:** alle (V1/V2/V3)
+Leg die Schale ab, sobald etwas schmerzt, und zeichne die Problemstelle
+an der Innenseite an. Bevor du Material abtraegst, vergleiche drei Zustaende:
+das Teil allein, das Teil am Gurt und das Teil zusammen mit seinem Nachbarn.
+So findest du heraus, welche Aenderung ueberhaupt helfen kann.
 
-Gesammelt aus der 405th, RPF und Punished Props Community. Jeder dieser Fehler kostet Zeit und Geld - lerne aus den Erfahrungen anderer.
+## Der Unterarm passt, aber die Hand kommt nicht durch
 
-## 1. Lackieren vor der Passformkontrolle
+Halte einen Papierstreifen im Umfang der engsten Oeffnung vor die
+Hand. Pruefe sie einmal mit und einmal ohne Handschuh. Forme den Ring
+dabei wie den tatsaechlichen Ausschnitt. Ein weiches Oval kann sich
+verformen, eine geschlossene Druckschale kaum.
 
-**Fehler:** Alle Teile drucken, schleifen, lackieren - und DANN feststellen, dass der Unterarm zu eng ist oder die Schulter blockiert.
+- Passt nur die Hand ohne Stulpe durch, probiere aus, ob der Handschuh
+  anschliessend noch ueber den Rand passt.
+- Passt die Hand in keiner Reihenfolge, zeichne am [Papiermodell](Start-Hier.md)
+  eine seitliche Trennung ein. Pruefe die Lage von Scharnier oder Lasche
+  mit der freien Hand, bevor du die Druckdatei aenderst.
+- Rutscht die passend geschlossene Schiene beim Drehen, markiere oben an
+  Schale und Aermel je einen Strich. Wandert der Aermel mit, hilft mehr
+  Klett zwischen Schale und Aermel wenig. Pruefe zuerst den Sitz der Kleidung.
 
-**Loesung:** Immer erst rohe Teile am Koerper testen (Karton-Mockup oder Roh-Druck). Finish kommt zuletzt.
+## Die Schulter schiebt sich gegen den Helm
 
-## 2. Einheitliche Skalierung fuer alle Teile
+Lass die Schulterhaube von einer zweiten Person an der geplanten Position
+halten. Hebe den Arm langsam nach vorn. Kann die Haube dabei seitlich
+ausweichen, pruefe die Gurtlaenge und den Drehpunkt der Aufhaengung.
+Stoesst sie auch lose an, zeichne den Umriss in Seitenansicht nach und
+kuerze zuerst eine Papierschablone am inneren Rand. Probiere danach auch,
+ob du den Helm noch absetzen kannst.
 
-**Fehler:** Alle STLs mit dem gleichen Prozentsatz skalieren (z.B. 95%). Menschliche Proportionen sind nicht einheitlich - deine Arme passen vielleicht bei 96%, aber die Brust braucht 102%.
+## Beim Sitzen drueckt die Brust gegen den Hals
 
-**Loesung:** Jedes Teil individuell skalieren. Armorsmith Software oder Testdrucke pro Koerperregion.
+Beobachte von der Seite, welches Teil sich zuerst nach oben bewegt.
+Liegt die unterste Bauchplatte auf der Huefte auf, teste deren Ueberlappung
+mit einem Streifen Karton. Rutscht der ganze Traeger hoch, markiere seine
+Lage im Stehen und Sitzen auf dem Unteranzug. Dann kannst du die
+[Gurtposition](Unteranzug-Befestigung.md) getrennt von der Plattenlaenge
+aendern.
 
-## 3. Unteranzug und Polsterung vergessen bei der Skalierung
+## Das Knie verschwindet hinter der Oberschenkelschale
 
-**Fehler:** STLs auf nackte Koerpermasse skalieren. Dann passen sie nicht ueber Morphsuit + Klettergurt + Polsterung.
+Markiere die Kniemitte auf dem Unteranzug und lege die Kappe lose darueber.
+Vergleiche bei gestrecktem und gebeugtem Bein den Abstand zwischen Kappe,
+Oberschenkel und Schienbein. Wandert nur die Kappe, pruefe ihre Befestigung.
+Stoesst der Oberschenkel bereits ohne Kappe am Schienbein an, korrigiere
+die [Laenge und Randkontur der Schalen](../../BuildGuides/Armor/Step2.md).
 
-**Loesung:** Im spaeteren Unteranzug messen und Polster plus Bewegungsraum als radialen Zuschlag rechnen: 8 mm Polster und 12 mm Freiraum rundum bedeuten rund 126 mm mehr Umfang, nicht 10-15 mm. Rechenweg: `Mjolnir-Massanpassung.md` (Zuschlaege richtig anwenden).
+## Der Helm dreht sich beim Blick zur Seite nicht mit
 
-## 4. Zu viel Infill
+Beobachte im Spiegel, ob die Mitte des Visiers beim langsamen Kopfdrehen
+zur Nase versetzt bleibt. Pruefe links und rechts getrennt, wo ein Polster
+ankommt. Teste eine Aenderung zuerst im Sitzen. Verschiebt sich die
+Augenlinie oder drueckt der Helm auf Ohren oder Brille, nimm das Polster
+wieder heraus. Wiederhole die [Helmanprobe](../../BuildGuides/Helmet/Step1.md)
+auch mit dem Kragen.
 
-**Fehler:** 30-50% Infill "fuer Stabilitaet". Macht die Ruestung schwer ohne signifikanten Festigkeitsgewinn.
+## Die Rohteile passen, nach dem Lackieren reiben sie
 
-**Loesung:** 10-15% Gyroid Infill + 3-4 Waende. Waende tragen mehr zur Festigkeit bei als Infill.
-
-## 5. Befestigungssystem als Nachgedanke
-
-**Fehler:** Alle Ruestungsteile bauen und erst am Ende ueberlegen wie sie am Koerper befestigt werden. Das Befestigungssystem beeinflusst Innenraum-Clearance und damit die Skalierung.
-
-**Loesung:** Befestigungsmethode VOR dem Drucken planen (siehe `Unteranzug-Befestigung.md`).
-
-## 6. Unteranzug ignorieren
-
-**Fehler:** Schwarzes T-Shirt + Jeans unter der Ruestung. Sieht durch die Spalten schlecht aus, verteilt kein Gewicht, kein Schweissmanagement.
-
-**Loesung:** Schwarzer Kompressions-Suit oder Morphsuit (feuchtigkeitsableitend!). Ist die Basis des ganzen Builds.
-
-## 7. Eine dicke Lackschicht statt vieler duenner
-
-**Fehler:** Spruehdose nah halten und dick auftragen. Ergebnis: Laufer, Tropfen, verdeckte Details.
-
-**Loesung:** 20-30 cm Abstand, duenne Schichten (3-4 Durchgaenge), je 15-20 Min trocknen lassen.
-
-## 8. Keinen Klarlack auftragen
-
-**Fehler:** Weathering sieht toll aus - aber nach einem Convention-Tag ist die Farbe abgerieben und zerkratzt.
-
-**Loesung:** 3-4 Schichten matte Klarlack-Versiegelung. NACH dem Weathering, NICHT vorher.
-
-## 9. Helm zu eng bauen
-
-**Fehler:** Helm auf Kopfmass skalieren. Dann ist kein Platz fuer Polsterung, Luefter, OLED-Display.
-
-**Loesung:** Helm-Innenraum muss Kopfumfang + 3-4 cm sein. Lieber zu gross und mit Polsterung anpassen.
-
-## 10. Nie zu Hause getestet
-
-**Fehler:** Beim ersten Convention-Besuch den Anzug zum ersten Mal laenger als 5 Minuten tragen.
-
-**Loesung:** Mindestens 30-60 Minuten zu Hause im vollen Anzug - gehen, sitzen, Treppen. Jedes Problem das du zu Hause findest, ist loesbar. Auf der Convention ist es zu spaet.
-
-## 11. Finishing-Zeit unterschaetzen
-
-**Fehler:** "Drucken dauert 2 Wochen, dann bin ich fertig." Schleifen, Spachteln und Lackieren dauern mindestens genauso lang wie der Druck - oft laenger.
-
-**Loesung:** Finishing-Zeit = Druckzeit. Plane entsprechend. Siehe `Zeitplan.md`.
-
-## 12. Kein Handler eingeplant
-
-**Fehler:** Alleine auf die Convention in voller Ruestung. Eingeschraenkte Sicht, kann nichts tragen, braucht Hilfe beim Anziehen.
-
-**Loesung:** Handler organisieren - hilft beim Anziehen, navigiert, traegt Wasser und Reparatur-Kit, managed Fotoanfragen.
-
-## 13. Elektronik am letzten Tag einbauen
-
-**Fehler:** Elektronik-Integration auf die letzte Woche verschieben. "Funktioniert auf dem Tisch" heisst nicht "funktioniert im Helm bei Bewegung".
-
-**Loesung:** Elektronik frueh parallel aufbauen und testen. Mindestens 2 Wochen vor der Convention integrieren und Dauertests machen.
-
-## 14. Props realistisch gestalten
-
-**Fehler:** MA5 Assault Rifle in realistischem Schwarz/Grau lackieren. Ergebnis: wird an der Convention eingezogen oder fuehrt zu Problemen mit dem Waffengesetz.
-
-**Loesung:** Game-Farben nutzen (Olive/Gruen), leuchtende Akzente, klar als Requisite erkennbar. Siehe `Waffen-Prop.md` und `Convention-Regeln.md`.
-
-## 15. Keine Pausen geplant
-
-**Fehler:** 10 Stunden durchgehend in voller Ruestung. Ergebnis: Dehydrierung, Ueberhitzung, Druckstellen, Erschoepfung.
-
-**Loesung:** Alle 60-90 Minuten Pause, Helm ab, Wasser trinken. Maximal 3-4 Stunden Bloecke, dann laengere Pause mit Ablegen der schweren Teile.
+Lege einen schmalen Papierstreifen zwischen die Kanten und bewege die
+Teile auf dem Tisch gegeneinander. Wo der Streifen klemmt, fehlt Spiel.
+Pruefe, ob Farbe auf einer Auflage die ganze Platte gekippt hat. Uebertrage
+den noetigen Freiraum auf das zweite Teil, bevor du es
+[lackierst](Lackierung-Finishing.md). Bei Rissen, offenen Naehten oder
+Farbabloesungen hilft die [Fehlersuche am Material](Fehlerbehebung.md).

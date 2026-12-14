@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script src="monitoring.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Halo Cosplay – MJOLNIR-Handbuch und V4-Profil</title>
-<meta name="description" content="Plane dein Halo-Cosplay mit dem V4-Baukasten. Erfasse 32 Maße lokal, finde Anleitungen zur MJOLNIR-Rüstung und behalte Material und Budget im Blick." />
+<title>Halo-Cosplay selber bauen – Master Chiefs MJOLNIR-Rüstung</title>
+<meta name="description" content="Baue deine Halo-Rüstung aus EVA-Foam oder mit dem 3D-Drucker. Vom Papiermuster über Helm und Visier bis zur Anprobe mit Schulterplatten und Gurten." />
 <meta name="author" content="Huskynarr" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0B1118" />
@@ -17,15 +17,15 @@
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="de_DE" />
 <meta property="og:site_name" content="Master Chief Cosplay Guide" />
-<meta property="og:title" content="Halo Cosplay – MJOLNIR-Handbuch und V4-Profil" />
-<meta property="og:description" content="Plane dein Halo-Cosplay mit dem V4-Baukasten. Erfasse 32 Maße lokal, finde Anleitungen zur MJOLNIR-Rüstung und behalte Material und Budget im Blick." />
+<meta property="og:title" content="Halo-Cosplay selber bauen – Master Chiefs MJOLNIR-Rüstung" />
+<meta property="og:description" content="Baue deine Halo-Rüstung aus EVA-Foam oder mit dem 3D-Drucker. Vom Papiermuster über Helm und Visier bis zur Anprobe mit Schulterplatten und Gurten." />
 <meta property="og:url" content="https://huskynarr.is-a.dev/HaloCosplay/web/" />
 <meta property="og:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/og-image.svg" />
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Halo Cosplay – MJOLNIR-Handbuch und V4-Profil" />
-<meta name="twitter:description" content="Plane dein Halo-Cosplay mit dem V4-Baukasten. Erfasse 32 Maße lokal, finde Anleitungen zur MJOLNIR-Rüstung und behalte Material und Budget im Blick." />
+<meta name="twitter:title" content="Halo-Cosplay selber bauen – Master Chiefs MJOLNIR-Rüstung" />
+<meta name="twitter:description" content="Baue deine Halo-Rüstung aus EVA-Foam oder mit dem 3D-Drucker. Vom Papiermuster über Helm und Visier bis zur Anprobe mit Schulterplatten und Gurten." />
 <meta name="twitter:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/og-image.svg" />
 
 <link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,10 +37,15 @@
 <script src="vendor/purify-3.4.17.min.js" defer></script>
 <script src="content.js" defer></script>
 <script src="guide.js" defer></script>
+<script src="orthography.js" defer></script>
 <script src="app.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Halo Cosplay – MJOLNIR-Handbuch","inLanguage":"de-DE","url":"https://huskynarr.is-a.dev/HaloCosplay/web/","description":"Das deutsche Fan-Handbuch mit V4-Profilkonfigurator, Referenzpfaden V1 bis V3, Budgetplaner und Produktkatalog."}
+{"@context":"https://schema.org","@type":"WebSite","name":"Halo Cosplay","inLanguage":"de-DE","url":"https://huskynarr.is-a.dev/HaloCosplay/web/","description":"Baue deine Halo-Rüstung aus EVA-Foam oder mit dem 3D-Drucker. Vom Papiermuster über Helm und Visier bis zur Anprobe mit Schulterplatten und Gurten."}
 </script>
+<noscript><style>
+  #sidebar,#menu-toggle,.parts-link,.choice,#home-reset,#journey-foot{display:none}
+  #layout{display:block;max-width:74rem}
+</style></noscript>
 </head>
 <body>
 <a id="skip-link" class="skip-link" href="#doc">Zum Inhalt springen</a>
@@ -71,49 +76,68 @@
   </aside>
   <dialog id="backdrop" aria-label="Inhalt und Suche" closedby="any"></dialog>
   <main>
-    <div id="breadcrumb" hidden><a href="#"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Handbuch</a><span id="where"></span></div>
+    <div id="breadcrumb" hidden><a href="#"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Handbuch</a><span id="where"></span><a id="print-guide" hidden>Druckansicht</a></div>
     <article id="doc" tabindex="-1" class="home">
       <div id="welcome">
         <div class="cover">
           <div class="cover-copy">
-            <h1>MJOLNIR<span>Cosplay-Handbuch</span></h1>
-            <p>Plane deine Halo-Rüstung vom ersten Maß bis zum Auftritt. Im V4-Baukasten wählst du Referenz, Material und Ausstattung für dein eigenes Profil.</p>
+            <h1>Halo-Cosplay <span>MJOLNIR-Rüstung bauen</span></h1>
+            <p>Passt die Hand durch die Unterarmschale? Mit zwei Papierstreifen und deinem Handschuh prüfst du den ersten Schnitt für deine Master-Chief-Rüstung.</p>
             <div class="cover-links">
-              <a class="btn btn-accent" href="configurator/">Projektansicht öffnen <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-              <a class="text-link" href="#Documentation/Guides/Start-Hier.md">Erste Orientierung</a>
+              <a class="btn btn-accent" href="anleitungen/unterarmschale/" data-guide="Documentation/Guides/Start-Hier.md">Unterarm anprobieren <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+              <a class="text-link" href="../Documentation/Guides/Unterarm-Passprobe.pdf">A4-Vorlage herunterladen (PDF)</a>
             </div>
           </div>
           <img width="500" height="390" src="helmet.svg" alt="" fetchpriority="high">
         </div>
         <section class="choice" aria-labelledby="path-title">
-          <h2 id="path-title">Dein Lesepfad</h2>
-          <div class="paths"><button class="variant-pick" type="button" aria-pressed="true" data-v="V4"><span><strong>V4</strong> Baukasten</span><small>Profil und Ausstattung</small></button>
-<button class="variant-pick" type="button" aria-pressed="false" data-v="V1"><span><strong>V1</strong> Einsteiger</span><small>EVA-Foam</small></button>
-<button class="variant-pick" type="button" aria-pressed="false" data-v="V2"><span><strong>V2</strong> Fortgeschritten</span><small>3D-Druck und HUD</small></button>
-<button class="variant-pick" type="button" aria-pressed="false" data-v="V3"><span><strong>V3</strong> Profi</span><small>Exoskelett und HUD</small></button></div>
+          <h2 id="path-title">Womit möchtest du anfangen?</h2>
+          <div class="paths">
+            <button class="variant-pick" type="button" aria-pressed="true" data-v="V4"><span><strong>V4</strong> Projektprofil</span><small>Maße und Baupaket</small></button>
+            <button class="variant-pick" type="button" aria-pressed="false" data-v="V1"><span><strong>V1</strong> EVA-Foam</span><small>Schneiden und kleben</small></button>
+            <button class="variant-pick" type="button" aria-pressed="false" data-v="V2"><span><strong>V2</strong> 3D-Druck</span><small>STL und Hybridbau</small></button>
+            <button class="variant-pick" type="button" aria-pressed="false" data-v="V3"><span><strong>V3</strong> Technik</span><small>Lüfter, Licht und Ton</small></button>
+          </div>
           <div class="resume">
             <div>
               <p id="step-label"></p>
               <h3 id="step-title"></h3>
             </div>
-            <a class="btn" id="start-journey" href="#Documentation/Guides/Mjolnir-Baupaket.md"><span>Lesen</span> <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a class="btn" id="start-journey" href="#Documentation/Guides/Mjolnir-Konfiguration.md"><span>Lesen</span> <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
           <p id="path-info"></p>
         </section>
+        <nav class="reference" aria-labelledby="topics">
+          <h2 id="topics">Anleitungen für die Werkstatt</h2>
+          <ul class="topic-links">
+            <li><a href="anleitungen/foam-oder-3d-druck/" data-guide="Documentation/Guides/Varianten.md">EVA-Foam oder 3D-Druck?</a></li>
+            <li><a href="anleitungen/helm/" data-guide="BuildGuides/Helmet/Step1.md">Helmöffnung und Visier anpassen</a></li>
+            <li><a href="anleitungen/eva-foam/" data-guide="Documentation/Guides/Foam-Bau.md">EVA-Foam schneiden und formen</a></li>
+            <li><a href="anleitungen/3d-druck/" data-guide="Documentation/Guides/3D-Druck.md">STL skalieren und Druckteile aufteilen</a></li>
+            <li><a href="skalierung/">STL-Skalierung für die Armschiene berechnen</a></li>
+            <li><a href="anleitungen/befestigung/" data-guide="Documentation/Guides/Unteranzug-Befestigung.md">Schultern und Beinschalen befestigen</a></li>
+            <li><a href="anleitungen/lackierung/" data-guide="Documentation/Guides/Lackierung-Finishing.md">Rüstung lackieren und altern lassen</a></li>
+            <li><a href="anleitungen/passform/" data-guide="Documentation/Guides/Anfaengerfehler.md">Wenn die Rüstung drückt oder rutscht</a></li>
+            <li><a href="anleitungen/kosten/" data-guide="Documentation/Guides/Kosten.md">Materialbedarf und Kosten berechnen</a></li>
+          </ul>
+          <a class="btn" href="anleitungen/">Alle Werkstattanleitungen</a>
+        </nav>
         <div class="reference">
-          <h2>Zum Nachschlagen</h2>
-          <details><summary>Was bedeutet MJOLNIR?</summary>
-            <p>Die Rüstung des Master Chiefs heißt <strong>MJOLNIR Powered Assault Armor</strong>. Der Name verweist auf den Hammer des nordischen Donnergottes Thor und steht für Stärke und Widerstandskraft.</p>
-            <p>Der V4-Baukasten dokumentiert den Entwicklungsstand. Fertigungsmodelle und reale Abnahmen sind noch offen.</p>
+          <h2>Fragen zum Handbuch</h2>
+          <details><summary>Welche Vorlage passt zu Master Chief?</summary>
+            <p>Für die Kampagne von Halo Infinite ist es Mark VI GEN3. Der offizielle Cosplay-Guide zeigt Mark VII aus dem Multiplayer. Vergleiche <a href="anleitungen/mark-vi-mark-vii/" data-guide="Documentation/Guides/Authentizitaet-Referenz.md">Helm, Brust und Schultern beider Vorlagen</a>.</p>
+          </details>
+          <details><summary>Bekomme ich eine fertige Druckdatei?</summary>
+            <p>Das V4-Profil hält deine Maße und Ausstattung fest. Die Werkzeuge im Projekt erzeugen einfache Hüllen für Passproben. Für die sichtbaren Details brauchst du eine eigene Vorlage oder ein passendes Modell.</p>
           </details>
           <details><summary>Was speichert das Handbuch?</summary>
             <p>Lesefortschritt und Einkaufshaken bleiben in diesem Browser. Die Haken zeigen, was du gelesen hast. Sie bestätigen keine fertige oder tragbare Rüstung. Körperprofile speichert der Konfigurator nur auf Wunsch im Browser.</p>
             <button type="button" id="home-reset" class="reset"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 1.5 7"/></svg> Fortschritt löschen</button>
           </details>
           <details><summary>Wo finde ich Material und Referenzen?</summary>
-            <p>Vergleiche <a href="products/">Produkte und Einkaufslinks</a>, erstelle eine <a href="budget/">Stückliste mit Budget</a> oder öffne die <a href="#cosplay-guides">offiziellen Cosplay-Guides</a>.</p>
+            <p>Vergleiche <a href="products/">Produkte und Einkaufslinks</a>, erstelle eine <a href="budget/">Stückliste mit Budget</a> oder öffne die <a href="https://www.halowaypoint.com/en-us/news/official-cosplay-guide-mark-vii">offiziellen Ansichten von Mark VII</a>.</p>
           </details>
-          <footer>Ein nicht kommerzielles Fanprojekt. <a href="https://github.com/Huskynarr/HaloCosplay" rel="noreferrer">Projektquelle</a></footer>
+          <footer>Ein Fanprojekt mit gekennzeichneten Affiliate-Links. <a href="https://github.com/Huskynarr/HaloCosplay" rel="noreferrer">Projektquelle</a></footer>
         </div>
       </div>
     </article>
@@ -121,31 +145,7 @@
       <button id="done-toggle" class="btn btn-accent">Als gelesen markieren</button>
       <div class="step-actions"><button id="prev-btn" class="btn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Zurück</button><button id="next-btn" class="btn">Weiter <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
     </div>
-    <noscript>
-  <div class="reading">
-    <h2>Handbuch ohne JavaScript</h2>
-    <p>Diese durchklickbare Web-App benötigt JavaScript. Du kannst alle Inhalte aber
-       auch direkt als Markdown-Dokumentation lesen. Der aktuelle <a href="../Documentation/Guides/Mjolnir-Konfiguration.md">V4-Baukasten</a> verwendet individuelle Profile. Ältere Referenzen mit damaligen Richtwerten</p>
-    <ul>
-      <li><strong>V1 Einsteiger</strong> - EVA-Foam, günstig (ca. 800-2.700 EUR, 2-5 Monate)</li>
-      <li><strong>V2 Fortgeschritten</strong> - 3D-Druck mit HUD (ca. 2.400-6.600 EUR, 4-8 Monate)</li>
-      <li><strong>V3 Profi</strong> - Exoskelett und AR-HUD (ab ca. 6.000 EUR, 8-14 Monate)</li>
-    </ul>
-    <h2>Wichtige Anleitungen</h2>
-    <ul>
-      <li><a href="../Documentation/Guides/Start-Hier.md">Start: Wo anfangen</a></li>
-      <li><a href="../Documentation/Guides/Varianten.md">Varianten V1/V2/V3 im Vergleich</a></li>
-      <li><a href="../Documentation/Guides/Komplett-Walkthrough.md">Kompletter Walkthrough</a></li>
-      <li><a href="../Documentation/Guides/Foam-Bau.md">Foam-Bau (V1)</a></li>
-      <li><a href="../Documentation/Guides/3D-Druck.md">3D-Druck (V2)</a></li>
-      <li><a href="../Documentation/Guides/Lackierung-Finishing.md">Lackierung und Finishing</a></li>
-      <li><a href="../Documentation/Guides/Elektronik-HUD.md">Elektronik und HUD</a></li>
-      <li><a href="../Materials/Einkaufsliste-Links.md">Einkaufsliste mit Kauflinks</a></li>
-      <li><a href="../Documentation/Guides/Sicherheit.md">Sicherheit</a></li>
-    </ul>
-    <p>Vollständige Quelle: <a href="https://github.com/Huskynarr/HaloCosplay">github.com/Huskynarr/HaloCosplay</a></p>
-  </div>
-</noscript>
+
   </main>
 </div>
 <div id="toast" role="status"></div>

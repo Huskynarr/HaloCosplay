@@ -113,8 +113,8 @@ Druck ist nicht automatisch ein optisch brauchbares Visier.
 | Probe | Ausfuehrung | Bewertung von innen und aussen |
 | --- | --- | --- |
 | V0 | Klare Passprobe | Kontur, Abstand, Verzerrung, Rahmenzugang |
-| V1 | Leichte referenznahe Toennung | Hallenlicht, dunkler Gang, Gesichtssichtbarkeit |
-| V2 | Staerkere referenznahe Toennung | Gleiche Szenen; Vergleich mit V1 |
+| V1 | Leichte referenznahe Toenung | Hallenlicht, dunkler Gang, Gesichtssichtbarkeit |
+| V2 | Staerkere referenznahe Toenung | Gleiche Szenen; Vergleich mit V1 |
 | V3 | Gewaehlte Probe mit eingeschalteter Elektronik | Reflexe, Lichtlecks, Lesbarkeit, Belueftung |
 
 V1 und V2 sind Vergleichsmuster, keine vorgegebenen Transmissionswerte. Innen

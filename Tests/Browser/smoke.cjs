@@ -207,6 +207,50 @@ async function downloadJSON(page, button) {
     const external = [];
     const recordExternal = request => { if (/^https?:/.test(request.url()) && !request.url().startsWith(base)) external.push(request.url()); };
     page.on('request', recordExternal);
+    await page.goto(base + '/web/');
+    for (const [variant, chapter] of Object.entries({
+      V1: 'Start-Hier', V2: 'Authentizitaet-Referenz', V3: 'Mjolnir-Elektronik', V4: 'Mjolnir-Konfiguration'
+    })) {
+      await page.locator('[data-v="' + variant + '"]').click();
+      assert.equal(await page.locator('#start-journey').getAttribute('href'), '#Documentation/Guides/' + chapter + '.md');
+    }
+    await page.locator('.cover-links [data-guide]').click();
+    await page.locator('#doc[data-loaded="Documentation/Guides/Start-Hier.md"]').waitFor();
+    assert.match(await page.locator('#doc').innerText(), /A4-Vorlage für die Unterarmprobe/);
+    await page.locator('#nav a[data-guide="Documentation/Guides/Checklisten.md"]').click();
+    const firstCheck = page.locator('#doc input[type="checkbox"]').first();
+    await firstCheck.check();
+    await page.reload();
+    await firstCheck.waitFor();
+    assert.ok(await firstCheck.isChecked());
+    await page.locator('#print-guide').click();
+    assert.match(page.url(), /anleitungen\/checkliste\/$/);
+    const plain = await browser.newContext({javaScriptEnabled: false, viewport: {width: 320, height: 800}});
+    const reader = await plain.newPage();
+    await reader.goto(base + '/web/');
+    await reader.locator('.cover-links [data-guide]').click();
+    await reader.locator('#doc a[href="../3d-druck/"]').first().click();
+    assert.match(await reader.title(), /3D-Druck/);
+    assert.equal(await reader.locator('h1').count(), 1);
+    assert.ok(await reader.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await reader.getByRole('link', {name: 'STL-Skalierungsrechner'}).click();
+    assert.equal(await reader.locator('#calculator').isVisible(), false);
+    assert.match(await reader.locator('main').innerText(), /99 × 82,5 mm/);
+    await plain.close();
+    await page.goto(base + '/web/skalierung/');
+    assert.match(await page.locator('#decision').innerText(), /10 mm zu lang/);
+    const lengthInput = page.locator('input[name="tl"]');
+    await lengthInput.fill('225,5');
+    assert.equal(await page.locator('#result').isVisible(), false);
+    await lengthInput.press('Enter');
+    assert.match(await page.locator('#decision').innerText(), /5,5 mm/);
+    await lengthInput.fill('0');
+    await page.getByRole('button', {name: 'Berechnen', exact: true}).click();
+    assert.equal(await lengthInput.getAttribute('aria-invalid'), 'true');
+    assert.ok(await lengthInput.evaluate(node => node === document.activeElement));
+    await page.locator('button[type="reset"]').click();
+    await page.locator('#result').waitFor();
+    assert.match(await page.locator('#decision').innerText(), /10 mm zu lang/);
     await page.goto(base + '/web/index.html#Documentation/Guides/Mjolnir-Nebeltechnik.md');
     await page.locator('.catalog-context').waitFor();
     assert.equal(await page.locator('.catalog-context li').count(), 6);
@@ -328,6 +372,9 @@ async function downloadJSON(page, button) {
     await offlinePage.locator('#doc h1').waitFor();
     await offlinePage.goto(base + '/web/configurator/');
     await offlinePage.locator('h1').first().waitFor();
+    await offlinePage.goto(base + '/web/skalierung/');
+    await offlinePage.locator('#calculator').waitFor();
+    assert.equal(await offlinePage.locator('#factor').innerText(), '110 %');
     await offlineContext.close();
 
     console.log('Browser smoke passed: profile isolation, persistence consent, schema-upgrade backup, JSON round trips, sanitized guides, section links, route validation, CSP, budget totals, mobile width, product filters/affiliate/selection export-import, exhibition reset, offline guides.');

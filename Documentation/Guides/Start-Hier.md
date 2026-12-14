@@ -1,46 +1,78 @@
-# Start hier
+# Halo-Cosplay anfangen mit einer Unterarmschale aus Papier
 
-Ein Halo-Cosplay beginnt mit einem eigenen Projektprofil. Koerperform,
-Ruestungsvariante, Material und technische Ausstattung sind unabhaengige
-Entscheidungen. Der aktuelle [Konfigurations-Workflow](Mjolnir-Konfiguration.md)
-kann fuer mehrere Personen und Aufbauten parallel genutzt werden.
+Passt die Hand durch die schmale Seite der Schale? Bleibt beim Beugen
+Platz in der Armbeuge? Mit Papier findest du beides heraus, bevor du
+EVA-Foam zuschneidest oder eine ganze MJOLNIR-Schiene druckst.
 
-## Erste Schritte
+Leg zwei Blatt Papier, einen Stift, ein Lineal, eine Schere, Klebeband und
+den Handschuh bereit, den du im Kostuem tragen willst. Zieh den spaeteren
+Unteranzug oder ein aehnlich dickes Oberteil an.
 
-1. Im [Konfigurator](../../web/configurator/) oder per Kommandozeile ein leeres
-   Profil anlegen. Einen neutralen Projektnamen vergeben.
-2. [Ruestungsreferenz](Authentizitaet-Referenz.md) waehlen und Quellen festhalten.
-3. [Materialweg](Varianten.md) und Trage-/Ausstellungsbetrieb festlegen.
-4. [Masse](Mjolnir-Massanpassung.md) mit einer zweiten Person aufnehmen;
-   unbekannte Werte offen lassen. Keine EU-Schuhgroesse in Millimeter umrechnen.
-5. [Systementwurf](Mjolnir-Systementwurf.md) und die
-   [Prototypenfolge](../../BuildGuides/Armor/Mjolnir-Prototypen.md) durcharbeiten.
-6. Erste Passmodelle und einen ungetragenen Mechanikversuch herstellen.
-7. [Budget](../../web/budget/) nach vorhandenem Material und echten Angeboten
-   bearbeiten; optionale Elektronik erst nach festgelegtem Bedarf ergaenzen.
+**Zum Ausdrucken:** Die [A4-Vorlage fuer die Unterarmprobe (PDF)](Unterarm-Passprobe.pdf)
+enthaelt zwei Streifen, Verlaengerungen und Felder fuer deine Messwerte.
+Drucke sie quer in Originalgroesse und pruefe die Kontrolllinie mit dem
+Lineal. Ohne Drucker kannst du die Streifen direkt aus Papier schneiden.
 
-## Material und Erfahrung
+## Welche Halo-Ruestung willst du bauen?
 
-Foam eignet sich als eigener Bauweg; gedruckte oder hybride Teile erfordern
-andere Verbindungen und Finishverfahren. V1, V2 und V3 bleiben Suchbegriffe
-fuer bestehende Guides, sind aber keine verpflichtenden Ausstattungspakete.
-Ein HUD oder Exoskelett ist auch bei aufwendigem Finish optional.
+Such dir eine Ansicht von vorne und eine von der Seite. Fuer den Master
+Chief aus der Kampagne von Halo Infinite brauchst du **Mark VI GEN3**.
+Der [offizielle Cosplay-Guide zu Mark VII](https://www.halowaypoint.com/en-us/news/official-cosplay-guide-mark-vii)
+zeigt eine andere Ruestung aus dem Multiplayer. Dort findest du den rechten
+Unterarm auf den PDF-Seiten 48 bis 54. Vergleiche bei deiner Vorlage die
+breite Oberseite der Schiene mit der kuerzeren Kante an der Armbeuge.
 
-- [Foam-Bau](Foam-Bau.md)
-- [3D-Druck](3D-Druck.md)
-- [Lackierung und Finishing](Lackierung-Finishing.md)
-- [Anfaengerfehler](Anfaengerfehler.md)
-- [Komplett-Walkthrough](Komplett-Walkthrough.md)
+Bei der Brust faellt der Unterschied sogar innerhalb von Mark VI auf.
+Im [Multiplayer-Kit fehlt die 117 der Kampagnenruestung](https://www.halowaypoint.com/news/customization-overview-season-5).
+Mit der [Uebersicht der Ansichten und Bauteile](Authentizitaet-Referenz.md)
+kannst du solche Details spaeter zuordnen.
 
-## Erster Meilenstein
+## So entsteht die erste Passprobe
 
-Ein leichter Helm-/Torso-/Schulter-Prototyp zeigt Proportion, Sicht und Einstieg.
-Fuer kleine Passlehren kann vorher ein Unterarmabschnitt entstehen. Eine feste
-Fertigungsdauer wird daraus nicht abgeleitet. Finish folgt nach der Passprobe;
-eine technisch erzeugte Huelle ist noch kein fertiges Ruestungsteil.
+1. **Die Enden festlegen.** Beuge den Arm und zieh die Hand nach oben.
+   Markiere auf zwei Stuecken Krepp am Aermel, wo die Handschuhstulpe
+   endet und wo die Armbeuge beginnt. Lass beide Stellen beweglich.
+2. **Zwei offene Ringe anpassen.** Schneide zwei schmale Papierstreifen.
+   Lege einen an die Handgelenkseite, den anderen an die breite Stelle
+   des Unterarms. Lass die Enden locker ueberlappen. Zeichne je einen
+   Strich quer ueber die Ueberlappung und markiere die Daumenseite.
+   Klebe nur Papier auf Papier. Die Streifen sollen sich leicht oeffnen lassen.
+3. **Die Form verbinden.** Verbinde die Ringe auf dem Handruecken und
+   an beiden Seiten mit laengs laufenden Papierstreifen. Lege ein breiteres
+   Papierstueck darueber. Zeichne die obere Platte deiner Vorlage auf.
+   Lass an der Innenseite eine Oeffnung, die du mit der freien Hand erreichst.
+4. **Drei Bewegungen vergleichen.** Dreh die Handflaeche nach oben,
+   greif zur gegenueberliegenden Schulter und zieh die Hand zurueck.
+   Wo das Papier knickt, ziehst du einen Strich. Nimm die Schale ab,
+   kuerze nur die markierte Kante und probiere dieselbe Bewegung erneut.
+5. **Den Einstieg pruefen.** Nimm die Schale ab und halte die kleinere
+   Oeffnung vor die breiteste Stelle der Hand. Passt die Hand schon ohne
+   Handschuh nicht locker durch, plane eine Laengsteilung. Passt nur die
+   nackte Hand, pruefe, ob sich der Handschuh nach der Schale anziehen laesst.
 
-## Weitere Arbeitsunterlagen
+## Was du vom Papier uebernimmst
 
-[Aufgaben](../TODO.md), [Einkauf fuer den Prototyp](../../Materials/Mjolnir-Einkauf-Prototyp.md),
-[Checklisten](Checklisten.md), [FAQ](../../Support/FAQ.md),
-[Community](../../Resources/Community.md).
+Schreibe Seite, Oberkante, Lage der Oeffnung und Abstand zwischen den Ringen
+auf das Muster. Fotografiere es einmal mit gestrecktem und einmal mit
+gebeugtem Arm. Die Abstaende zwischen den Markierungen auf dem flachen
+Streifen zeigen, wie viel Platz innen gebraucht wird. Die Ueberlappung
+zaehlt dabei nur einmal.
+
+**Beispiel:** Der Streifen ist 260 mm lang und ueberlappt um 35 mm. Der
+geschlossene Ring hat 225 mm Umfang. Eine 225 mm lange Foam-Bahn ergibt
+nach dem Biegen wegen der Materialstaerke eine andere Innenweite. Probiere
+deshalb zuerst einen schmalen Reststreifen im geplanten Material. Fuer eine
+starre Schale pruefst du auch die Innenbreite und -tiefe am selben Querschnitt.
+
+## Wie geht es mit deinem Teil weiter?
+
+- Mit **EVA-Foam** kannst du [Schnittlinien und Naehte am Reststueck ausprobieren](Foam-Bau.md).
+- Fuer den **3D-Druck** vergleichst du den engen Querschnitt im Modell mit
+  der Hand und druckst [zuerst einen kurzen Abschnitt](3D-Druck.md).
+- Wenn die Schiene verrutscht, pruefe [Halt am Unteranzug und Gurtverlauf](Unteranzug-Befestigung.md).
+- Willst du direkt den **Helm** bauen, beginne mit [Einstieg und Augenlinie](../../BuildGuides/Helmet/Step1.md).
+
+Fuer die [ganze Ruestung](Komplett-Walkthrough.md) kannst du Bauweisen
+kombinieren. Im [V4-Profil](Mjolnir-Konfiguration.md) lassen sich deine
+Messwerte fuer weitere Teile festhalten. Fuer diese Papierprobe reicht der
+beschriftete Entwurf.

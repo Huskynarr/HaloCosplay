@@ -1,77 +1,48 @@
-# Materialien und Tools
+# Material und Werkzeug fuer die erste Cosplay-Ruestung
 
-> **Level:** [A] Anfaenger | [F] Fortgeschritten | [P] Profi  |  **Varianten:** alle (V1/V2/V3)
+Lege zuerst fest, welches Teil du als Naechstes anprobierst. Fuer den
+[Unterarm aus Papier](Start-Hier.md) reichen Papier, Schere, Stift, Lineal
+und Klebeband. Fuer die zweite Probe brauchst du Material in derselben
+Staerke wie am spaeteren Teil und den geplanten Verschluss.
 
-Diese Liste ist modular aufgebaut. Waehle je nach Variante die passenden Abschnitte.
-Konkrete Preise und Bezugsquellen stehen in `Materials/ShoppingList.md` - diese Seite
-hier ist der Ueberblick, die ShoppingList die Bestellgrundlage.
+## EVA-Foam fuer die Unterarmschale
 
-## Grundmaterialien (alle Varianten)
+- Nimm einen Streifen fuer die enge Rundung am Handgelenk und zwei Reste
+  fuer eine gebogene Naht. Schreibe Dicke und Sorte auf die Rueckseite.
+  Vergleiche, wie die Kante nach dem Biegen zurueckfedert und ob sie sich
+  am Handschuh aufstellt.
+- Lege die Schablonen fuer beide Seiten samt Markierungen auf dem
+  Plattenformat aus. Beruecksichtige die Richtung der Sichtseite und Platz
+  fuer die Nahtprobe. Die reine Flaechensumme sagt wenig aus, wenn eine
+  lange Bahn auf keine der Platten passt.
+- Fuer den Zuschnitt brauchst du eine geeignete Unterlage, ein Lineal und
+  ein zum Material passendes Schneidwerkzeug. Pruefe die
+  [Naht am Reststueck](Foam-Bau.md), bevor du die Schale schliesst.
 
-- EVA-Foam (4-6 mm fuer Details, 8-10 mm fuer Platten)
-- Kontaktkleber (Barge/Pattex), Sekundenkleber, Heisskleber
-- Plasti-Dip oder Mod Podge zum Versiegeln
-- Aqua Resin + Glasfaser (ungiftiges Haertungssystem zur Verstaerkung von Foam/Prints)
-- Line-X Schutzbeschichtung (optional fuer extrem robuste, gusseisenartige Textur)
-- Filler Primer, Acryl-/Autolacke, Klarlack
-- Schleifpapier (120/240/400), Spachtel
-- Klettband, Nylon-Gurt, Schnellverschluesse
-- Klettergurt als Tragebasis
+## 3D-Druck fuer Helm und starre Details
 
-## 3D-Druck (V2/V3)
+Lade vor dem Kauf die Datei in deinen Slicer. Pruefe Einheit, Innenmasse
+und die Lage der groessten Teile auf der tatsaechlich nutzbaren Druckplatte.
+Speichere zwei Varianten mit unterschiedlicher Trennlinie. Vergleiche
+Stuetzmaterial, sichtbare Nahtlaenge und die Zugaenglichkeit der Innenseite
+beim Verbinden. Rechne auch den [Probedruck](3D-Druck.md) und die
+Verbindungsstuecke zum Filamentbedarf.
 
-- PLA+ oder PETG
-- CA-Kleber, Epoxy
-- Spachtelmasse (Bondo/XTC-3D)
-- Grundierung und Schleifzubehoer
+## Was an beiden Bauweisen leicht vergessen wird
 
-## Elektronik (V2/V3)
+| Material | Welche Probe lohnt sich? |
+| --- | --- |
+| Gurtband, Versteller und Schnalle | Ein Stueck Band in der geplanten Breite einfaedeln. Laesst es sich mit Handschuhen loesen und wieder auf die Markierung stellen? |
+| Polster und Bezug | Gemeinsam in die Schale legen. Wie viel Innenraum bleibt mit Naht und Befestigung? |
+| Kleber | [Zwei Originalreste verbinden](Klebetechniken.md). Nach der vorgesehenen Aushaertung so biegen wie am Kostuem. |
+| Grundierung und Farbe | [Ein Muster je Untergrund](Lackierung-Finishing.md) fertigstellen und nebeneinander ansehen. |
+| Transportpolster | Das groesste Teil mit Schutz um die Kanten in die vorgesehene Kiste legen. |
 
-- Raspberry Pi Zero 2 W + microSD (64 GB)
-- Transparentes OLED (1.51", I2C/SPI)
-- PiSugar 3 Plus oder 5V/3A UPS
-- LiPo-Backup (mit Schutzschaltung)
-- JST-Stecker, Kabel, Schrumpfschlauch
-- 40 mm Luefter (5V), optional Arduino Nano
-- LED-Strips (WS2812B oder einfarbig)
+Klaere vor dem Einkauf, ob du die [Schutzmassnahmen](Sicherheit.md)
+fuer Klebstoff und Beschichtung in deiner Werkstatt umsetzen kannst.
+Bei einer reinen Passprobe kannst du die Oberflaechenbehandlung weglassen.
 
-## Visor
-
-- PETG-Scheibe oder vorgefertigtes Visor
-- Gold-/Spiegel-Folie (Heat-Tint)
-- Halterungen (3D-Druck oder Alu-Winkel)
-
-## Schuhe
-
-- Platform/Chunky Sneaker als Basis
-- Beispiele und Tipps: `Materials/Shoes.md`
-
-## Prop-Waffe
-
-- PVC-Rohr, EVA-Foam, Holzduempel
-- 3D-Druck-Details, Schaumkern
-- Keine Metallklingen/Spitzen
-
-## Exoskelett (V3)
-
-Nur Versuchsmaterial fuer Prototypen; eine tragende, getestete Konstruktion
-existiert nicht (siehe `Exoskelett.md`).
-
-- Aluminium-Profile (20x20, 30x30)
-- Kugellager, Schrauben, Gelenke
-- PVC-Rohre fuer leichte Prototypen
-- Carbon/Glasfaser (optional)
-
-## Tools
-
-- Cutter/Skalpell, Schneidematte
-- Heissluftpistole, Dremel
-- Bohrmaschine, Loetstation
-- Airbrush (optional)
-
-## Bezugsquellen (DE Beispiele)
-
-- Elektronik: Reichelt, Conrad, Berrybase
-- 3D-Druck: 3D Jake, Prusa Research
-- Foam: The Foamory, TNT Cosplay Supply
-- Baumarkt: Hornbach, OBI, Bauhaus
+Fuer die [Kalkulation](Kosten.md) trennst du Verbrauch, ganze Kaufgebinde
+und Werkzeug, das du schon hast. Der [Katalog](../../web/products/)
+enthaelt auch optionale Elektronik. Uebernimm nur Eintraege, die zu
+deinem Bauteil und deiner [Bauweise](Varianten.md) passen.

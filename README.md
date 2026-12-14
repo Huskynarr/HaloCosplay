@@ -1,9 +1,19 @@
-# HaloCosplay: konfigurierbare MJOLNIR-Projektmappe
+# Halo-Cosplay selber bauen - Helm und MJOLNIR-Ruestung
 
-Werkzeuge und Bauanleitungen fuer unterschiedliche Halo-Cosplays: eigene
-Koerpermasse, getrennte linke/rechte Seiten, waehlbare Ruestungsreferenz,
-Materialweg und Ausstattung. Ein Projektprofil haelt die Entscheidungen zusammen.
-Es gibt keine vorgegebene Person, Koerpergroesse oder Schuhgroesse.
+Mit einer [Unterarmschale aus Papier](Documentation/Guides/Start-Hier.md)
+pruefst du die Bewegungsfreiheit und den Einstieg mit Handschuhen.
+Fuer die ganze [Master-Chief-Ruestung](Documentation/Guides/Komplett-Walkthrough.md)
+stimmst du Helm, Torso, Schultern und Beine vor dem Lackieren aufeinander ab.
+
+| Was willst du bauen? | Passende Anleitung |
+| --- | --- |
+| Ruestung aus EVA-Foam | [Schnittmuster uebertragen und Naehte formen](Documentation/Guides/Foam-Bau.md) |
+| Helm aus dem 3D-Drucker | [Innenmasse, Augenlinie und Visier pruefen](BuildGuides/Helmet/Step1.md) |
+| Bewegliche Schulterplatten | [Unteranzug, Gurte und Verschluesse](Documentation/Guides/Unteranzug-Befestigung.md) |
+| Gedruckte und flexible Teile kombinieren | [Bauweisen vergleichen](Documentation/Guides/Varianten.md) und [Lackproben anlegen](Documentation/Guides/Lackierung-Finishing.md) |
+| Luefter, Licht oder Ton | [Einbauorte und Bedienung ausprobieren](Documentation/Guides/Mjolnir-Elektronik.md) |
+
+## Was liefert das digitale Baupaket?
 
 **Stand:** Erzeugbares digitales Baupaket mit Referenzkatalog, parametrischem
 Bauraum-CAD, sechs Komponentenproben, Modelldateipruefung, Technikrechnungen und

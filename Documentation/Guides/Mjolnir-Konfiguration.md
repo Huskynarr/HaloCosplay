@@ -1,5 +1,11 @@
 # Eigenes Projekt konfigurieren
 
+Wenn du zwei Unteranzuege oder verschiedene Polster vergleichen willst,
+lege im [Konfigurator](../../web/configurator/) je ein Profil an. Verwende
+Namen wie "Brust mit Weste" und "Brust ohne Weste". Miss in der jeweiligen
+Kleidung und vergleiche die Werte an denselben Markierungen am Koerper.
+Eine beim Messen bereits getragene Schicht zaehlst du beim Zuschlag nur einmal.
+
 Ein Profil beschreibt eine konkrete Person und einen konkreten Aufbau. Mehrere
 Profile koennen parallel verwendet werden, etwa fuer verschiedene Personen,
 Unteranzuege oder Ausstattungen. Kein Koerpermass wird von einem anderen Profil
@@ -56,7 +62,7 @@ python3 tools/suit_fit.py --init build/SecondSuit.local.json --name "Second Suit
 python3 tools/suit_fit.py --profile build/SecondSuit.local.json --out build/SecondSuit
 ```
 
-## Konzepte ohne vollstaendige Masse
+## Konzepte mit offenen Messwerten
 
 ```bash
 python3 tools/suit_fit.py --profile Design/Parametric/Profiles/Demo.json --concept --out build/Demo
