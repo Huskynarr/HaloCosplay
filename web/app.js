@@ -281,6 +281,11 @@
         var asset = G.rewriteLink(src, file, G.topDirs);
         if (asset.kind === "asset") img.setAttribute("src", ROOT + asset.path); else { img.remove(); return; }
       }
+      if (img.getAttribute("src")?.includes("/Skizzen/")) {
+        img.width = 800;
+        img.height = 440;
+        img.alt = guideText(img.alt);
+      }
       img.setAttribute("loading", "lazy");
       img.setAttribute("decoding", "async");
       if (!img.getAttribute("alt")) img.setAttribute("alt", "");

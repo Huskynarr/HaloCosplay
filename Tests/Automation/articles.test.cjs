@@ -53,6 +53,7 @@ test('published articles match their Markdown, have unique metadata and are list
 test('static links and section anchors resolve under the GitHub Pages subdirectory', () => {
   const files = new Map([...generated].map(([file, html]) => [directory + file, html]));
   files.set('web/index.html', read('web/index.html'));
+  files.set('web/werkstatt/index.html', read('web/werkstatt/index.html'));
   files.set('web/skalierung/index.html', read('web/skalierung/index.html'));
   for (const [file, html] of files) {
     for (const [, href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -62,7 +63,7 @@ test('static links and section anchors resolve under the GitHub Pages subdirecto
       const target = decodeURIComponent(url.pathname.slice(new URL(base).pathname.length));
       const local = target.endsWith('/') ? target + 'index.html' : target;
       assert.ok(fs.existsSync(path.join(root, local)), file + ': ' + href);
-      if (url.hash && local.startsWith(directory)) {
+      if (url.hash && (local.startsWith(directory) || local === 'web/werkstatt/index.html')) {
         assert.ok(files.get(local)?.includes('id="' + url.hash.slice(1) + '"'), file + ': ' + href);
       }
     }
@@ -82,7 +83,10 @@ test('reading paths have distinct starting points and every chapter is in the li
   assert.equal(new Set(paths.map(item => item.steps[0].file)).size, 4);
   for (const {steps} of paths) {
     assert.equal(new Set(steps.map(item => item.file)).size, steps.length);
-    for (const {file} of steps) assert.ok(library.has(file), file);
+    for (const {file} of steps) {
+      assert.ok(library.has(file), file);
+      assert.ok(ARTICLES.some(page => page.file === file), file);
+    }
   }
 });
 
@@ -90,4 +94,20 @@ test('German prose preserves measurement units, identifiers, code and paths', ()
   assert.equal(guideText('Quelle, neue Ruestung, Masse, Koerpermasse'), 'Quelle, neue Rüstung, Masse, Körpermaße');
   const body = articleBody(ARTICLES[0], 'Fuer [Gurte](Unteranzug-Befestigung.md) und `Ruestung`');
   assert.match(body, /Für <a href="..\/befestigung\/">Gurte<\/a> und <code>Ruestung<\/code>/);
+});
+
+test('articles have breadcrumbs, author, linked source history and individual preview cards', () => {
+  for (const [file, html] of generated) {
+    const png = fs.readFileSync(path.join(root,directory,path.dirname(file),'vorschau.png'));
+    assert.equal(png.readUInt32BE(16),1200);
+    assert.equal(png.readUInt32BE(20),630);
+    assert.ok(html.includes('property="og:image" content="' + base + directory + file.replace('index.html','vorschau.png') + '"'));
+    if (file !== 'index.html') assert.match(html,/schema.org\/BreadcrumbList/);
+    if (!ARTICLES.some(item => file === item.slug + '/index.html')) continue;
+    assert.match(html,/schema.org\/Article/);
+    assert.match(html,/itemprop="headline"/);
+    assert.match(html,/itemprop="author"/);
+    assert.match(html,/itemprop="dateModified"/);
+    assert.doesNotMatch(html,/href="\.\.\/\.\.\/\.\.\/[^"]+\.md[#"]/);
+  }
 });

@@ -43,6 +43,8 @@ Seiten der offenen Fuge an.
 
 ## Der Lack platzt ab oder wird an einer Kante blank
 
+[![Abgehobene Beschichtung links, Abrieb an einer Kontaktstelle rechts.](Skizzen/Lack.svg)](Skizzen/Lack.svg)
+
 Ziehe einen weichen Papierstreifen zwischen den montierten Teilen durch.
 Klemmt er beim Beugen, suche am Nachbarteil nach der passenden Abriebspur.
 Pruefe die Ueberlappung zuerst mit einem unlackierten Muster. Eine weitere

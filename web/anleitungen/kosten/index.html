@@ -14,7 +14,13 @@
 <meta property="og:title" content="Was kostet eine Halo-Rüstung?">
 <meta property="og:description" content="Berechne an Beispielen für Schaumstoff und Filament, was du verbrauchst und was du tatsächlich kaufen musst. Berücksichtige Werkzeug und Fehlversuche.">
 <meta property="og:url" content="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/kosten/">
-<meta property="og:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/og-image.svg">
+<meta property="og:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/kosten/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Was kostet eine Halo-Rüstung?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="HaloCosplay-Projekt">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" href="../../favicon.svg">
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="../../theme.css">
@@ -27,13 +33,15 @@
 <nav aria-label="Handbuch"><a href="../../anleitungen/">Anleitungen</a><a href="../../configurator/">Profil &amp; Maße</a><a href="../../budget/">Budget</a></nav>
 </div></header>
 <main>
-<nav id="breadcrumb" aria-label="Leseansicht"><a href="../#einstieg-und-planung">Einstieg und Planung</a><a href="../../#Documentation/Guides/Kosten.md">Im Handbuch öffnen</a></nav>
-<article id="doc" tabindex="-1">
-<h1 id="kosten-richtwerte">Was kostet eine Halo-Rüstung?</h1>
+<nav id="breadcrumb" aria-label="Brotkrumennavigation"><ol itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../"><span itemprop="name">Anleitungen</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../material-werkzeug/"><span itemprop="name">Material und Werkzeug für Halo-Cosplay auswählen</span></a><meta itemprop="position" content="2"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">Was kostet eine Halo-Rüstung?</span><meta itemprop="position" content="3"></li></ol><a href="../../#Documentation/Guides/Kosten.md">Im Handbuch öffnen</a></nav>
+<article id="doc" tabindex="-1" itemscope itemtype="https://schema.org/Article">
+<meta itemprop="description" content="Berechne an Beispielen für Schaumstoff und Filament, was du verbrauchst und was du tatsächlich kaufen musst. Berücksichtige Werkzeug und Fehlversuche."><link itemprop="mainEntityOfPage" href="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/kosten/"><link itemprop="image" href="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/kosten/vorschau.png">
+<h1 itemprop="headline" id="kosten-richtwerte">Was kostet eine Halo-Rüstung?</h1>
 <p>Kalkuliere deinen konkreten Aufbau in EUR. <a href="../projektprofil/">Projektprofil</a>
 und <a href="../foam-oder-3d-druck/">Bauwege</a> helfen, Referenz, Material, Einsatz und optionale
 Technik getrennt festzulegen. V1, V2 und V3 sind Bezeichnungen aus den Guides.
 Ein Drucker, ein HUD oder ein Exoskelett wird dadurch nicht zum Pflichtkauf.</p>
+<p>Im <a href="../../../web/werkstatt/#material">Materialrechner</a> kannst du die Anzahl ganzer EVA-Platten oder Filamentrollen nach Abzug deines Vorrats bestimmen.</p>
 <h2 id="schnelluebersicht">Schnellübersicht</h2>
 <ol>
 <li><strong>Bauziel festlegen.</strong> Liste die Teile je Baugruppe und Seite auf. Trenne
@@ -54,9 +62,9 @@ du als Stunden mal eigenen Satz getrennt von den Ausgaben ausweisen.</li>
 </ol>
 <h3 id="budget-editor">Budget-Editor</h3>
 <p>Der <a href="../../../web/budget/">Budget-Editor</a> startet mit einer leeren Liste. Die
-<a href="../../../Materials/Mjolnir-BOM.md">Beispiel-BOM</a> liefert unbestätigte Planwerte
+<a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Materials/Mjolnir-BOM.md">Beispiel-BOM</a> liefert unbestätigte Planwerte
 für einen bestimmten Entwurf. Sie bildet dein Profil nicht automatisch ab.
-Auch die <a href="../../../Materials/ShoppingList.md">Materialsammlung</a> ist eine
+Auch die <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Materials/ShoppingList.md">Materialsammlung</a> ist eine
 Planungshilfe mit eigenem Umfang.</p>
 <ul>
 <li>Nutze ganze Anzahlen je Einkaufseinheit (Platte, Rolle, Packung oder
@@ -73,12 +81,118 @@ Angaben fehlen.</li>
 eingetragene Summe. Bezifferte Proben oder Ersatzteile bereits als Positionen
 eintragen und dieselben Posten nicht erneut als Reserve ansetzen.</li>
 <li>Liste als JSON herunterladen. Der Editor speichert Änderungen nicht
-automatisch. <a href="../../../web/budget/README.md">Bedienung und lokaler Start</a>.</li>
+automatisch. <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/web/budget/README.md">Bedienung und lokaler Start</a>.</li>
 </ul>
 <h2 id="detailkosten-beispiele">Detailkosten (Beispiele)</h2>
 <p>Die folgenden Mengen und Preise dienen als Rechenannahmen für einzelne
 Baugruppen. Ersetze jede Annahme durch dein Schnittbild, deine Slicer-Ausgabe,
 deinen Bestand oder ein konkretes Angebot.</p>
+<h3 id="was-kostet-eine-eva-ruestung-mit-gedrucktem-helm">Was kostet eine EVA-Rüstung mit gedrucktem Helm?</h3>
+<p>Im <a href="../../../web/budget/">Budget-Editor</a> kannst du mit <strong>Hybrid-Beispiel laden</strong>
+eine <a href="../../../Materials/Hybrid-Beispiel.json">Liste mit 18 Positionen</a> öffnen.
+Der Entwurf kombiniert EVA-Schalen mit einem PETG-Helm. Die Preise sind
+angenommen. Drucker, Werkzeuge, Schutzausrüstung, Schuhe, eigene Schablonen
+und die Druckdatei sind in diesem Beispiel schon vorhanden.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Tabelle"><table>
+<thead>
+<tr>
+<th scope="col">Positionen</th>
+<th scope="col">Einkauf</th>
+<th align="right">Betrag</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B01 bis B02</td>
+<td>Sechs Platten mit 6 mm und zwei mit 2 mm, jeweils 50 x 100 cm</td>
+<td align="right">84,00 EUR</td>
+</tr>
+<tr>
+<td>B03 bis B05</td>
+<td>Zwei Rollen PETG zu je 1 kg, Visier und Polster</td>
+<td align="right">94,00 EUR</td>
+</tr>
+<tr>
+<td>B06 bis B10</td>
+<td>Unteranzug, Handschuhe, Gurtband, Schnallen und Klett</td>
+<td align="right">85,00 EUR</td>
+</tr>
+<tr>
+<td>B11 bis B15</td>
+<td>Kleber, Schleifmittel, Füller, Grundierung und Lacke</td>
+<td align="right">107,00 EUR</td>
+</tr>
+<tr>
+<td>B16 bis B17</td>
+<td>Versand und 12 kWh Druckstrom zu 0,35 EUR</td>
+<td align="right">20,20 EUR</td>
+</tr>
+<tr>
+<td>Gesamt</td>
+<td>Vor Reserve</td>
+<td align="right">390,20 EUR</td>
+</tr>
+<tr>
+<td>Gesamt</td>
+<td>Mit 10 % Reserve</td>
+<td align="right">429,22 EUR</td>
+</tr>
+</tbody></table>
+</div>
+<p>Wenn dein Schnittbild nur vier dicke Platten braucht, ändere B01 von sechs
+auf vier. Bei 12 EUR pro Platte sinkt der Einkauf um 24 EUR auf 366,20 EUR.
+Mit Reserve bleiben 402,82 EUR. So kannst du auch eine andere Rollenzahl
+oder den Preis deines Visiers ausprobieren.</p>
+<p>B18 ist die fertige, getragene Kombination. Wiege sie mit Schuhen und Helm
+und trage das Ergebnis dort einmal ein. Die gekauften Rollen und Platten
+enthalten auch Reste und Verschnitt. Bis zur Messung bleibt die Masse offen.
+Arbeitszeit, Elektronik, Transport, Reise und Eintritt sind separat zu planen.</p>
+<h3 id="was-verlangen-haendler-fuer-foam-und-filament">Was verlangen Händler für Foam und Filament?</h3>
+<p>Diese drei Preisbeispiele stammen aus deutschen Shopansichten vom
+14.12.2026. Sie enthalten Mehrwertsteuer. Versand kommt je Bestellung
+hinzu. Kontrolliere Variante und Warenkorb vor dem Kauf.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Tabelle"><table>
+<thead>
+<tr>
+<th scope="col">Material und Quelle</th>
+<th align="right">Menge im Vergleich</th>
+<th align="right">Warenwert</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://magecraft.de/products/eva-schaumstoff-65-kg-m3-5mm-schwarz-100x50-cm">MageCraft EVA schwarz, 65 kg/m3, 5 mm, 100 x 50 cm</a></td>
+<td align="right">6 x 8,95 EUR</td>
+<td align="right">53,70 EUR</td>
+</tr>
+<tr>
+<td><a href="https://magecraft.de/products/eva-schaumstoff-65-kg-m3-2mm-weiss-100x50-cm">MageCraft EVA weiß, 65 kg/m3, 2 mm, 100 x 50 cm</a></td>
+<td align="right">2 x 4,95 EUR</td>
+<td align="right">9,90 EUR</td>
+</tr>
+<tr>
+<td><a href="https://www.3djake.de/3djake/easypetg-schwarz">3DJake easyPETG Schwarz, 1,75 mm, 1 kg</a></td>
+<td align="right">2 x 24,99 EUR</td>
+<td align="right">49,98 EUR</td>
+</tr>
+<tr>
+<td>Summe für diese drei Materialien</td>
+<td align="right"></td>
+<td align="right">113,58 EUR</td>
+</tr>
+</tbody></table>
+</div>
+<p>Für B02 und B03 stimmen Plattengröße, Dicke bzw. Rollengewicht mit der
+Beispielliste überein. Setzt du nur diese Preise ein, ersetzt du 56,00 EUR
+durch 59,88 EUR. Das Basisbudget steigt auf <strong>394,08 EUR</strong>.</p>
+<p>Die schwarze Platte im Preisvergleich ist <strong>5 mm</strong> dick. B01 rechnet mit
+<strong>6 mm</strong>. Prüfe an einer gebogenen Naht zuerst, ob der dünnere Schaum
+die Form hält und ob die Anschlüsse noch passen. Ändere erst dann
+Beschreibung, Menge und Preis. Der Warenwert oben belegt weder einen Kauf
+noch den tatsächlichen Verbrauch für eine ganze Rüstung.</p>
+<p>Trage im <a href="../../../web/werkstatt/#protokoll">Werkstattprotokoll</a> die bezahlte
+Summe und den Dateinamen des Belegs ein. Wiege für die Materialbilanz die
+Rolle vor und nach dem Druck auf derselben Waage. Wiege die fertige Schale
+separat mit Polstern und Verschluss. So erkennst du, wie viel Material in
+Stützen, Proben und Abfall steckt und wie viel Gewicht am Körper bleibt.</p>
 <h3 id="eva-foam-fuer-zwei-unterarmschalen">EVA-Foam für zwei Unterarmschalen</h3>
 <p><strong>Beispiel Foam-Unterarmpaar.</strong> Lege die anprobierten Schnittmuster für
 beide Seiten pro Materialstärke auf die tatsächliche Plattengröße.
@@ -153,13 +267,13 @@ Beträgen von 18 EUR für das Modul, 7 EUR für Anschlussmaterial, 5 EUR für
 Halter und 6 EUR für den Versand. Das ergibt 36 EUR. Eine im Beispiel
 vorhandene Versorgung fließt nach Klärung der Kompatibilität als Bestand
 ein. Arbeitszeit für Tischtest und Einbau separat erfassen.</p>
-<p>Beim <a href="../../../Documentation/Guides/Exoskelett.md#3a-neues-entwicklungsziel-ruestungslast-zum-boden">Bodenrahmen</a>
+<p>Beim <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Exoskelett.md#3a-neues-entwicklungsziel-ruestungslast-zum-boden">Bodenrahmen</a>
 stehen tragende Detailkonstruktion und reale Versuche aus. Führe ihn als
 offenes Entwicklungsbudget außerhalb der Summe für die tragbare Rüstung.
 Ein separat betrachtetes Seriengerät hat eigene Beschaffungs- und
 Integrationskosten. Für ein statisches Exponat stattdessen Aufnahmen,
 Ständer und Transport einplanen. Den Projektstand zeigt der
-<a href="../../../Progress/Mjolnir-Readiness.md">Nachweisstatus</a>.</p>
+<a href="../nachweise/">Nachweisstatus</a>.</p>
 <h2 id="spartipps">Spartipps</h2>
 <ul>
 <li>Kaufe erst für die Probe. Bestelle das Material für weitere Teile erst,
@@ -172,6 +286,7 @@ Klebeprobe aus einem passenden Rest, bevor du ein neues Gebinde öffnest.</li>
 kannst. Aktualisiere nach der Probe Bedarf, offene Preise und Reserve.</li>
 </ul>
 
+<footer class="byline"><span itemprop="author" itemscope itemtype="https://schema.org/Organization"><a itemprop="url" href="https://github.com/Huskynarr/HaloCosplay"><span itemprop="name">HaloCosplay-Projekt</span></a></span> · Webfassung vom <time itemprop="dateModified" datetime="2026-12-14">14.12.2026</time> · <a href="https://github.com/Huskynarr/HaloCosplay/commits/main/Documentation/Guides/Kosten.md">Änderungsverlauf</a></footer>
 </article>
 <footer class="article-end"><a href="#doc">Zum Seitenanfang</a><a href="../">Alle Anleitungen</a></footer>
 </main>

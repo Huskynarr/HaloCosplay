@@ -14,7 +14,13 @@
 <meta property="og:title" content="Helm auspolstern und Einbauten prüfen">
 <meta property="og:description" content="Stimme Polster, Visier und Lackierung aufeinander ab. Prüfe bei optionaler Beleuchtung, Lüftung und Anzeige auch die Sicht und das Absetzen.">
 <meta property="og:url" content="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/helminnenraum/">
-<meta property="og:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/og-image.svg">
+<meta property="og:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/helminnenraum/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Helm auspolstern und Einbauten prüfen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="HaloCosplay-Projekt">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" href="../../favicon.svg">
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="../../theme.css">
@@ -27,10 +33,11 @@
 <nav aria-label="Handbuch"><a href="../../anleitungen/">Anleitungen</a><a href="../../configurator/">Profil &amp; Maße</a><a href="../../budget/">Budget</a></nav>
 </div></header>
 <main>
-<nav id="breadcrumb" aria-label="Leseansicht"><a href="../#helm-ruestung-und-befestigung">Helm, Rüstung und Befestigung</a><a href="../../#BuildGuides/Helmet/Step2.md">Im Handbuch öffnen</a></nav>
-<article id="doc" tabindex="-1">
+<nav id="breadcrumb" aria-label="Brotkrumennavigation"><ol itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../"><span itemprop="name">Anleitungen</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../helm-bauen/"><span itemprop="name">Halo-Helm vom Pappmodell bis zum Visier</span></a><meta itemprop="position" content="2"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">Helm auspolstern und Einbauten prüfen</span><meta itemprop="position" content="3"></li></ol><a href="../../#BuildGuides/Helmet/Step2.md">Im Handbuch öffnen</a></nav>
+<article id="doc" tabindex="-1" itemscope itemtype="https://schema.org/Article">
+<meta itemprop="description" content="Stimme Polster, Visier und Lackierung aufeinander ab. Prüfe bei optionaler Beleuchtung, Lüftung und Anzeige auch die Sicht und das Absetzen."><link itemprop="mainEntityOfPage" href="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/helminnenraum/"><link itemprop="image" href="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/helminnenraum/vorschau.png">
 <p><span id="helmet-step-2-elektronik-lackierung-und-finish"></span></p>
-<h1 id="helm-schritt-2---elektronik-lackierung-und-finish">Helm auspolstern und Einbauten prüfen</h1>
+<h1 itemprop="headline" id="helm-schritt-2---elektronik-lackierung-und-finish">Helm auspolstern und Einbauten prüfen</h1>
 <details class="contents"><summary>In dieser Anleitung</summary><ul><li><a href="#voraussetzung">Voraussetzung</a></li>
 <li><a href="#1-elektronik-einbauen">1. Elektronik einbauen</a></li>
 <li><a href="#2-elektronik-test-vor-der-lackierung">2. Elektronik-Test (VOR der Lackierung!)</a></li>
@@ -45,7 +52,7 @@ Finish vorbereitet sein. Das Visier bleibt herausnehmbar. Ein Helm
 ohne Elektronik geht direkt zur <a href="#3-lackierung">Lackierung</a>.</p>
 <p><strong>Projektstand.</strong> Das Repository enthält eine
 <a href="../hud/#vorhandene-software-und-grenzen">HUD-Demo</a>
-und einen <a href="../../../Documentation/Guides/Mjolnir-Helmintegration.md">Entwurf für den Innenausbau</a>.
+und einen <a href="../helmtechnik-einbau/">Entwurf für den Innenausbau</a>.
 Der Einbau hier ist eine Arbeitsmethode. Er belegt weder die Kompatibilität
 eines Moduls noch eine fertige Helmrevision. Halter erst nach dem Werkbanktest
 und der Anprobe endgültig positionieren.</p>
@@ -89,7 +96,7 @@ die Varianten PiSugar 3 und 3 Air. Den konkreten Akku und seine Anschlüsse
 immer für das eingesetzte Board prüfen.</p>
 <h3 id="luefter-einbauen">Lüfter einbauen</h3>
 <p>Markiere Eintritt, Weg an der Visierinnenseite und freien Austritt.
-<strong>Einbaubeispiel.</strong> Der <a href="../../../Documentation/Guides/Elektronik-Luefter.md#helm-luft-zum-visier">Helm-Lüfterentwurf</a>
+<strong>Einbaubeispiel.</strong> Der <a href="../helmluefter/#helm-luft-zum-visier">Helm-Lüfterentwurf</a>
 führt Zuluft von den Wangen zur unteren Visierkante und lässt Abluft oben
 hinten austreten. Prüfe mit montierten Polstern und Gittern, ob die
 Luftwege an deinem Modell frei bleiben. Ein geschütztes Laufrad und ein
@@ -115,7 +122,7 @@ keine freie Schlaufe um den Hals. Vor dem Absetzen eine eventuell
 angeschlossene Leitung am Stecker lösen. Auf der Werkbank prüfen, wie
 die Versorgung vor dem Trennen abgeschaltet wird. Beim Tragetest die
 gesamte Absetzfolge mit der späteren Kleidung üben. Siehe
-<a href="../../../Documentation/Guides/Mjolnir-Helmintegration.md#4-helmtrennung-und-alleine-bedienbare-schnittstellen">Helmtrennung und Zugentlastung</a>.</p>
+<a href="../helmtechnik-einbau/#4-helmtrennung-und-alleine-bedienbare-schnittstellen">Helmtrennung und Zugentlastung</a>.</p>
 <h2 id="2-elektronik-test-vor-der-lackierung">2. Elektronik-Test (VOR der Lackierung!)</h2>
 <p>Zuerst auf der Werkbank prüfen. Dann im Rohbau mit provisorisch
 befestigten Modulen und montiertem Visier wiederholen. Offene Ergebnisse
@@ -187,9 +194,10 @@ Helm absetzen und die betroffene Baugruppe erneut prüfen.</p>
 <li>☐  <strong>Sitz und Komfort.</strong> Mit Brille, Haube und Kragen verrutscht der Helm beim Nicken und Drehen nicht. Auf Druckstellen, Beschlag und Wärme achten.</li>
 <li>☐  <strong>Absetzen.</strong> Verschluss und gegebenenfalls Steckverbindung sind mit Handschuhen erreichbar. Helm und Kabel bleiben beim Absetzen an nichts hängen, auch bei abgeschalteter Elektronik.</li>
 <li>☐  <strong>Baugruppen.</strong> Visier und Polster bleiben in ihren Aufnahmen. Lüftergitter, freie Luftwege und Zugentlastung kontrollieren. Optionale Effekte einzeln abschalten können.</li>
-<li>☐  <strong>Dokumentation.</strong> Revision, tatsächliche Ausstattung, Lichtverhältnisse und Ergebnisse im eigenen Bauprotokoll festhalten. Die <a href="../../../Tests/TestReports/Mjolnir-Abnahme.md">Abnahmevorlage</a> hilft dabei. Nach Änderungen an Polstern, Visier, Haltern oder Verkabelung die betroffenen Proben wiederholen.</li>
+<li>☐  <strong>Dokumentation.</strong> Revision, tatsächliche Ausstattung, Lichtverhältnisse und Ergebnisse im eigenen Bauprotokoll festhalten. Die <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Tests/TestReports/Mjolnir-Abnahme.md">Abnahmevorlage</a> hilft dabei. Nach Änderungen an Polstern, Visier, Haltern oder Verkabelung die betroffenen Proben wiederholen.</li>
 </ul>
 
+<footer class="byline"><span itemprop="author" itemscope itemtype="https://schema.org/Organization"><a itemprop="url" href="https://github.com/Huskynarr/HaloCosplay"><span itemprop="name">HaloCosplay-Projekt</span></a></span> · Webfassung vom <time itemprop="dateModified" datetime="2026-12-14">14.12.2026</time> · <a href="https://github.com/Huskynarr/HaloCosplay/commits/main/BuildGuides/Helmet/Step2.md">Änderungsverlauf</a></footer>
 </article>
 <footer class="article-end"><a href="#doc">Zum Seitenanfang</a><a href="../">Alle Anleitungen</a></footer>
 </main>

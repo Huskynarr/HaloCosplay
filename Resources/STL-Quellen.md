@@ -1,6 +1,7 @@
 # Detailmodelle: Quellen, Auswahl und Import
 
-Stand: 2026-09-09. Der [Referenzkatalog](../Documentation/References/ArmorReferenceLibrary.json)
+Katalogstand 09.09.2026. Produktbeschreibungen erneut geprueft am 14.12.2026.
+Der [Referenzkatalog](../Documentation/References/ArmorReferenceLibrary.json)
 ordnet Modelle und Bilder den Profilwerten `chief-infinite`, `mark-vii` und
 `custom` zu. Die verlinkten Modellangebote wurden anhand der jeweiligen
 Anbieterseiten geprueft. Kaufdateien wurden nicht bezogen, geoeffnet oder auf
@@ -10,16 +11,28 @@ Vollstaendigkeit und Passform getestet.
 
 | Referenz | Quelle | Belegter Angebotsumfang | Vor dem Einsatz offen |
 | --- | --- | --- | --- |
-| chief-infinite | [Galactic Armory: Infinite Master Chief Armor](https://galacticarmory.net/products/infinite-master-chief-armor-3d-print-files) | Armor Only oder Armor + Helmet; getrennte Druckteile, flexible Anschlussvarianten und Lueftungsvarianten laut Anbieter | Exakte Dateiliste, Visierherstellung, Revision, individuelle Passform, Einbaumasse |
+| chief-infinite | [Galactic Armory: Infinite Master Chief Armor](https://galacticarmory.net/products/infinite-master-chief-armor-3d-print-files) | Armor Only oder Armor + Helmet. Getrennte Druckteile, flexible Anschlussvarianten und Lueftungsvarianten laut Anbieter | Exakte Dateiliste, Visierherstellung, Revision, individuelle Passform, Platz im Helm |
 | chief-infinite | [Nikko Industries: Halo Infinite Master Chief Armor](https://www.nikkoindustries.com/products/halo-infinite-master-chief-armor) | Nach Koerperteilen getrennte Ruestung | Helm-/Visierumfang und vollstaendige Dateiliste nicht aus der Beschreibung ableitbar |
 | mark-vii | [Nikko Industries: Halo MK7 Full Armor](https://www.nikkoindustries.com/products/halo-mk7-full-armor) | Als volle Ruestung angebotene STL-Dateien, nach Koerperteilen getrennt | Konkrete Schulter-/Knievariante, Helm-/Visierumfang, Passform gegen Guide pruefen |
 | custom | Projektbezogene Quelle | Erst nach Festlegung der Ruestungsvariante | Alle Bauteile, Rechte und Varianten dokumentieren |
 
-Fuer einen Chief-Aufbau ist das Galactic-Armory-Angebot der erste
-Pruefkandidat, weil dessen Beschreibung die Anschluesse an flexible Teile und
-Lueftungsvarianten konkret benennt. Dies ist eine Auswahl fuer die weitere
-Dateipruefung, keine bestaetigte Druck- oder Kaufempfehlung fuer eine bereits
-passende Ruestung. Ein Helm-Bundle ersetzt kein transparentes Visier.
+### Was sollte ich vor dem Kauf fragen?
+
+Wenn du einen Chief-Helm mit eigener Belueftung planst, schau dir bei Galactic
+Armory die Variante **Armor + Helmet** an. Beim Mark-VII-Angebot von Nikko
+bleibt der Helmumfang in der Beschreibung unklar. Frag gezielt nach den
+Teilen, die du sonst selbst modellieren oder zukaufen muesstest.
+
+> Ich plane den Helm mit Brille und einem separat eingesetzten Visier.
+> Welche Dateien enthaelt die gewaehlte Variante genau? Gibt es die Schale
+> auch ungeteilt, einen Visierrahmen und eine Schablone oder Tiefziehform?
+> Koennt ihr mir die Innenbreite auf Augenhoehe und eine Ansicht von unten
+> mit den Trennfugen zeigen?
+
+Ein Bild mit goldener Scheibe sagt wenig darueber aus, wie du das Visier
+aus einem transparenten Material herstellst und befestigst. Kalkuliere
+Material und Halter mit ein. Bei der Ruestung helfen Nahaufnahmen von
+Handruecken, Schulterkappen und Knien beim Vergleich mit deiner Referenz.
 
 Nikko beschreibt persoenliche Nutzung und schliesst kommerziellen Druck aus.
 Galactic Armory verweist fuer kommerzielle Nutzung auf eine gesonderte
@@ -27,9 +40,26 @@ Mitgliedschaft. Die konkreten Bedingungen zum bezogenen Modellstand gehoeren
 in das lokale Assetregister. Daraus folgt keine pauschale Freigabe fuer Verkauf,
 Weitergabe oder einen gesponserten Ausstellungsauftritt.
 
-Kosten werden erst mit gewaehlt identischem Paket und aktuellem Angebot in die
-Projekt-BOM eingetragen. Ein sichtbarer Einstiegspreis wird nicht als Preis
-eines Helm-Komplettpakets uebernommen. Keine Datei wird automatisch gekauft.
+Uebernimm den Preis der gewaehlten Variante in die [Stueckliste](../web/budget/).
+Halte neben dem Betrag das Datum und den genauen Paketnamen fest.
+
+### Wie pruefe ich den ersten Import?
+
+1. **Innenraum isolieren.** Blende lose Anbauteile und weitere Helmvarianten
+   aus. Setze Visier und Halter an ihre spaetere Position. Lege einen
+   Querschnitt durch die Brillenbuegel und miss von Innenwand zu Innenwand.
+   Wiederhole das am engsten Durchlass. Beruecksichtige im
+   [Helmrechner](../web/werkstatt/#helm) die noch fehlenden Polster.
+2. **Druckbett pruefen.** Richte das groesste Segment nach dem Skalieren im
+   Slicer aus. Kontrolliere in der ersten Schicht, ob Haftungsrand und
+   Stuetzen innerhalb der nutzbaren Flaeche liegen. Schau bei geteilten
+   Schalen nach, ob eine Klebenaht durch die Visieraufnahme laeuft.
+3. **Die teure Stelle zuerst testen.** Schneide in der Arbeitskopie einen
+   schmalen Abschnitt um die engste Stelle heraus. Drucke beide Seiten
+   einer geplanten Fuge mit und verbinde sie provisorisch. Halte die
+   vorgesehene Polsterung hinein und probiere den Einstieg mit Brille.
+   Bleibt der Buegel an einer Lasche haengen, markiere diesen Kontakt vor
+   einer weiteren [Skalierung](../Documentation/Guides/3D-Druck.md).
 
 ## 2. Offizielle Formreferenz getrennt vom Druckmodell
 

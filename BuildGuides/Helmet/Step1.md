@@ -6,6 +6,8 @@ Fuer die erste Probe reichen Karton, Massband, Lineal und eine Kopie der
 Helmkontur. Fuer die gedruckte Schale brauchst du zusaetzlich ein
 passendes Modell und einen Slicer.
 
+Mit dem [Helmrechner](../../web/werkstatt/#helm) vergleichst du Breite und Tiefe der Schale mit dem Platzbedarf von Kopf, Brille und Polstern. Pruefe danach den Einstieg am Muster.
+
 ## Ziele
 
 Baue eine Schale, die mit den vorgesehenen Polstern stabil sitzt, sich ohne
@@ -23,6 +25,8 @@ Pruefe bei deiner Datei, welche Schalenteile, Verbinder und Visierhilfen
 vorliegen. Innenmasse und Visierkontur am importierten Modell abnehmen.
 
 ## Skalierung und Vorbereitung
+
+[![Die Augenlinie und der Blick zum Boden verlaufen durch das Visier. Brille und Polster brauchen eigenen Platz.](../../Documentation/Guides/Skizzen/Helm.svg)](../../Documentation/Guides/Skizzen/Helm.svg)
 
 1. **Am Kopf messen.** Mit der spaeter getragenen Brille, Haube oder Frisur
    messen. Umfang als Kontrollmass notieren. Zusaetzlich die groesste

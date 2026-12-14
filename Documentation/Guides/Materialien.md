@@ -21,8 +21,11 @@ Staerke wie am spaeteren Teil und den geplanten Verschluss.
 
 ## 3D-Druck fuer Helm und starre Details
 
-Lade vor dem Kauf die Datei in deinen Slicer. Pruefe Einheit, Innenmasse
-und die Lage der groessten Teile auf der tatsaechlich nutzbaren Druckplatte.
+Frage bei einer Kaufdatei nach [Paketumfang und Innenbreite](../../Resources/STL-Quellen.md).
+Falls der Anbieter ein kostenloses Probestueck bereitstellt, pruefe daran
+die Teilung und den Zugang zur Klebenaht. Sobald du die Dateien hast,
+lade sie in den Slicer. Pruefe Einheit, Innenmasse und die Lage der
+groessten Teile auf der tatsaechlich nutzbaren Druckplatte.
 Speichere zwei Varianten mit unterschiedlicher Trennlinie. Vergleiche
 Stuetzmaterial, sichtbare Nahtlaenge und die Zugaenglichkeit der Innenseite
 beim Verbinden. Rechne auch den [Probedruck](3D-Druck.md) und die
@@ -41,6 +44,21 @@ Verbindungsstuecke zum Filamentbedarf.
 Klaere vor dem Einkauf, ob du die [Schutzmassnahmen](Sicherheit.md)
 fuer Klebstoff und Beschichtung in deiner Werkstatt umsetzen kannst.
 Bei einer reinen Passprobe kannst du die Oberflaechenbehandlung weglassen.
+
+## Eine Platte oder zwei kaufen?
+
+Nimm als Beispiel zehn gleiche Zierplatten. Ein Teil samt Schnittabstand
+belegt 180 x 240 mm. Auf einer nutzbaren Flaeche von 500 x 1.000 mm passen
+zwei Teile nebeneinander und vier Reihen untereinander. Das ergibt acht.
+Drehst du die Teile um 90 Grad, passen zwei Teile zu je 240 mm in die
+Breite und fuenf Reihen zu je 180 mm in die Laenge. So reichen die Reste
+am Rand zwar nicht fuer eine weitere Reihe, aber alle zehn Teile passen
+auf eine Platte.
+
+Pruefe bei einer strukturierten Sichtseite, ob du das Muster drehen
+kannst. Rechne im [Materialrechner](../../web/werkstatt/#material) nur
+gleiche Rechtecke zusammen. Lege verschiedene Formen als Papiermuster
+nebeneinander, damit du auch die Zwischenraeume nutzen kannst.
 
 Fuer die [Kalkulation](Kosten.md) trennst du Verbrauch, ganze Kaufgebinde
 und Werkzeug, das du schon hast. Der [Katalog](../../web/products/)

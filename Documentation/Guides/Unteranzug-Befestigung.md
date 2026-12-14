@@ -6,6 +6,8 @@ sich Schulterhauben beim Armheben bewegen lassen. Fuer die Massaufnahme
 siehe [Ruestungsplanung und Passform](../../BuildGuides/Armor/Step1.md),
 fuer den Einbau in Druckschalen [Druck und Montage](../../BuildGuides/Armor/Step2.md).
 
+Miss mit einem Probeband und der vorgesehenen Schnalle den Weg zwischen den Befestigungen. Der [Gurtrechner](../../web/werkstatt/#gurte) rechnet Umschlaege, Reserve und ganze Zuschnitte aus deinem Bestand ein.
+
 ## Unteranzug-Optionen & Thermomanagement
 
 ### Basis-Layer (Techsuit)
@@ -194,6 +196,8 @@ Handschuhen und geschlossener Nachbarschale.
    ergibt sich aus der Anprobe des konkreten Aufbaus.
 
 #### Bewegliche Schulterhaube und Oberarm getrennt aufhaengen
+
+[![Die blaue Lasche traegt die Schulterhaube, das zweite Band verbindet die Oberarmschale mit dem Torso.](Skizzen/Schulter.svg)](Skizzen/Schulter.svg)
 
 1. Oberarmschale mit einer einstellbaren Textillasche an der
    Schulteraufnahme des Torsos einhaengen. Die innere Auflage soll die

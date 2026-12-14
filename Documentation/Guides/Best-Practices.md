@@ -13,6 +13,7 @@ Kostuem.
    etwa `R-S1`.
 2. Miss die freie Gurtlaenge **zwischen** den Befestigungspunkten. Die
    Enden, die in der Schnalle stecken, zaehlst du separat zum Zuschnitt.
+   Bei gleichen Umschlaegen kannst du die [Schnittlaenge berechnen](../../web/werkstatt/#gurte).
 3. Fotografiere die Innenseite mit einem Lineal neben der Lasche. Markiere
    am Gurt die Stellung der Schnalle. Jetzt kannst du die Schulter fuer
    die Lackierung abnehmen und danach wieder auf dieselbe Laenge einstellen.
@@ -31,8 +32,8 @@ Aufhaengungen.
 
 ## Ein kurzer Werkstattzettel
 
-Das Beispiel zeigt, wie du eine Aenderung festhalten kannst. Die Zahlen
-sind erfunden und dienen nur der Illustration.
+Lege im [Bauprotokoll](../../web/werkstatt/#protokoll) einen Eintrag pro
+Seite und Revision an. Die Werte in dieser Tabelle sind Beispiele.
 
 | Eintrag | Beispiel |
 | --- | --- |

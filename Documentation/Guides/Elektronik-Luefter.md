@@ -7,6 +7,8 @@ LED-Kuehlkoerper, Elektronikfaecher und Nebelauslaesse bekommen getrennte Wege.
 
 ## Helm: Luft zum Visier
 
+[![Luftweg an der Innenseite des Visiers und den Platz fuer Brille und Polster vergleichen.](Skizzen/Helm.svg)](Skizzen/Helm.svg)
+
 Arbeitsbasis sind zwei zugaengliche 40-mm-Luefter in seitlichen Kiefer-/Wangenpods.
 Beide saugen frische Aussenluft durch ein geschuetztes Gitter an und schieben sie
 durch kurze, breite Kanaele zur unteren Visierkante. Flache Austrittsschlitze

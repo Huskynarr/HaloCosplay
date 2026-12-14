@@ -5,6 +5,8 @@ und [Bauwege](Varianten.md) helfen, Referenz, Material, Einsatz und optionale
 Technik getrennt festzulegen. V1, V2 und V3 sind Bezeichnungen aus den Guides.
 Ein Drucker, ein HUD oder ein Exoskelett wird dadurch nicht zum Pflichtkauf.
 
+Im [Materialrechner](../../web/werkstatt/#material) kannst du die Anzahl ganzer EVA-Platten oder Filamentrollen nach Abzug deines Vorrats bestimmen.
+
 ## Schnelluebersicht
 
 1. **Bauziel festlegen.** Liste die Teile je Baugruppe und Seite auf. Trenne
@@ -52,6 +54,63 @@ Planungshilfe mit eigenem Umfang.
 Die folgenden Mengen und Preise dienen als Rechenannahmen fuer einzelne
 Baugruppen. Ersetze jede Annahme durch dein Schnittbild, deine Slicer-Ausgabe,
 deinen Bestand oder ein konkretes Angebot.
+
+### Was kostet eine EVA-Ruestung mit gedrucktem Helm?
+
+Im [Budget-Editor](../../web/budget/) kannst du mit **Hybrid-Beispiel laden**
+eine [Liste mit 18 Positionen](../../Materials/Hybrid-Beispiel.json) oeffnen.
+Der Entwurf kombiniert EVA-Schalen mit einem PETG-Helm. Die Preise sind
+angenommen. Drucker, Werkzeuge, Schutzausruestung, Schuhe, eigene Schablonen
+und die Druckdatei sind in diesem Beispiel schon vorhanden.
+
+| Positionen | Einkauf | Betrag |
+| --- | --- | ---: |
+| B01 bis B02 | Sechs Platten mit 6 mm und zwei mit 2 mm, jeweils 50 x 100 cm | 84,00 EUR |
+| B03 bis B05 | Zwei Rollen PETG zu je 1 kg, Visier und Polster | 94,00 EUR |
+| B06 bis B10 | Unteranzug, Handschuhe, Gurtband, Schnallen und Klett | 85,00 EUR |
+| B11 bis B15 | Kleber, Schleifmittel, Fueller, Grundierung und Lacke | 107,00 EUR |
+| B16 bis B17 | Versand und 12 kWh Druckstrom zu 0,35 EUR | 20,20 EUR |
+| Gesamt | Vor Reserve | 390,20 EUR |
+| Gesamt | Mit 10 % Reserve | 429,22 EUR |
+
+Wenn dein Schnittbild nur vier dicke Platten braucht, aendere B01 von sechs
+auf vier. Bei 12 EUR pro Platte sinkt der Einkauf um 24 EUR auf 366,20 EUR.
+Mit Reserve bleiben 402,82 EUR. So kannst du auch eine andere Rollenzahl
+oder den Preis deines Visiers ausprobieren.
+
+B18 ist die fertige, getragene Kombination. Wiege sie mit Schuhen und Helm
+und trage das Ergebnis dort einmal ein. Die gekauften Rollen und Platten
+enthalten auch Reste und Verschnitt. Bis zur Messung bleibt die Masse offen.
+Arbeitszeit, Elektronik, Transport, Reise und Eintritt sind separat zu planen.
+
+### Was verlangen Haendler fuer Foam und Filament?
+
+Diese drei Preisbeispiele stammen aus deutschen Shopansichten vom
+14.12.2026. Sie enthalten Mehrwertsteuer. Versand kommt je Bestellung
+hinzu. Kontrolliere Variante und Warenkorb vor dem Kauf.
+
+| Material und Quelle | Menge im Vergleich | Warenwert |
+| --- | ---: | ---: |
+| [MageCraft EVA schwarz, 65 kg/m3, 5 mm, 100 x 50 cm](https://magecraft.de/products/eva-schaumstoff-65-kg-m3-5mm-schwarz-100x50-cm) | 6 x 8,95 EUR | 53,70 EUR |
+| [MageCraft EVA weiss, 65 kg/m3, 2 mm, 100 x 50 cm](https://magecraft.de/products/eva-schaumstoff-65-kg-m3-2mm-weiss-100x50-cm) | 2 x 4,95 EUR | 9,90 EUR |
+| [3DJake easyPETG Schwarz, 1,75 mm, 1 kg](https://www.3djake.de/3djake/easypetg-schwarz) | 2 x 24,99 EUR | 49,98 EUR |
+| Summe fuer diese drei Materialien | | 113,58 EUR |
+
+Fuer B02 und B03 stimmen Plattengroesse, Dicke bzw. Rollengewicht mit der
+Beispielliste ueberein. Setzt du nur diese Preise ein, ersetzt du 56,00 EUR
+durch 59,88 EUR. Das Basisbudget steigt auf **394,08 EUR**.
+
+Die schwarze Platte im Preisvergleich ist **5 mm** dick. B01 rechnet mit
+**6 mm**. Pruefe an einer gebogenen Naht zuerst, ob der duennere Schaum
+die Form haelt und ob die Anschluesse noch passen. Aendere erst dann
+Beschreibung, Menge und Preis. Der Warenwert oben belegt weder einen Kauf
+noch den tatsaechlichen Verbrauch fuer eine ganze Ruestung.
+
+Trage im [Werkstattprotokoll](../../web/werkstatt/#protokoll) die bezahlte
+Summe und den Dateinamen des Belegs ein. Wiege fuer die Materialbilanz die
+Rolle vor und nach dem Druck auf derselben Waage. Wiege die fertige Schale
+separat mit Polstern und Verschluss. So erkennst du, wie viel Material in
+Stuetzen, Proben und Abfall steckt und wie viel Gewicht am Koerper bleibt.
 
 ### EVA-Foam fuer zwei Unterarmschalen
 

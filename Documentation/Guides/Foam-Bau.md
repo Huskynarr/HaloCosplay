@@ -5,6 +5,8 @@ Passform, Gehrung und Klebenaht pruefen, bevor du Brust und Ruecken zuschneidest
 Halte die [Ruestungsreferenz](Authentizitaet-Referenz.md), den Unteranzug und die
 vorgesehenen Polster fuer die Passprobe bereit.
 
+Wenn du die Umfaenge schon gemessen hast, kannst du eine [Papierbahn fuer den Unterarm](../../web/werkstatt/#schnitt) in Originalgroesse ausdrucken.
+
 ## 1. Warum Foam fuer den Einstieg
 
 Eine EVA-Schale laesst sich mit Papierschablone, Messer und einer einfachen
@@ -57,6 +59,8 @@ damit du siehst, wie schnell die Kante ausfranst oder sich abrundet.
    gespiegelte Gegenstueck am anderen Arm separat an.
 
 ## 5. Uebertragen und Schneiden
+
+[![Querschnitte mit geradem Stoss, geschlossener Fase und einer nur an der Spitze verbundenen Naht.](Skizzen/EVA-Naht.svg)](Skizzen/EVA-Naht.svg)
 
 - Markiere auf beiden Nahtseiten die Enden und eine gemeinsame Passmarke
   in der Mitte. Zeichne auf der Schablone an, auf welcher Seite an der

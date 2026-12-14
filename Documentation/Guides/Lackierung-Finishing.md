@@ -6,6 +6,8 @@ die Biegeprobe, ob Grundierung, Farbe und gegebenenfalls Klarlack
 zusammen funktionieren. Lege fuer gemischte Ruestungen je ein Muster auf
 EVA und auf dem verwendeten Filament an.
 
+Halte Untergrund, Schichtfolge und Ergebnis je Versuch im [Lackprotokoll](../../web/werkstatt/#protokoll) fest. Speichere die Datei lokal und vergleiche sie bei der naechsten Probe.
+
 ## 1. Oberflaechenvorbereitung (3D-Druck)
 
 <a name="schleifprogression"></a>

@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "currency": "EUR",
+  "status": "planning_allowances_not_supplier_quotes",
+  "contingency_fraction": 0.1,
+  "wearable_target_g": 0,
+  "excluded": [
+    "Drucker, Werkzeuge, Schutzausrüstung und Schuhe vorhanden",
+    "Eigene Arbeitszeit",
+    "Eigene Schablonen, Druckdatei im Beispiel vorhanden",
+    "Elektronik, Transport, Reise und Eintritt"
+  ],
+  "items": [
+    {
+      "id": "B01",
+      "name": "EVA 6 mm, Platte 50 x 100 cm",
+      "qty": 6,
+      "unit_budget_eur": [
+        12,
+        12
+      ],
+      "unit_mass_target_g": null,
+      "worn": false
+    },
+    {
+      "id": "B02",
+      "name": "EVA 2 mm, Platte 50 x 100 cm",
+      "qty": 2,
+      "unit_budget_eur": [
+        6,
+        6
+      ],
+      "unit_mass_target_g": null,
+      "worn": false
+    },
+    {
+      "id": "B03",
+      "name": "PETG, Rolle 1 kg für den Helm",
+      "qty": 2,
+      "unit_budget_eur": [
+        22,
+        22
+      ],
+      "unit_mass_target_g": null,
+      "worn": false
+    },
+    {
+      "id": "B04",
+      "name": "Visiereinsatz",
+      "qty": 1,
+      "unit_budget_eur": [
+        38,
+        38
+      ],
+      "unit_mass_target_g": null,
+      "worn": false
+    },
+    {
+      "id": "B05",
+      "name": "Polstersatz",
+      "qty": 1,
+      "unit_budget_eur": [
+        12,
+        12
+      ],
+      "unit_mass_target_g": null,
+      "worn": false
+    },
+    {
+      "id": "B06",
+      "name": "Unteranzug",
+      "qty": 1,
+      "unit_budget_eur": [
+        32,
+        32
+      ],
+      "unit_mass_target_g": null,
+      "worn": false
+    },
+    {
+      "id": "B07",
+      "name": "Handschuhpaar",
+      "qty": 1,
+      "unit_budget_eur": [
+        14,
+        14
+      ],
+      "unit_mass_target_g": null,
+      "worn": false
+    },
+    {
+      "id": "B08",
+      "name": "Gurtband, Rolle 5 m",
+      "qty": 2,
+      "unit_budget_eur": [
+        8,
+        8
+      ],
+      "unit_mass_target_g": null,
+      "worn": false
+    },
+    {
+      "id": "B09",
+      "name": "Schnallen, Packung mit 5 Stück",
+      "qty": 2,
+      "unit_budget_eur": [
+        7,
+        7
+      ],
+      "unit_mass_target_g": null,
+      "worn": false
+    },
+    {
+      "id": "B10",
+      "name": "Klettband, Rolle 2 m",
+      "qty": 1,
+      "unit_budget_eur": [
+        9,
+        9
+      ],
+      "unit_mass_target_g": null,
+      "worn": false
+    },
+    {
+      "id": "B11",
+      "name": "Kleber für EVA",
+      "qty": 2,
+      "unit_budget_eur": [
+        9,
+        9
+      ],
+      "unit_mass_target_g": null,
+      "worn": false
+    },
+    {
+      "id": "B12",
+      "name": "Kleber für Druckteile",
+      "qty": 1,
+      "unit_budget_eur": [
+        10,
+        10
+      ],
+      "unit_mass_target_g": null,
+      "worn": false
+    },
+    {
+      "id": "B13",
+      "name": "Schleifmittel und Füller",
+      "qty": 1,
+      "unit_budget_eur": [
+        18,
+        18
+      ],
+      "unit_mass_target_g": null,
+      "worn": false
+    },
+    {
+      "id": "B14",
+      "name": "Flexible Grundierung",
+      "qty": 1,
+      "unit_budget_eur": [
+        19,
+        19
+      ],
+      "unit_mass_target_g": null,
+      "worn": false
+    },
+    {
+      "id": "B15",
+      "name": "Farben und Klarlack",
+      "qty": 1,
+      "unit_budget_eur": [
+        42,
+        42
+      ],
+      "unit_mass_target_g": null,
+      "worn": false
+    },
+    {
+      "id": "B16",
+      "name": "Versand",
+      "qty": 1,
+      "unit_budget_eur": [
+        16,
+        16
+      ],
+      "unit_mass_target_g": null,
+      "worn": false
+    },
+    {
+      "id": "B17",
+      "name": "Druckstrom, kWh",
+      "qty": 12,
+      "unit_budget_eur": [
+        0.35,
+        0.35
+      ],
+      "unit_mass_target_g": null,
+      "worn": false
+    },
+    {
+      "id": "B18",
+      "name": "Fertige Rüstung inkl. Helm, Schuhe und Unteranzug",
+      "qty": 1,
+      "unit_budget_eur": [
+        0,
+        0
+      ],
+      "unit_mass_target_g": null,
+      "worn": true
+    }
+  ]
+}

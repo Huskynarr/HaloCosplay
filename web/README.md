@@ -32,12 +32,38 @@ Ueberschriften der Ebenen 2 und 3. Suche z.B. mit
 Projekt. Der [Skalierungsrechner](skalierung/) veranschaulicht das Beispiel
 im [Druckkapitel](../Documentation/Guides/3D-Druck.md) mit eigenen Messwerten.
 
+Die [Werkstatt](werkstatt/) erzeugt Papierbahnen fuer Unterarm, Oberarm,
+Schienbein und Oberschenkel,
+berechnet den Bedarf an EVA, Filament und Gurtband und vergleicht den Platz
+im Helm mit Kopf und Polstern. Messwerte und Eintraege aus dem Bauprotokoll
+lassen sich als lokale JSON-Datei sichern und wieder laden. Beim A4-Druck der
+Bahn Hochformat, 100 % und keine Seitenanpassung waehlen. Vor dem Abpausen
+die 100-mm-Linie je Blatt nachmessen. Die Messstreifen im separaten PDF sind im Querformat.
+Die Werkstatt sichert die vier Masssaetze, den ausgewaehlten Koerperteil
+und das Protokoll im JSON-Format 2. Beim Laden von Version 1 werden fuer
+die drei neuen Koerperteile die Beispielwerte eingesetzt. Fotos und
+Belege gehoeren separat zur Datei. Das Protokoll speichert nur ihre Namen.
+
 Nach Aenderungen an einer dieser Anleitungen ab Repository-Wurzel ausfuehren
-und die geaenderten HTML-Dateien mit einchecken:
+und die geaenderten HTML-Dateien, den JSONL-Index und die Sitemap mit einchecken.
 
     node tools/suit_articles.cjs
     python3 tools/suit_sitemap.py
+
+Die vier Themenuebersichten stehen in [suit_topics.cjs](../tools/suit_topics.cjs).
+Bei geaenderten Titeln, Gruppen oder neuen Seiten die Vorschaubilder mit den
+lokalen Schriften und dem Chromium der Browsertests neu erzeugen. Die ersten
+beiden Befehle installieren die Testumgebung bei Bedarf.
+
+    npm install --no-save --prefix build/browser playwright@1.62.1
+    node build/browser/node_modules/playwright/cli.js install chromium --only-shell
+    NODE_PATH="$PWD/build/browser/node_modules" node tools/suit_previews.cjs
+
+Die erzeugten `vorschau.png` liegen neben der jeweiligen `index.html`.
+Diese Bilder mit einchecken. Nach jeder Aenderung die Ausgabe pruefen.
+
     node --test Tests/Automation/articles.test.cjs
+    NODE_PATH="$PWD/build/browser/node_modules" node Tests/Browser/smoke.cjs
 
 Der Generator verwendet die vorhandene lokale Marked-Version. Bei einer
 entfernten Seite auch deren alten Ausgabeordner entfernen. Der Test
@@ -62,6 +88,32 @@ Die Kontrolllinie ist 100 mm lang, die Streifen je 260 mm.
 Der Deploy erfolgt automatisch via `.github/workflows/pages.yml` bei jedem push
 auf den Branch main. In den Repo-Settings unter Pages muss als Source
 "GitHub Actions" ausgewaehlt sein.
+
+### Sichtbarkeit nach dem Deploy pruefen
+
+1. Die [Sitemap](https://huskynarr.is-a.dev/HaloCosplay/sitemap.xml) und eine
+   neue Anleitung oeffnen. Die kanonische Adresse muss den Unterpfad
+   `/HaloCosplay/` einschliessen. Bei einem geteilten Artikel auch die
+   angegebene `og:image`-Adresse abrufen.
+2. Google sucht die [robots.txt am Host-Stamm](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec)
+   unter `https://huskynarr.is-a.dev/robots.txt`. Die Kopie im Projektordner
+   gilt dort nicht. Wer den Host verwaltet, kann in der zentralen Datei
+   die Zeile `Sitemap: https://huskynarr.is-a.dev/HaloCosplay/sitemap.xml`
+   ergaenzen. Andere Projekte auf dem Host mit beruecksichtigen.
+3. Mit Zugriff auf eine passende Search-Console-Property die
+   [Sitemap einreichen](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+   und das letzte Lesedatum sowie Verarbeitungsfehler kontrollieren.
+   Fuer einen Artikel und eine Themenuebersicht in der
+   [URL-Pruefung](https://support.google.com/webmasters/answer/9012289) den
+   Live-Abruf und separat den Indexstand samt von Google gewaehlter URL
+   vergleichen. Ein erfolgreicher Abruf garantiert keine Indexierung.
+4. Im Leistungsbericht die Seiten nach `/HaloCosplay/web/anleitungen/`
+   filtern. Fuer eine einzelne Seite Suchanfragen, Impressionen und Klicks
+   fuer zwei gleich lange Zeitraeume vergleichen. Bei vielen Impressionen
+   und wenigen Klicks pruefen, ob Titel und Einstieg die Suchfrage treffen.
+   Die [Core Web Vitals](https://support.google.com/webmasters/answer/9205520)
+   beruhen auf echten Besuchen. Fehlen dort Daten, lokale Messungen als
+   Labortests ausweisen.
 
 ## LocalStorage
 
@@ -97,7 +149,7 @@ nur - inhaltliche Aenderungen erfolgen weiterhin in den .md-Dateien des Repos.
   in [vendor/README.md](vendor/README.md). Die Ansicht `#ruestungsteile` verbindet Material, Kapitel und
   Produkte. Alte Lesezeichen mit `#3d-viewer` oeffnen dieselbe Teileauswahl.
 - **Offline:** `sw.js` im Repository-Wurzelverzeichnis speichert nach dem ersten
-  Online-Besuch die Seite, den Konfigurator, Budget, Katalog und alle Guides aus
+  Online-Besuch die Seite, den Konfigurator, Budget, Katalog, Werkstatt, Skizzen und alle Guides aus
   `content.js`. Online wird immer zuerst das Netz gefragt; der Speicher dient nur
   als Rueckfall bei fehlendem oder haengendem Netz (zum Beispiel in der Messehalle).
   PDFs, STL- und CAD-Dateien werden nicht gespeichert. Neue Dateien, die die

@@ -8,10 +8,17 @@ python3 -m http.server 8080
 
 Danach `http://localhost:8080/web/budget/` oeffnen. Der Editor verwendet keine
 externen Skripte, Schriftarten oder Dienste. Nach dem Laden ist keine
-Internetverbindung erforderlich. Das optionale Konzeptbeispiel wird ueber
-denselben lokalen Server aus `Materials/Mjolnir-BOM.json` geladen. Bei direktem
-Oeffnen als Datei kann der Browser diesen Abruf blockieren; JSON-Import ist die
-Alternative.
+Internetverbindung erforderlich. Die Beispiele werden bei Bedarf ueber
+denselben lokalen Server aus [Mjolnir-BOM.json](../../Materials/Mjolnir-BOM.json)
+und [Hybrid-Beispiel.json](../../Materials/Hybrid-Beispiel.json) geladen.
+Bei direktem Oeffnen als Datei kann der Browser diesen Abruf blockieren.
+Alternativ die jeweilige Datei als JSON importieren.
+
+Mit **Hybrid-Beispiel laden** kannst du den Einkauf fuer EVA-Schalen und
+einen PETG-Helm durchspielen. Die 18 Positionen ergeben mit Beispielpreisen
+390,20 EUR und mit 10 % Reserve 429,22 EUR. Die getragene Masse in B18
+ist offen. Der [Kostenleitfaden](../../Documentation/Guides/Kosten.md)
+zeigt die Rechnung und die bereits vorhandenen Teile.
 
 ## Eigene Liste
 

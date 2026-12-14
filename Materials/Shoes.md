@@ -43,6 +43,8 @@ Die Schuhgroesse allein liefert keinen Zuschnitt.
 
 ### Front, Ferse und freier Sohlenrand
 
+[![Die Zehenkappe bleibt an der Ballenfalte von der hinteren Schale getrennt. Die Laufsohle bleibt frei.](../Documentation/Guides/Skizzen/Schuh.svg)](../Documentation/Guides/Skizzen/Schuh.svg)
+
 - Die **Zehenkappe** sitzt auf dem Vorfuss und folgt ihm beim Abrollen.
   Halte ihre Vorderkante dicht an der Schuhkontur. Kuerze oder schraege sie
   an, wenn sie beim Abrollen oder Anheben aufsetzt. Auch seitlich soll sie

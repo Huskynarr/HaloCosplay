@@ -8,7 +8,7 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://huskynarr.is-a.dev/HaloCosplay/"
 PAGES = ("web/", "web/configurator/", "web/budget/", "web/products/", "web/cortana/", "web/anleitungen/",
-         "web/skalierung/")
+         "web/skalierung/", "web/werkstatt/")
 
 
 def guides(root=ROOT):

@@ -4,7 +4,7 @@
  * or build evidence - it only keeps already published pages readable offline. */
 'use strict';
 
-const CACHE = 'halo-guide-v4-local-r4';
+const CACHE = 'halo-guide-v4-local-r5';
 const NETWORK_TIMEOUT_MS = 4000;
 const REFRESH_MS = 24 * 60 * 60 * 1000;
 const STAMP = new URL('__offline-guides-stamp', self.registration.scope).href;
@@ -22,6 +22,15 @@ const SHELL = [
   'web/configurator/', 'web/configurator/index.html', 'web/configurator/style.css', 'web/configurator/profile.js',
   'web/configurator/app.js', 'web/configurator/restore.js', 'web/configurator/offline.js',
   'web/budget/', 'web/budget/index.html', 'web/budget/style.css', 'web/budget/budget.js', 'web/budget/app.js',
+  'Documentation/Guides/Skizzen/EVA-Naht.svg',
+  'Documentation/Guides/Skizzen/Helm.svg',
+  'Documentation/Guides/Skizzen/Knie.svg',
+  'Documentation/Guides/Skizzen/Lack.svg',
+  'Documentation/Guides/Skizzen/Schuh.svg',
+  'Documentation/Guides/Skizzen/Schulter.svg',
+  'Documentation/Guides/Skizzen/Unterarm.svg',
+  'Materials/Hybrid-Beispiel.json', 'Materials/Mjolnir-BOM.json',
+  'web/werkstatt/', 'web/werkstatt/index.html', 'web/werkstatt/style.css', 'web/werkstatt/workshop.js', 'web/werkstatt/app.js',
   'web/skalierung/', 'web/skalierung/index.html', 'web/skalierung/style.css', 'web/skalierung/scale.js',
 ];
 // Large downloads stay network only: they would fill the cache without helping at a convention.

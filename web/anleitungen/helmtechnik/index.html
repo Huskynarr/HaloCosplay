@@ -14,7 +14,13 @@
 <meta property="og:title" content="Wie arbeiten HUD, Lüftung und Licht zusammen?">
 <meta property="og:description" content="Ordne die optionalen V3-Module nach Funktion, Stromversorgung und Bedienung. Prüfe am Beispiel des Helms, welche Geräte voneinander abhängen.">
 <meta property="og:url" content="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/helmtechnik/">
-<meta property="og:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/og-image.svg">
+<meta property="og:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/helmtechnik/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wie arbeiten HUD, Lüftung und Licht zusammen?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="HaloCosplay-Projekt">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" href="../../favicon.svg">
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="../../theme.css">
@@ -27,9 +33,10 @@
 <nav aria-label="Handbuch"><a href="../../anleitungen/">Anleitungen</a><a href="../../configurator/">Profil &amp; Maße</a><a href="../../budget/">Budget</a></nav>
 </div></header>
 <main>
-<nav id="breadcrumb" aria-label="Leseansicht"><a href="../#licht-ton-und-anzeige">Licht, Ton und Anzeige</a><a href="../../#Documentation/Guides/V3-Systemarchitektur.md">Im Handbuch öffnen</a></nav>
-<article id="doc" tabindex="-1">
-<h1 id="v3-systemarchitektur-alle-module-im-zusammenspiel">Wie arbeiten HUD, Lüftung und Licht zusammen?</h1>
+<nav id="breadcrumb" aria-label="Brotkrumennavigation"><ol itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../"><span itemprop="name">Anleitungen</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../technik-planen/"><span itemprop="name">Lüfter, Licht und Elektronik für Halo-Cosplay</span></a><meta itemprop="position" content="2"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">Wie arbeiten HUD, Lüftung und Licht zusammen?</span><meta itemprop="position" content="3"></li></ol><a href="../../#Documentation/Guides/V3-Systemarchitektur.md">Im Handbuch öffnen</a></nav>
+<article id="doc" tabindex="-1" itemscope itemtype="https://schema.org/Article">
+<meta itemprop="description" content="Ordne die optionalen V3-Module nach Funktion, Stromversorgung und Bedienung. Prüfe am Beispiel des Helms, welche Geräte voneinander abhängen."><link itemprop="mainEntityOfPage" href="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/helmtechnik/"><link itemprop="image" href="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/helmtechnik/vorschau.png">
+<h1 itemprop="headline" id="v3-systemarchitektur-alle-module-im-zusammenspiel">Wie arbeiten HUD, Lüftung und Licht zusammen?</h1>
 <details class="contents"><summary>In dieser Anleitung</summary><ul><li><a href="#einordnung-in-das-konfigurierbare-projekt">Einordnung in das konfigurierbare Projekt</a></li>
 <li><a href="#1-grundprinzip-entkoppeln-statt-zentralisieren">1. Grundprinzip: Entkoppeln statt zentralisieren</a></li>
 <li><a href="#2-module-und-verantwortlichkeiten">2. Module und Verantwortlichkeiten</a></li>
@@ -48,7 +55,7 @@ und verständliche Sprache sind oft nützlich, selbst wenn du auf ein Display
 verzichtest.</p>
 <p>Im <a href="../projektprofil/">Projektprofil</a> hältst du deine Auswahl fest.
 Die <a href="../elektronik/">Mjolnir-Elektronik</a> führt durch Platzprobe und
-Bedienung. Der <a href="../../../Documentation/Guides/Mjolnir-Systementwurf.md">Systementwurf</a> beschreibt den
+Bedienung. Der <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Mjolnir-Systementwurf.md">Systementwurf</a> beschreibt den
 mechanischen Träger und Einstieg. Ein gewähltes Serien-Exoskelett bleibt
 mit Herstellerbedienung und eigener Versorgung eigenständig.</p>
 <p>Die <a href="../../../Documentation/Guides/V3-Systemarchitektur.svg">historische V3-Grafik</a> bleibt als Übersicht
@@ -77,7 +84,7 @@ unter <code>FAN_DEFAULT</code> nach rund zehn Sekunden ohne passende I2C-Kommand
 auf den Standardwert zurück. Das stellt bei Ausfall von Nano, Lüfter
 oder Versorgung keinen Luftstrom wieder her.</li>
 </ul>
-<p><a href="../../../Documentation/Guides/Elektronik-Sprachsteuerung.md">Sprachsteuerung</a> ist eine weitere optionale
+<p><a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Elektronik-Sprachsteuerung.md">Sprachsteuerung</a> ist eine weitere optionale
 Bedienung. Das Skript kann I2C-Kommandos senden und GPIO-Tasterimpulse für
 Effekte ausgeben. Die Impulse belegen keinen angeschlossenen
 Rückeneffekt-Controller und steuern den vorgesehenen PMI-Nebler nicht.
@@ -98,7 +105,7 @@ Bei Licht oder Ton zuerst den lokalen Bedienweg erproben.</p>
 </tr>
 <tr>
 <td>Rüstungspixel</td>
-<td><a href="../../../Code/ArmorControl/MultiEffects.ino">Rüstungs-Sketch</a> mit lokalen Effekten und optionalem <a href="../../../Documentation/Guides/Elektronik-Show-Praxis-Module.md">Alarm und Berührungseffekt</a></td>
+<td><a href="../../../Code/ArmorControl/MultiEffects.ino">Rüstungs-Sketch</a> mit lokalen Effekten und optionalem <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Elektronik-Show-Praxis-Module.md">Alarm und Berührungseffekt</a></td>
 <td>Beispiel für adressierbare Pixel. Es gibt damit noch keine fertige Konstantstromsteuerung für Helm und Rücken.</td>
 </tr>
 <tr>
@@ -108,30 +115,30 @@ Bei Licht oder Ton zuerst den lokalen Bedienweg erproben.</p>
 </tr>
 <tr>
 <td>Kamera-Passthrough</td>
-<td><a href="../../../Code/HelmetControl/AR/README.md">Kamera-/Overlay-Demo</a> mit Softwarewarnungen und hardwarefreiem Logiktest</td>
+<td><a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Code/HelmetControl/AR/README.md">Kamera-/Overlay-Demo</a> mit Softwarewarnungen und hardwarefreiem Logiktest</td>
 <td>Stationärer Versuch. Die Kennzahlen belegen weder Glas-zu-Glas-Latenz noch sichtbare Bildrate.</td>
 </tr>
 <tr>
 <td>Rückenlicht, trockene Effektluft und Nebel</td>
-<td><a href="../../../Documentation/Guides/Elektronik-Schubduesen.md">Auslegung</a> für getrennte Baugruppen und einen manuellen Fotoablauf</td>
-<td>Kein getesteter Gesamtaufbau und keine implementierte automatische Synchronisation. Realer Versuch im <a href="../../../Tests/TestReports/Mjolnir-Nebel-Abnahme.md">Nebelprotokoll</a> offen.</td>
+<td><a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Elektronik-Schubduesen.md">Auslegung</a> für getrennte Baugruppen und einen manuellen Fotoablauf</td>
+<td>Kein getesteter Gesamtaufbau und keine implementierte automatische Synchronisation. Realer Versuch im <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Tests/TestReports/Mjolnir-Nebel-Abnahme.md">Nebelprotokoll</a> offen.</td>
 </tr>
 <tr>
 <td>Stimme und optionale Befehle</td>
-<td>Der <a href="../../../Documentation/Guides/Elektronik-Audio.md">Audio-Guide</a> beschreibt Direktverstärkung. <a href="../../../Code/HelmetControl/voice_control.py">voice_control.py</a> bietet Helmfunk-Klang und Push-to-Talk-Befehlslogik.</td>
+<td>Der <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Elektronik-Audio.md">Audio-Guide</a> beschreibt Direktverstärkung. <a href="../../../Code/HelmetControl/voice_control.py">voice_control.py</a> bietet Helmfunk-Klang und Push-to-Talk-Befehlslogik.</td>
 <td>Mikrofon, Audioausgabe, Bedienung und Verständlichkeit müssen am realen Helm erprobt werden.</td>
 </tr>
 </tbody></table>
 </div>
 <p>Die CI prüft mit <code>Tests/Firmware/run.py</code> die Logik der Helm- und
 Rüstungssketches auf dem Host mit Arduino-Nachbildungen. Die
-<a href="../../../Tests/TestReports/Mjolnir-Baukasten-Verification.md">Baukasten-Prüfung</a>
+<a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Tests/TestReports/Mjolnir-Baukasten-Verification.md">Baukasten-Prüfung</a>
 belegt Softwarefunktionen für die Planung. Passform, Sicht, Wärme, Versorgung
-und Ausstieg sind im <a href="../../../Progress/Mjolnir-Readiness.md">Muster-Nachweisregister</a>
+und Ausstieg sind im <a href="../nachweise/">Muster-Nachweisregister</a>
 offen.</p>
 <h2 id="3-stromverteilung-drei-schienen">3. Stromverteilung: drei Schienen</h2>
 <p>Die drei Schienen des früheren Beispiels waren Rechner, Effekte mit Lüftung
-und Audio. Im <a href="../../../Documentation/Guides/Mjolnir-Einbauplan.md#stromkreise-und-kabelbaum">aktuellen Einbauplan</a>
+und Audio. Im <a href="../einbauplan/#stromkreise-und-kabelbaum">aktuellen Einbauplan</a>
 sind Komfort und Effekte getrennt. Anzahl und Spannung der Abgänge ergeben
 sich aus den gewählten Verbrauchern.</p>
 <div class="scrollable" tabindex="0" role="region" aria-label="Tabelle"><table>
@@ -175,8 +182,8 @@ eigenem klarem Fenster und freiem Visierweg. Prüfe mit eingeschaltetem
 Kostümlicht den Bildausschnitt und Reflexe. Start, Stopp, Aufnahmeanzeige und
 Speicherzugang müssen im geplanten Ablauf erreichbar sein. Die Kamera
 übernimmt keine Sichtfunktion. Siehe
-<a href="../../../Documentation/Guides/Mjolnir-Helmintegration.md#2-helmkamera-unauffaelliger-einbau-mit-freier-optik">Helmkamera und Einbau</a>
-und die <a href="../../../Documentation/Guides/Convention-Regeln.md">Regeln der konkreten Veranstaltung</a>.</p>
+<a href="../helmtechnik-einbau/#2-helmkamera-unauffaelliger-einbau-mit-freier-optik">Helmkamera und Einbau</a>
+und die <a href="../veranstaltungsregeln/">Regeln der konkreten Veranstaltung</a>.</p>
 <p>Die Passthrough-Demo schreibt keinen HUD-Mitschnitt. Der Pi 5 verwendet laut
 <a href="https://www.raspberrypi.com/documentation/accessories/camera-software.html">Raspberry Pi zur Kamerasoftware</a>
 Software-Videoencoder. Ein späterer Mitschnitt braucht daher eine eigene
@@ -185,7 +192,7 @@ der Zeitstempel nach dem Kameraabruf gesetzt. Das Overlay verwendet das Alter
 dieses Frames vor der Ausgabe. Ein Warnbanner kann bei blockierter Kamera
 erscheinen, solange Programm und Anzeige weiterlaufen. Für den stationären
 Versuch direkte Sicht mechanisch wiederherstellen können. Details im
-<a href="../../../Documentation/Guides/Elektronik-AR-Display.md#5-kamera-passthrough-bleibt-ein-eigener-demonstrator">AR-Guide</a>.</p>
+<a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Elektronik-AR-Display.md#5-kamera-passthrough-bleibt-ein-eigener-demonstrator">AR-Guide</a>.</p>
 <h2 id="5-audio-integration-kurzfassung">5. Audio-Integration (Kurzfassung)</h2>
 <p>Wenn der geschlossene Helm die Stimme dämpft, zuerst ein passendes
 Mundmikrofon und einen fertigen Sprachverstärker erproben. Ein nach vorne
@@ -195,8 +202,8 @@ und ob du Stummtaste und Lautstärke mit Handschuhen erreichst. Bei
 Rückkopplung Position und Pegel prüfen.</p>
 <p>Sounddateien und der Helmfunk-Effekt sind eigene Ausbauschritte. Für die
 Passthrough-Demo keinen gleichzeitigen Betrieb mit dem
-<a href="../../../Documentation/Guides/Elektronik-Sprachsteuerung.md">Sprachskript</a> auf demselben Rechner einplanen.
-Die <a href="../../../Documentation/Guides/Elektronik-Audio.md#5-konkrete-abnahmefolge">Audio-Abnahmefolge</a> hilft
+<a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Elektronik-Sprachsteuerung.md">Sprachskript</a> auf demselben Rechner einplanen.
+Die <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Elektronik-Audio.md#5-konkrete-abnahmefolge">Audio-Abnahmefolge</a> hilft
 beim Vergleich mit und ohne Effekte.</p>
 <h2 id="6-inbetriebnahme-modul-fuer-modul">6. Inbetriebnahme: Modul für Modul</h2>
 <ol>
@@ -211,7 +218,7 @@ weglassen, wenn ihr Bedien- oder Servicezugang eine Schale blockiert.</li>
 Dann Licht, Rechner und Audio einzeln zuschalten. Gemeinsame Last,
 Störgeräusche, Wärme und Ausfälle beobachten. In Montur die geprobten
 Bewegungen und den stromlosen Ausstieg wiederholen. Messwerte und
-Konfiguration in der <a href="../../../Tests/TestReports/Mjolnir-Abnahme.md">Abnahmevorlage</a>
+Konfiguration in der <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Tests/TestReports/Mjolnir-Abnahme.md">Abnahmevorlage</a>
 festhalten.</li>
 </ol>
 <h3 id="einschaltreihenfolge-am-con-morgen">Einschaltreihenfolge am Con-Morgen</h3>
@@ -219,7 +226,7 @@ festhalten.</li>
 Sicht, Entriegelung und die eingeplante Lüftung kontrollieren. Danach nur
 die für den Auftritt benötigten Effekte einschalten, kurz sprechen und
 Stummtaste sowie Show-Aus prüfen. Aufnahme und Nebel bleiben bis zum
-vereinbarten Einsatz aus. Der <a href="../../../Documentation/Guides/Mjolnir-Messebetrieb.md">Messebetrieb</a> trennt
+vereinbarten Einsatz aus. Der <a href="../messe/">Messebetrieb</a> trennt
 getragene Auftritte, ungetragene Vorführung und Wartung.</p>
 <h2 id="7-ausfall-matrix-was-passiert-wenn-x-stirbt">7. Ausfall-Matrix (was passiert wenn X stirbt)</h2>
 <div class="scrollable" tabindex="0" role="region" aria-label="Tabelle"><table>
@@ -259,12 +266,13 @@ getragene Auftritte, ungetragene Vorführung und Wartung.</p>
 </div>
 <h2 id="verwandte-guides">Verwandte Guides</h2>
 <ul>
-<li><a href="../elektronik/">Elektronik für den Kostümbau</a> und <a href="../../../Documentation/Guides/Mjolnir-Einbauplan.md">Einbauzonen</a></li>
-<li><a href="../../../Documentation/Guides/Elektronik-Strombudget.md">Strombudget</a>, <a href="../../../Documentation/Guides/Elektronik-Verdrahtung.md">Verdrahtung</a> und <a href="../../../Documentation/Guides/Elektronik-Luefter.md">Luftführung</a></li>
-<li><a href="../../../Documentation/Guides/Mjolnir-Lichtmodule.md">Lichtmodule</a>, <a href="../../../Documentation/Guides/Elektronik-Schubduesen.md">Rückeneffekte</a> und <a href="../../../Documentation/Guides/Elektronik-Audio.md">Audio</a></li>
-<li><a href="../../../Documentation/Guides/Elektronik-AR-Display.md">AR-Optik</a>, <a href="../../../Documentation/Guides/Elektronik-Autostart.md">Autostart</a> und <a href="../../../Documentation/Guides/Exoskelett.md">Rüstungsträger</a></li>
+<li><a href="../elektronik/">Elektronik für den Kostümbau</a> und <a href="../einbauplan/">Einbauzonen</a></li>
+<li><a href="../akkulaufzeit/">Strombudget</a>, <a href="../verkabelung/">Verdrahtung</a> und <a href="../helmluefter/">Luftführung</a></li>
+<li><a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Mjolnir-Lichtmodule.md">Lichtmodule</a>, <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Elektronik-Schubduesen.md">Rückeneffekte</a> und <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Elektronik-Audio.md">Audio</a></li>
+<li><a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Elektronik-AR-Display.md">AR-Optik</a>, <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Elektronik-Autostart.md">Autostart</a> und <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Exoskelett.md">Rüstungsträger</a></li>
 </ul>
 
+<footer class="byline"><span itemprop="author" itemscope itemtype="https://schema.org/Organization"><a itemprop="url" href="https://github.com/Huskynarr/HaloCosplay"><span itemprop="name">HaloCosplay-Projekt</span></a></span> · Webfassung vom <time itemprop="dateModified" datetime="2026-12-14">14.12.2026</time> · <a href="https://github.com/Huskynarr/HaloCosplay/commits/main/Documentation/Guides/V3-Systemarchitektur.md">Änderungsverlauf</a></footer>
 </article>
 <footer class="article-end"><a href="#doc">Zum Seitenanfang</a><a href="../">Alle Anleitungen</a></footer>
 </main>

@@ -184,6 +184,26 @@ Versuche festzuhalten.
 
 ### Test 2: Bewegung
 
+[![Vergleiche die Abstaende an der Kniekappe im Stehen und Sitzen. Beide Fugen muessen frei bleiben.](../../Documentation/Guides/Skizzen/Knie.svg)](../../Documentation/Guides/Skizzen/Knie.svg)
+
+In der [Werkstatt](../../web/werkstatt/#schnitt) kannst du Papierschalen
+fuer Oberarm, Unterarm, Schienbein und Oberschenkel ausdrucken.
+Lege die Papierringe ueber die Kleidung, die du im Kostuem tragen wirst.
+
+- **Oberarm.** Vergleiche den Umfang bei lockerem und angespanntem Arm.
+  Greife mit der Schulterplatte nach vorn. Hebt sich nur dabei die Brust,
+  pruefe zuerst den Kontakt zwischen Schulter und Oberarm.
+- **Schienbein.** Setze A ueber den Schuh, B um die staerkste Stelle der
+  Wade und C unter die Kniekehle. Miss A bis B und B bis C einzeln.
+  Verbinde die beiden offenen Papierschalen an B. Hebe im Sitzen die
+  Fussspitze. Knickt die Vorderkante ein, markiere die Schuhzunge am
+  Papier und kuerze nur den betroffenen Bereich.
+- **Oberschenkel.** Gib die Abstaende zur Kniekappe und Hueftbeuge erst
+  nach einer Sitzprobe vor. Bei langen Bahnen ist A1 eine Druckteilung.
+  Setze A1 an A1, bevor du den Verlauf der spaeteren Platten einzeichnest.
+
+Pruefe danach alle Schalen zusammen.
+
 - [ ] Arme nacheinander seitlich, nach vorn und quer vor die Brust fuehren.
   Bei angehobenem Arm den Helm in die gewollte Blickrichtung drehen.
 - [ ] Hinsetzen und aufstehen. Beobachten, ob Oberschenkel, Bauchlamelle

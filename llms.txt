@@ -10,6 +10,12 @@ Repository: https://github.com/Huskynarr/HaloCosplay
 
 ## Praktische Bauanleitungen
 
+- [Werkstatt mit Papierschnitt, Materialrechnung und Bauprotokoll](https://huskynarr.is-a.dev/HaloCosplay/web/werkstatt/)
+- [Helm bauen](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/helm-bauen/)
+- [Ruestung anpassen](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/ruestung-anpassen/)
+- [Material und Werkzeug](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/material-werkzeug/)
+- [Technik planen](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/technik-planen/)
+
 - [Alle Bauanleitungen als HTML](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/)
 - [Kapitelindex als JSONL](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/index.jsonl) mit Thema, Kurzbeschreibung, kanonischer URL, Quelldatei und verlinkten Abschnitten je Anleitung
 - [Erste Unterarmschale aus Papier](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/unterarmschale/)

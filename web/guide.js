@@ -84,7 +84,7 @@
       if (!safeDocPath(resolved)) return {kind: 'blocked'};
       return {kind: 'doc', file: resolved, anchor: anchor, href: '#' + resolved + (anchor ? '#' + anchor : '')};
     }
-    return {kind: 'asset', path: resolved};
+    return {kind: 'asset', path: resolved + (path.endsWith('/') ? '/' : '') + (anchor ? '#' + anchor : '')};
   }
   function decode(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }
 

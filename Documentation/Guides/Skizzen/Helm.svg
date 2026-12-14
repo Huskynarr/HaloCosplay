@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" role="img" aria-labelledby="name description">
+<title id="name">Helm und Visier im Seitenschnitt</title><desc id="description">Die Augenlinie liegt innerhalb des Sichtfensters. Sicht nach unten und Freiraum vor der Brille am Muster prüfen.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#146884"/></marker></defs>
+<style>
+text{font:23px sans-serif;fill:#162f3c}.title{font:bold 28px sans-serif}.part,.ghost,.shell,.band,.join,.warn,.measure,.line{stroke:#243c47;stroke-width:3;stroke-linejoin:round;fill:none}
+.part{fill:#c5d3a6}.shell{fill:#c1dfeb}.ghost{stroke:#566e79;stroke-dasharray:8 7}.band{stroke:#aa531b;stroke-width:12}.join{stroke:#185f82;stroke-width:10}.warn{stroke:#b8461a;stroke-width:5}.measure{stroke:#146884;marker-start:url(#arrow);marker-end:url(#arrow)}
+</style>
+<rect width="800" height="440" rx="14" fill="#f3f6f7"/>
+<text class="title" x="30" y="46">Helm und Visier im Seitenschnitt</text><path d="M30 66H770" stroke="#adbdc5" stroke-width="2"/>
+
+<path class="part" d="M139 358L99 306L84 186Q115 83 255 83L380 98L465 144L434 170L340 144L195 132L144 185L148 284L208 335Z"/>
+<path class="part" d="M339 330L431 261L457 270L414 350L303 371Z"/>
+<path class="ghost" d="M233 371L239 317Q147 265 182 181Q210 117 313 151Q368 167 361 195L380 235L359 241L348 292L300 308L294 374"/>
+<path class="join" d="M434 170Q462 212 431 261"/>
+<path class="band" d="M153 190V263M211 139L283 146"/>
+<circle cx="337" cy="200" r="7" fill="#132c3d"/>
+<path class="line" d="M322 190H377L379 219H350"/>
+<path class="ghost" d="M336 200H767M336 200L678 374"/>
+<path class="line" d="M248 141L303 80H524M441 177L491 137H526M378 221L490 254H528"/>
+<text x="537" y="91">Polster</text><text x="537" y="146">Visier</text>
+<text x="538" y="193">Augenlinie</text><text x="538" y="263">Brille</text>
+<text x="427" y="403">Blick zum Boden prüfen</text>
+</svg>

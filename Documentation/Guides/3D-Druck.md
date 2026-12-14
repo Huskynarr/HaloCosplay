@@ -29,6 +29,8 @@ Die Methode funktioniert auch bei Armschienen und Schienbeinen.
 
 ### Beispiel fuer die erste Skalierung
 
+[![Miss Breite und Tiefe am gleichen Ring und die Laenge entlang der Armachse.](Skizzen/Unterarm.svg)](Skizzen/Unterarm.svg)
+
 Dein Unterarmmuster braucht innen 99 mm Breite und 78 mm Tiefe. Im
 Modell misst du an derselben Stelle 90 mm und 75 mm. Fuer die Breite
 ergibt sich `99 / 90 = 1,10`, fuer die Tiefe `78 / 75 = 1,04`. Verwende

@@ -13,6 +13,27 @@ stimmst du Helm, Torso, Schultern und Beine vor dem Lackieren aufeinander ab.
 | Gedruckte und flexible Teile kombinieren | [Bauweisen vergleichen](Documentation/Guides/Varianten.md) und [Lackproben anlegen](Documentation/Guides/Lackierung-Finishing.md) |
 | Luefter, Licht oder Ton | [Einbauorte und Bedienung ausprobieren](Documentation/Guides/Mjolnir-Elektronik.md) |
 
+## Erste Passprobe am Unterarm
+
+1. Drucke die [Messstreifen](Documentation/Guides/Unterarm-Passprobe.pdf)
+   auf A4 quer bei 100 % aus. Miss die Kontrolllinie nach und lege die
+   Ringe ueber den spaeteren Aermel.
+2. Gib die beiden Umfaenge und den Abstand der Ringmitten in die
+   [Werkstatt](https://huskynarr.is-a.dev/HaloCosplay/web/werkstatt/#schnitt)
+   ein. Drucke die Papierbahn auf A4 hoch. Probiere sie mit Handschuh an.
+3. Halte die erste Kollision und die geaenderte Kante im
+   [Bauprotokoll](https://huskynarr.is-a.dev/HaloCosplay/web/werkstatt/#protokoll)
+   fest. Sichere den Stand als JSON-Datei.
+
+Die Werkstatt berechnet auch **Oberarm, Schienbein und Oberschenkel**.
+Die [Bewegungsprobe](BuildGuides/Armor/Step2.md) zeigt, wo du bei Schuh,
+Knie und Schulter auf die Nachbarteile achten musst.
+
+Mit dem [Hybrid-Beispiel im Budgetplaner](https://huskynarr.is-a.dev/HaloCosplay/web/budget/)
+kannst du den Einkauf fuer EVA-Schalen und einen PETG-Helm durchrechnen.
+Der [Kostenleitfaden](Documentation/Guides/Kosten.md) erklaert, welche
+Materialien, Werkzeuge und Preise dabei angenommen werden.
+
 ## Was liefert das digitale Baupaket?
 
 **Stand:** Erzeugbares digitales Baupaket mit Referenzkatalog, parametrischem

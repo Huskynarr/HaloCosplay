@@ -209,11 +209,15 @@ const articleGroups = {
     ['masse-nehmen', 'Mjolnir-Massanpassung', 'Körpermaße für die Rüstung nehmen', 'Miss Kopf, Torso, Arme, Beine und Schuhe für dein Cosplay. Das Messblatt und ein Rechenbeispiel helfen bei Polsterung und Innenmaßen.'],
     ['projektprofil', 'Mjolnir-Konfiguration', 'Das V4-Profil für deine MJOLNIR-Rüstung', 'Richte ein eigenes Profil mit Körpermaßen, Material und Ausstattung ein. Sichere die Daten lokal und verwende sie für das digitale Baupaket.'],
     ['baupaket', 'Mjolnir-Baupaket', 'MJOLNIR-Baupaket aus dem Profil erzeugen', 'Erzeuge mit Python Modelle für Passproben, Teilelisten und Prüfblätter. Erfahre, welche CAD-Daten vorliegen und welche Details du noch konstruieren musst.'],
+    ['prototypen', 'BuildGuides/Armor/Mjolnir-Prototypen.md', 'Passproben für Torso, Arm und Bein planen', 'Vergleiche Pappmodell, einzelne Teststücke und den montierten Rohbau. Halte die Ergebnisse je Bauteil fest, bevor du die zweite Seite baust.'],
+    ['fertigung', 'Mjolnir-Fertigung', 'MJOLNIR-Teile für die Fertigung vorbereiten', 'Ordne Druckteile, Werkstoffe und Verbindungen einer Modellversion zu und prüfe vor dem Zuschnitt, welche Maße und Probestücke noch fehlen.'],
+    ['nachweise', 'Progress/Mjolnir-Readiness.md', 'Welche Praxistests stehen im Beispielprojekt aus?', 'Prüfstand des V4-Beispiels für Passform, Sicht, Ausstieg, Technik und Messebetrieb. Hier siehst du, welche Nachweise noch offen sind.'],
   ],
   'EVA-Foam und 3D-Druck': [
     ['eva-foam', 'Foam-Bau', 'EVA-Foam schneiden und zur Rüstung formen', 'Baue eine Unterarmschale mit Papierschablone und EVA-Foam. Prüfe Schnittwinkel, Klebenaht und Passform, bevor du Brust und Rücken zuschneidest.'],
     ['kleben', 'Klebetechniken', 'EVA-Foam und Druckteile kleben', 'Wähle Kleber für deine Materialpaarung und teste die Naht an Reststücken. Erkenne, ob Klebefläche, Schaum oder Verbindung nachgeben.'],
     ['3d-druck', '3D-Druck', 'Cosplay-Rüstung für den 3D-Druck skalieren', 'Prüfe die Innenmaße deiner STL, teile große Helmschalen und vergleiche Drucklagen. Mit einem Beispiel für den Bauraum des Bambu Lab H2C.'],
+    ['stl-dateien', 'Resources/STL-Quellen.md', 'STL-Dateien für Master Chief und Mark VII auswählen', 'Vergleiche den Lieferumfang von Helm und Rüstung, prüfe die Nutzungsbedingungen und kontrolliere Maßstab und Bauteile beim Import.'],
   ],
   'Helm, Rüstung und Befestigung': [
     ['helm', 'BuildGuides/Helmet/Step1.md', 'Halo-Helm bauen und das Visier anpassen', 'Teste Kopfdurchlass, Augenhöhe und Sicht mit einfachen Schablonen. Plane Teilung, Visierauflage und Polster für deine Helmschale.'],
@@ -222,6 +226,9 @@ const articleGroups = {
     ['montage', 'BuildGuides/Armor/Step2.md', 'Gedruckte Rüstungsteile montieren', 'Setze die Rohteile zusammen und prüfe vor dem Finish, wie Schulter, Brust, Knie und Schienbein beim Anziehen und Bewegen zusammenspielen.'],
     ['befestigung', 'Unteranzug-Befestigung', 'Rüstung am Unteranzug und an Gurten befestigen', 'Finde die Gurtführung für Brust und Beine, hänge Schulter und Oberarm getrennt auf und teste die Verschlüsse mit Handschuhen.'],
     ['schuhabdeckung', 'Materials/Shoes.md', 'Schuhabdeckungen für die Halo-Rüstung bauen', 'Passe die Rüstung an deine eigenen Schuhe an. Prüfe mit einer Schablone, wo sich der Fuß beim Abrollen beugt und wie viel Platz das Schienbein braucht.'],
+    ['einstieg', 'Mjolnir-Einstieg', 'Einstieg und Verschlüsse der Rüstung planen', 'Plane die Öffnung von Torso, Armen und Beinen. Prüfe am Muster, ob Hände, Kopf und Schuhe beim Anziehen genug Platz haben.'],
+    ['anziehen', 'Mjolnir-Selbstanziehen', 'Die Rüstung selbst anziehen und ablegen', 'Teste Verschlüsse mit der freien Hand, lege die Reihenfolge der Schalen fest und probiere das Abnehmen der letzten Armschiene.'],
+    ['details', 'Mjolnir-Detailgestaltung', 'Panellinien und Details der Halo-Rüstung übertragen', 'Vergleiche deine Vorlage mit Helm, Brustpanzer und Gliedmaßen. Plane Fugen, weiche Übergänge und sichtbare Markierungen vor dem Lackieren.'],
   ],
   'Passform und Oberfläche': [
     ['passform', 'Anfaengerfehler', 'Was tun, wenn die Rüstung drückt oder rutscht?', 'Grenze Passprobleme an Schulter, Unterarm, Helm und Knie ein. Vergleiche Schale, Aufhängung und Nachbarteile, bevor du eine Kante kürzt.'],
@@ -234,12 +241,20 @@ const articleGroups = {
     ['elektronik', 'Mjolnir-Elektronik', 'Lüfter, Licht und Ton im Cosplay planen', 'Teste die Einbauorte im Rohbau mit Attrappen. Prüfe, ob du Schalter und Stecker erreichst und den Helm ohne Hilfe der Elektronik absetzen kannst.'],
     ['hud', 'Elektronik-HUD', 'Ein HUD im Halo-Helm planen und prüfen', 'Was leistet der Anzeigecode für das SSD1309? Vergleiche Lichtdetail und ablesbares HUD und prüfe mit einer Kartonschablone den Platz hinter dem Visier.'],
     ['helmtechnik', 'V3-Systemarchitektur', 'Wie arbeiten HUD, Lüftung und Licht zusammen?', 'Ordne die optionalen V3-Module nach Funktion, Stromversorgung und Bedienung. Prüfe am Beispiel des Helms, welche Geräte voneinander abhängen.'],
+    ['einbauplan', 'Mjolnir-Einbauplan', 'Platz für Elektronik in der Rüstung finden', 'Ordne Bauteile den Schalen zu und prüfe mit Attrappen, wo Kabel, Anschlüsse und Luftwege beim Anlegen frei bleiben.'],
+    ['akkulaufzeit', 'Elektronik-Strombudget', 'Strombedarf und Akkulaufzeit im Cosplay berechnen', 'Rechne mit Wattstunden und gemessener Leistung. Vergleiche Licht, Lüfter und Rechner getrennt und prüfe die Laufzeit am realen Aufbau.'],
+    ['verkabelung', 'Elektronik-Verdrahtung', 'Kabel und Steckverbindungen im Kostüm planen', 'Markiere Trennstellen und Kabellängen am Rohbau. Prüfe, wie sich jedes Modul abnehmen lässt und wo die Leitungen beim Bewegen ziehen.'],
+    ['helmluefter', 'Elektronik-Luefter', 'Helmlüfter gegen beschlagene Visiere testen', 'Verfolge die Luft vom Einlass über die Visierkante bis zum Auslass. Vergleiche Beschlag und Geräusch mit eingesetzten Polstern.'],
+    ['helmtechnik-einbau', 'Mjolnir-Helmintegration', 'Display, Kamera und Audio im Helm anordnen', 'Plane die Einbauorte im Helm mit Platz für Sicht, Brille und Polster. Prüfe zunächst die Optik und das Absetzen mit Attrappen.'],
   ],
   'Anprobe und Convention': [
     ['sicherheit', 'Sicherheit', 'Sicherheit bei Anprobe und Hitze im Cosplay', 'Bereite Werkstatt und erste Anprobe vor. Prüfe Sicht und Ausstieg mit Begleitung und erkenne, wann du bei Hitze Hilfe holen musst.'],
     ['checkliste', 'Checklisten', 'Checkliste für Anprobe und Convention', 'Gehe Rohbau, Sicht, Verschlüsse und Beweglichkeit durch. Die Packliste hilft bei der Vorbereitung der Fahrt und beim Aufbau in der Umkleide.'],
     ['transport', 'Transport', 'Rüstung und Helm für die Convention verpacken', 'Prüfe die Kistengröße am Rohbau, schütze die Visierfläche und verpacke Schalen, Polster und Gurte in der Reihenfolge für die Umkleide.'],
     ['convention', 'Convention-Alltag', 'Mit Halo-Rüstung zur Convention', 'Spiele Einlass, Fotopausen und Umziehen vorab durch. Plane mit deiner Begleitung, welche Teile du für Getränke und Toilettenpausen ablegen musst.'],
+    ['pflege', 'Pflege-Wartung', 'Cosplay-Rüstung reinigen und Schäden reparieren', 'Finde die Ursache für Lackabrieb, lose Bänder und beschädigte Nähte. Prüfe das Visier nach dem Reinigen und wiederhole die Anprobe.'],
+    ['messe', 'Mjolnir-Messebetrieb', 'Halo-Rüstung als Exponat und auf der Messe', 'Plane Aufbau, Vorführung, Umziehen und Abbau getrennt. Prüfe Stand und Zugänglichkeit der Rüstung und halte offene Tests fest.'],
+    ['veranstaltungsregeln', 'Convention-Regeln', 'Cosplay-Regeln für deine Veranstaltung prüfen', 'Finde die Regeln für deinen Termin, dokumentiere Rückfragen und lege fest, welche Ausrüstung du vor dem Einlass abnehmen kannst.'],
   ],
 };
 const ARTICLES = Object.entries(articleGroups).flatMap(([group, entries]) =>

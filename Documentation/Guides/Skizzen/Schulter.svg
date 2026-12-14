@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" role="img" aria-labelledby="name description">
+<title id="name">Schulter und Oberarm getrennt aufhängen</title><desc id="description">Die blaue Lasche trägt die Haube, das orange Band hält die Oberarmschale am Träger. Die Kanten brauchen Platz bei angehobenem Arm.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#146884"/></marker></defs>
+<style>
+text{font:23px sans-serif;fill:#162f3c}.title{font:bold 28px sans-serif}.part,.ghost,.shell,.band,.join,.warn,.measure,.line{stroke:#243c47;stroke-width:3;stroke-linejoin:round;fill:none}
+.part{fill:#c5d3a6}.shell{fill:#c1dfeb}.ghost{stroke:#566e79;stroke-dasharray:8 7}.band{stroke:#aa531b;stroke-width:12}.join{stroke:#185f82;stroke-width:10}.warn{stroke:#b8461a;stroke-width:5}.measure{stroke:#146884;marker-start:url(#arrow);marker-end:url(#arrow)}
+</style>
+<rect width="800" height="440" rx="14" fill="#f3f6f7"/>
+<text class="title" x="30" y="46">Schulter und Oberarm getrennt aufhängen</text><path d="M30 66H770" stroke="#adbdc5" stroke-width="2"/>
+
+<path class="ghost" d="M240 396V267Q268 212 316 230L354 391M65 405V184Q124 101 283 130Q409 114 405 217L445 392"/>
+<path class="part" d="M42 164L104 112L247 99L275 153L233 213L224 349L58 365Z"/>
+<path class="shell" d="M330 277L428 256L452 361L351 384Z"/>
+<path class="band" d="M251 155L306 237L362 294"/>
+<path class="part" d="M301 110L369 101L426 121L458 204L341 240L294 183Z"/>
+<path class="join" d="M221 126L325 145"/><path class="ghost" d="M351 279L489 221L533 310L418 355"/>
+<path class="line" d="M273 135V86H491M428 184H510M325 257H489L514 278M403 344H514"/>
+<text x="502" y="96">Lasche zur Haube</text>
+<text x="520" y="191">Schulterhaube</text>
+<text x="522" y="285">Zweites Band</text>
+<text x="522" y="352">Oberarmschale</text>
+<text x="82" y="256">Torso</text>
+<text x="40" y="422">Gestrichelt · Bewegungsraum beim Armheben</text>
+</svg>

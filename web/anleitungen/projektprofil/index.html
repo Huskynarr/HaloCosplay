@@ -14,7 +14,13 @@
 <meta property="og:title" content="Das V4-Profil für deine MJOLNIR-Rüstung">
 <meta property="og:description" content="Richte ein eigenes Profil mit Körpermaßen, Material und Ausstattung ein. Sichere die Daten lokal und verwende sie für das digitale Baupaket.">
 <meta property="og:url" content="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/projektprofil/">
-<meta property="og:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/og-image.svg">
+<meta property="og:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/projektprofil/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Das V4-Profil für deine MJOLNIR-Rüstung">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="HaloCosplay-Projekt">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" href="../../favicon.svg">
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="../../theme.css">
@@ -27,9 +33,10 @@
 <nav aria-label="Handbuch"><a href="../../anleitungen/">Anleitungen</a><a href="../../configurator/">Profil &amp; Maße</a><a href="../../budget/">Budget</a></nav>
 </div></header>
 <main>
-<nav id="breadcrumb" aria-label="Leseansicht"><a href="../#koerpermasse-und-v4-profil">Körpermaße und V4-Profil</a><a href="../../#Documentation/Guides/Mjolnir-Konfiguration.md">Im Handbuch öffnen</a></nav>
-<article id="doc" tabindex="-1">
-<h1 id="eigenes-projekt-konfigurieren">Das V4-Profil für deine MJOLNIR-Rüstung</h1>
+<nav id="breadcrumb" aria-label="Brotkrumennavigation"><ol itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../"><span itemprop="name">Anleitungen</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">Das V4-Profil für deine MJOLNIR-Rüstung</span><meta itemprop="position" content="2"></li></ol><a href="../../#Documentation/Guides/Mjolnir-Konfiguration.md">Im Handbuch öffnen</a></nav>
+<article id="doc" tabindex="-1" itemscope itemtype="https://schema.org/Article">
+<meta itemprop="description" content="Richte ein eigenes Profil mit Körpermaßen, Material und Ausstattung ein. Sichere die Daten lokal und verwende sie für das digitale Baupaket."><link itemprop="mainEntityOfPage" href="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/projektprofil/"><link itemprop="image" href="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/projektprofil/vorschau.png">
+<h1 itemprop="headline" id="eigenes-projekt-konfigurieren">Das V4-Profil für deine MJOLNIR-Rüstung</h1>
 <details class="contents"><summary>In dieser Anleitung</summary><ul><li><a href="#browser-workflow">Browser-Workflow</a></li>
 <li><a href="#kommandozeile">Kommandozeile</a></li>
 <li><a href="#konzepte-mit-offenen-messwerten">Konzepte mit offenen Messwerten</a></li>
@@ -150,7 +157,7 @@ Planungsumfang; die hier verlinkten Arbeitsschritte bleiben erforderlich.</p>
 Zielmassen und Reserve einer eigenen BOM. Import und Export verwenden das
 gleiche JSON-Format wie die Kommandozeile. Es gibt dort keine automatische
 Browserspeicherung; die Datei nach Änderungen explizit exportieren.</p>
-<p>Die <a href="../../../Materials/Mjolnir-BOM.md">Basis-BOM</a> ist ein Beispiel für einen
+<p>Die <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Materials/Mjolnir-BOM.md">Basis-BOM</a> ist ein Beispiel für einen
 vollständigen Aufbau. Eine eigene Kopie der JSON-BOM anpassen und getrennt
 auswerten:</p>
 <div class="scrollable" tabindex="0" role="region" aria-label="Code"><pre><code class="language-bash">cp Materials/Mjolnir-BOM.json build/MySuit-BOM.local.json
@@ -167,7 +174,7 @@ Reale Bauteilmasse und aktuelle Angebote ersetzen später die Planwerte.</p>
 </div>
 <p>Ohne Projektname und Profilbindung (<code>--profile</code>) kann kein Gate als bestanden
 gewertet werden.</p>
-<p>Die <a href="../../../Tests/TestReports/Mjolnir-Abnahme.md">Nachweisanleitung</a> beschreibt
+<p>Die <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Tests/TestReports/Mjolnir-Abnahme.md">Nachweisanleitung</a> beschreibt
 Prüfungen und Belege. Ein neuer Name oder ein ausgefülltes Profil setzt
 keinen Test auf bestanden. Änderungen an Profil, Material, Hardware oder
 Schnittstellen müssen bei der Bewertung der vorhandenen Nachweise berücksichtigt werden.</p>
@@ -185,11 +192,12 @@ Danach folgen reale Pass-, Bewegungs-, Ausstiegs- und Belastungsproben.
 Für Ausstellungen kommen geprüfter Ständer, Transport und Vorführablauf hinzu.
 Ein generisches Profil macht den Entwicklungsablauf wiederverwendbar; es
 ersetzt diese Arbeit nicht.</p>
-<p>Weiter: <a href="../../../Documentation/Guides/Mjolnir-Systementwurf.md">Systementwurf</a>,
-<a href="../../../Documentation/Guides/Mjolnir-Fertigung.md">Fertigung</a>, <a href="../../../Design/Parametric/README.md">Parametrisches CAD</a>.</p>
+<p>Weiter: <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Mjolnir-Systementwurf.md">Systementwurf</a>,
+<a href="../fertigung/">Fertigung</a>, <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Design/Parametric/README.md">Parametrisches CAD</a>.</p>
 <h2 id="optionaler-duesennebel">Optionaler Düsennebel</h2>
-<p><code>build.fog_system</code> wählt <code>none</code>, <code>pmi-cloud</code>, <code>external</code> oder <code>water-mist</code>. Bestehende Profile erhalten <code>none</code>. Der <a href="../../../Documentation/Guides/Elektronik-Schubduesen.md">Nebelmodul-Guide</a> beschreibt Arbeitsbasis, Fluid, Einkauf und Tests. Die Auswahl ist eine Planungsangabe; sie steuert kein Gerät.</p>
+<p><code>build.fog_system</code> wählt <code>none</code>, <code>pmi-cloud</code>, <code>external</code> oder <code>water-mist</code>. Bestehende Profile erhalten <code>none</code>. Der <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Elektronik-Schubduesen.md">Nebelmodul-Guide</a> beschreibt Arbeitsbasis, Fluid, Einkauf und Tests. Die Auswahl ist eine Planungsangabe; sie steuert kein Gerät.</p>
 
+<footer class="byline"><span itemprop="author" itemscope itemtype="https://schema.org/Organization"><a itemprop="url" href="https://github.com/Huskynarr/HaloCosplay"><span itemprop="name">HaloCosplay-Projekt</span></a></span> · Webfassung vom <time itemprop="dateModified" datetime="2026-12-14">14.12.2026</time> · <a href="https://github.com/Huskynarr/HaloCosplay/commits/main/Documentation/Guides/Mjolnir-Konfiguration.md">Änderungsverlauf</a></footer>
 </article>
 <footer class="article-end"><a href="#doc">Zum Seitenanfang</a><a href="../">Alle Anleitungen</a></footer>
 </main>

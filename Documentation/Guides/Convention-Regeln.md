@@ -1,8 +1,10 @@
 # Veranstaltungsspezifische Regeln und Freigaben
 
-Die fruehere Liste enthielt pauschale Waffen-, Kostuem- und Rechtsaussagen ohne
-belastbaren aktuellen Quellenstand. Sie ist keine gueltige Einsatzgrundlage und
-wird durch eine veranstaltungsbezogene Pruefung ersetzt. Stand: 2026-09-08.
+Erfasse zuerst Veranstaltung, Datum, Halle und deine Rolle. Miss die
+breiteste Stelle mit beiden Schulterplatten am angelegten Kostuem. Plane
+einen zweiten Aufbau, bei dem du Helm und Schulterplatten abnehmen kannst.
+
+## Wo findest du die Unterlagen?
 
 | Veranstaltung | Beleglage | Noch zu klaeren |
 | --- | --- | --- |
@@ -10,19 +12,24 @@ wird durch eine veranstaltungsbezogene Pruefung ersetzt. Stand: 2026-09-08.
 | gamescom | [Offizielle Website](https://www.gamescom.global/en); konkrete Regeln hier noch nicht verifiziert | Besucherkostuem oder Ausstellerdemo, Helm, Abmessungen, Props und Mechanik |
 | Andere Veranstaltungen | Keine aktuelle projektbezogene Pruefung | Regeln der jeweiligen Ausgabe beschaffen |
 
-Besuch mit Kostuem und Betrieb eines Ausstellerstands sind unterschiedliche
-Szenarien. Eine Freigabe fuer eines davon belegt nicht das andere. Es wird keine
-pauschale Zulassung fuer Schaumstoff, orange Spitzen, beleuchtete Schwerter oder
-bestimmte Abmessungen behauptet. Auch die rechtliche Einordnung von Props wird
-nicht aus Farbe, Material oder Veranstaltungsnamen abgeleitet.
+## Was fragst du vor der Anreise?
 
-Vor jeder Teilnahme die aktuelle Originalquelle mit Datum, Ausgabe und
-relevanten Abschnitten im Veranstalterpaket sichern; konkrete Rueckfragen mit
-Fotos und technischen Daten vorbereiten. Rueckmeldung, Bedingungen und
-Geltungsbereich dokumentieren. Keine Zusage liegt bisher vor.
+Ein Besuch mit Kostuem und der Betrieb eines Ausstellerstands haben
+unterschiedliche Anforderungen. Frage fuer die gebuchte Ausgabe nach
+Regeln fuer Gesichtsbedeckung, Groesse, Umkleiden, Aufbewahrung und
+Elektronik. Fuege bei Bedarf eine Front- und Seitenansicht bei.
 
-Der mechanische Basisauftritt funktioniert ohne Waffen-Prop, Nebel oder Stroboskop.
-Optionale Requisiten/Effekte erhalten eine eigene Pruefung, bevor sie in den
-Messeumfang aufgenommen werden.
+> Ich besuche die Veranstaltung am ___ als ___. Meine Ruestung ist mit
+> Schulterplatten ___ cm breit und mit Helm ___ cm hoch. Ich kann diese
+> Teile separat ablegen. Wo kann ich mich umziehen und die Teile lagern?
+> Welche Vorgaben gelten fuer meinen abnehmbaren Helm und die Beleuchtung?
 
-Details: [Messebetrieb](Mjolnir-Messebetrieb.md).
+## Was kommt in die Reisemappe?
+
+Lege das aktuelle Regelwerk mit URL und Abrufdatum ab. Notiere zu
+jeder Antwort, fuer welche Halle, welchen Termin und welchen Aufbau sie
+gilt. Pruefe vor der Abfahrt, ob sich die Unterlagen geaendert haben.
+Fuer ungeklaerte Extras plane den Auftritt ohne das betreffende Modul.
+
+Weiter zur [Packliste](Checklisten.md), zum [Convention-Alltag](Convention-Alltag.md)
+oder zur [Planung des Ausstellerstands](Mjolnir-Messebetrieb.md).

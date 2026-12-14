@@ -24,6 +24,7 @@
     <div class="page-title"><div><h1>Stückliste &amp; Budget</h1><p class="intro">Plane Mengen, Kosten und Massen für die Rüstung und das Ausstellungszubehör.</p></div><a class="btn" href="#totals-title">Zur Kalkulation</a></div>
     <section class="toolbar" aria-label="Stückliste verwalten">
       <button id="new" type="button">Leere Liste</button>
+      <button id="hybrid" type="button">Hybrid-Beispiel laden</button>
       <button id="sample" type="button">Konzeptbeispiel laden</button>
       <button id="fog-add" type="button">Nebelmodul ergänzen</button>
       <button id="import" type="button">JSON importieren</button>
@@ -31,7 +32,7 @@
       <button id="export" type="button" class="accent">JSON herunterladen</button>
       <span id="origin">Neue Stückliste</span>
     </section>
-    <p class="help">Die Bearbeitung bleibt in diesem Browserfenster. Zum Aufbewahren JSON herunterladen; beim Schließen gehen nicht exportierte Änderungen verloren. Es erfolgt keine automatische Speicherung oder Übertragung.</p>
+    <p class="help">Die Bearbeitung bleibt in diesem Browserfenster. Sichere deine Liste vor dem Schließen als JSON-Datei. Der <a href="../anleitungen/kosten/">Kostenleitfaden</a> erklärt das Hybrid-Beispiel mit EVA-Schalen und PETG-Helm.</p>
     <p id="message" class="message" role="status" aria-live="polite"></p>
     <div class="workspace">
       <div>
@@ -71,6 +72,6 @@
     </div>
     <noscript><p class="message">Der Editor benötigt JavaScript. Alternativ kann eine eigene JSON-Stückliste mit tools/suit_budget.py ausgewertet werden.</p></noscript>
   </main>
-  <footer><a class="exhibition" href="../../Code/Exhibition/">Messeanzeige öffnen</a> Schema 1 / EUR. Exportdateien sind mit <code>python3 tools/suit_budget.py --bom pfad/zur/Liste.json</code> auswertbar. Die Seite benötigt keine externen Bibliotheken; das Konzeptbeispiel wird aus dem lokalen Projekt geladen.</footer>
+  <footer><a class="exhibition" href="../../Code/Exhibition/">Messeanzeige öffnen</a> Schema 1 / EUR. Exportdateien sind mit <code>python3 tools/suit_budget.py --bom pfad/zur/Liste.json</code> auswertbar. Die Seite benötigt keine externen Bibliotheken. Beide Beispiele stammen aus dem lokalen Projekt.</footer>
 </body>
 </html>

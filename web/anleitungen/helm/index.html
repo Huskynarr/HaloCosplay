@@ -14,7 +14,13 @@
 <meta property="og:title" content="Halo-Helm bauen und das Visier anpassen">
 <meta property="og:description" content="Teste Kopfdurchlass, Augenhöhe und Sicht mit einfachen Schablonen. Plane Teilung, Visierauflage und Polster für deine Helmschale.">
 <meta property="og:url" content="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/helm/">
-<meta property="og:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/og-image.svg">
+<meta property="og:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/helm/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Halo-Helm bauen und das Visier anpassen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="HaloCosplay-Projekt">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" href="../../favicon.svg">
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="../../theme.css">
@@ -27,10 +33,11 @@
 <nav aria-label="Handbuch"><a href="../../anleitungen/">Anleitungen</a><a href="../../configurator/">Profil &amp; Maße</a><a href="../../budget/">Budget</a></nav>
 </div></header>
 <main>
-<nav id="breadcrumb" aria-label="Leseansicht"><a href="../#helm-ruestung-und-befestigung">Helm, Rüstung und Befestigung</a><a href="../../#BuildGuides/Helmet/Step1.md">Im Handbuch öffnen</a></nav>
-<article id="doc" tabindex="-1">
+<nav id="breadcrumb" aria-label="Brotkrumennavigation"><ol itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../"><span itemprop="name">Anleitungen</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../helm-bauen/"><span itemprop="name">Halo-Helm vom Pappmodell bis zum Visier</span></a><meta itemprop="position" content="2"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">Halo-Helm bauen und das Visier anpassen</span><meta itemprop="position" content="3"></li></ol><a href="../../#BuildGuides/Helmet/Step1.md">Im Handbuch öffnen</a></nav>
+<article id="doc" tabindex="-1" itemscope itemtype="https://schema.org/Article">
+<meta itemprop="description" content="Teste Kopfdurchlass, Augenhöhe und Sicht mit einfachen Schablonen. Plane Teilung, Visierauflage und Polster für deine Helmschale."><link itemprop="mainEntityOfPage" href="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/helm/"><link itemprop="image" href="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/helm/vorschau.png">
 <p><span id="helmet-step-1-shell-visor-innenraum"></span></p>
-<h1 id="helm-schritt-1---schale-visier-und-innenraum">Halo-Helm bauen und das Visier anpassen</h1>
+<h1 itemprop="headline" id="helm-schritt-1---schale-visier-und-innenraum">Halo-Helm bauen und das Visier anpassen</h1>
 <details class="contents"><summary>In dieser Anleitung</summary><ul><li><a href="#ziele">Ziele</a></li>
 <li><a href="#skalierung-und-vorbereitung">Skalierung und Vorbereitung</a></li>
 <li><a href="#3d-druck-des-helms">3D-Druck des Helms</a></li>
@@ -41,6 +48,7 @@
 <p>Für die erste Probe reichen Karton, Maßband, Lineal und eine Kopie der
 Helmkontur. Für die gedruckte Schale brauchst du zusätzlich ein
 passendes Modell und einen Slicer.</p>
+<p>Mit dem <a href="../../../web/werkstatt/#helm">Helmrechner</a> vergleichst du Breite und Tiefe der Schale mit dem Platzbedarf von Kopf, Brille und Polstern. Prüfe danach den Einstieg am Muster.</p>
 <h2 id="ziele">Ziele</h2>
 <p>Baue eine Schale, die mit den vorgesehenen Polstern stabil sitzt, sich ohne
 Hängenbleiben abnehmen lässt und direkte Sicht durch das Visier bietet.
@@ -50,11 +58,12 @@ geben Orientierung zu Sitz, Sicht und Belüftung.</p>
 <p><strong>Projektstand.</strong> Referenz, Körpermaße und Optionen stehen im
 <a href="../projektprofil/">Projektprofil</a>. Die
 Anleitung setzt keinen bestätigten Musterbau voraus. Ein HUD ist optional.
-<strong>Dateibeispiel.</strong> Der <a href="../../../Resources/STL-Quellen.md#1-konkrete-modellkandidaten">Quellenkatalog</a>
+<strong>Dateibeispiel.</strong> Der <a href="../stl-dateien/#1-konkrete-modellkandidaten">Quellenkatalog</a>
 listet ein Chief-Paket von Galactic Armory in Varianten mit und ohne Helm.
 Prüfe bei deiner Datei, welche Schalenteile, Verbinder und Visierhilfen
 vorliegen. Innenmaße und Visierkontur am importierten Modell abnehmen.</p>
 <h2 id="skalierung-und-vorbereitung">Skalierung und Vorbereitung</h2>
+<p><a href="../../../Documentation/Guides/Skizzen/Helm.svg"><img src="../../../Documentation/Guides/Skizzen/Helm.svg" alt="Die Augenlinie und der Blick zum Boden verlaufen durch das Visier. Brille und Polster brauchen eigenen Platz." width="800" height="440" loading="lazy"></a></p>
 <ol>
 <li><strong>Am Kopf messen.</strong> Mit der später getragenen Brille, Haube oder Frisur
 messen. Umfang als Kontrollmaß notieren. Zusätzlich die größte
@@ -182,7 +191,7 @@ Haltern sichern. Der Rand soll abgedeckt sein oder glatt anliegen. Das Visier
 außerhalb des Kopfs leicht in Ein- und Ausbaurichtung belasten und den Helm
 neigen. Die Scheibe darf sich dabei nicht lösen oder in die Sichtzone
 wandern. Einmal aus- und wieder einbauen. Die geplanten Luftwege an Visier
-und Schale dabei frei lassen. Der <a href="../../../Documentation/Guides/Elektronik-Luefter.md#helm-luft-zum-visier">Lüfter-Guide</a>
+und Schale dabei frei lassen. Der <a href="../helmluefter/#helm-luft-zum-visier">Lüfter-Guide</a>
 beschreibt die Luftführung.</p>
 <h2 id="innenraum-vorbereiten">Innenraum vorbereiten</h2>
 <h3 id="polsterung">Polsterung</h3>
@@ -218,6 +227,7 @@ verkantet, Helm abnehmen und die betroffene Stelle nacharbeiten. Bei freier
 Sicht, gutem Sitz und leichtem Absetzen geht es zu
 <a href="../helminnenraum/">Schritt 2 - Elektronik und Finish</a>.</p>
 
+<footer class="byline"><span itemprop="author" itemscope itemtype="https://schema.org/Organization"><a itemprop="url" href="https://github.com/Huskynarr/HaloCosplay"><span itemprop="name">HaloCosplay-Projekt</span></a></span> · Webfassung vom <time itemprop="dateModified" datetime="2026-12-14">14.12.2026</time> · <a href="https://github.com/Huskynarr/HaloCosplay/commits/main/BuildGuides/Helmet/Step1.md">Änderungsverlauf</a></footer>
 </article>
 <footer class="article-end"><a href="#doc">Zum Seitenanfang</a><a href="../">Alle Anleitungen</a></footer>
 </main>

@@ -14,7 +14,13 @@
 <meta property="og:title" content="MJOLNIR-Baupaket aus dem Profil erzeugen">
 <meta property="og:description" content="Erzeuge mit Python Modelle für Passproben, Teilelisten und Prüfblätter. Erfahre, welche CAD-Daten vorliegen und welche Details du noch konstruieren musst.">
 <meta property="og:url" content="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/baupaket/">
-<meta property="og:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/og-image.svg">
+<meta property="og:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/baupaket/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MJOLNIR-Baupaket aus dem Profil erzeugen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="HaloCosplay-Projekt">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" href="../../favicon.svg">
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="../../theme.css">
@@ -27,9 +33,10 @@
 <nav aria-label="Handbuch"><a href="../../anleitungen/">Anleitungen</a><a href="../../configurator/">Profil &amp; Maße</a><a href="../../budget/">Budget</a></nav>
 </div></header>
 <main>
-<nav id="breadcrumb" aria-label="Leseansicht"><a href="../#koerpermasse-und-v4-profil">Körpermaße und V4-Profil</a><a href="../../#Documentation/Guides/Mjolnir-Baupaket.md">Im Handbuch öffnen</a></nav>
-<article id="doc" tabindex="-1">
-<h1 id="mjolnir-vom-profil-zum-digitalen-baupaket">MJOLNIR-Baupaket aus dem Profil erzeugen</h1>
+<nav id="breadcrumb" aria-label="Brotkrumennavigation"><ol itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../"><span itemprop="name">Anleitungen</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">MJOLNIR-Baupaket aus dem Profil erzeugen</span><meta itemprop="position" content="2"></li></ol><a href="../../#Documentation/Guides/Mjolnir-Baupaket.md">Im Handbuch öffnen</a></nav>
+<article id="doc" tabindex="-1" itemscope itemtype="https://schema.org/Article">
+<meta itemprop="description" content="Erzeuge mit Python Modelle für Passproben, Teilelisten und Prüfblätter. Erfahre, welche CAD-Daten vorliegen und welche Details du noch konstruieren musst."><link itemprop="mainEntityOfPage" href="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/baupaket/"><link itemprop="image" href="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/baupaket/vorschau.png">
+<h1 itemprop="headline" id="mjolnir-vom-profil-zum-digitalen-baupaket">MJOLNIR-Baupaket aus dem Profil erzeugen</h1>
 <details class="contents"><summary>In dieser Anleitung</summary><ul><li><a href="#1-paket-erzeugen">1. Paket erzeugen</a></li>
 <li><a href="#2-inhalt-und-entscheidungen">2. Inhalt und Entscheidungen</a></li>
 <li><a href="#3-originalgetreue-modelle-kontrolliert-uebernehmen">3. Originalgetreue Modelle kontrolliert übernehmen</a></li>
@@ -145,11 +152,11 @@ kommen genau die sechs Positionen der vorhandenen Nebel-BOM hinzu; <code>none</c
 Stücklisten sind für Schnittstellen und Passproben gedacht und dürfen nicht
 blind auf bereits erfasste Mengen aufaddiert werden.</p>
 <h2 id="3-originalgetreue-modelle-kontrolliert-uebernehmen">3. Originalgetreue Modelle kontrolliert übernehmen</h2>
-<p>Die <a href="../../../Documentation/Guides/Mjolnir-Detailgestaltung.md">Detailgestaltung</a> legt Merkmale, weiche
+<p>Die <a href="../details/">Detailgestaltung</a> legt Merkmale, weiche
 Übergänge, verdeckte Trennstellen und Finish fest. Der
 <a href="../../../Documentation/References/ArmorReferenceLibrary.json">Quellenkatalog</a> trennt Chief/Infinite
 Mark VI GEN3, Mark VII und eine eigene Referenz. Bezugsmöglichkeiten stehen in
-<a href="../../../Resources/STL-Quellen.md">STL-Quellen</a>; verlinkte Kaufmodelle sind nicht
+<a href="../stl-dateien/">STL-Quellen</a>; verlinkte Kaufmodelle sind nicht
 im Repo enthalten.</p>
 <p>Pro Bauteil werden in <code>assets.local.json</code> Quelle, Rechtehinweis, Referenzansichten,
 Revision und lokale Dateien eingetragen. Pfade sind relativ zum Paketordner.
@@ -176,7 +183,7 @@ Selbstüberschneidungen, Wandstärke, Referenztreue und Tragfähigkeit werden
 nicht automatisch nachgewiesen. Exitcode 2 bedeutet fehlende oder fehlerhafte
 Eingaben; Exitcode 0 bestätigt ausschließlich die enthaltenen Dateiprüfungen.</p>
 <h2 id="4-schnittstellen-und-technik-ausarbeiten">4. Schnittstellen und Technik ausarbeiten</h2>
-<p>Die <a href="../../../Design/Components/README.md">Komponentenanleitung</a> beschreibt
+<p>Die <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Design/Components/README.md">Komponentenanleitung</a> beschreibt
 Parameter, Orientierung, Kaufteile und Auswertung jeder Probe. Eigene
 Parameter lassen sich in einer JSON-Datei erfassen und separat exportieren:</p>
 <div class="scrollable" tabindex="0" role="region" aria-label="Code"><pre><code class="language-bash">python3 tools/suit_components.py --profile build/MySuit.local.json --config build/ComponentConfig.local.json --out build/Components-r2
@@ -186,15 +193,15 @@ Parameter lassen sich in einer JSON-Datei erfassen und separat exportieren:</p>
 Die sechs Selektoren heißen <code>visor_retainer</code>, <code>fan_bracket</code>, <code>seam_coupon</code>,
 <code>joint_cover</code>, <code>hinge_coupon</code> und <code>magnet_mount</code>. Das Magnetpaar hat vier getrennte
 Druckteile; <code>magnet_part</code> wählt <code>base</code>, <code>base_lid</code>, <code>mate</code> oder <code>mate_lid</code>.
-<a href="../../../Design/Components/README.md#magnetpaar-zum-leichteren-anlegen">Parameter und Montage</a>.
+<a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Design/Components/README.md#magnetpaar-zum-leichteren-anlegen">Parameter und Montage</a>.
 Beispiel mit installiertem OpenSCAD:</p>
 <div class="scrollable" tabindex="0" role="region" aria-label="Code"><pre><code class="language-bash">openscad --hardwarnings -D &#39;component=&quot;fan_bracket&quot;&#39; -o build/Components-r2/fan_bracket.stl build/Components-r2/ComponentKit.scad
 </code></pre>
 </div>
-<p>Die <a href="../../../Documentation/Guides/Mjolnir-Technik-Auslegung.md">Technikauslegung</a> beschreibt die Eingaben
+<p>Die <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Mjolnir-Technik-Auslegung.md">Technikauslegung</a> beschreibt die Eingaben
 für Verbraucher, Akkus, Scharniere und Ständer sowie reale Helm-, Sicht-,
 Audio- und Luftversuche. Verbraucher und Spannungsschienen kommen aus dem
-<a href="../../../Documentation/Guides/Mjolnir-Einbauplan.md">Einbauplan</a>; Mengen und 5-/15-V-Ziele sind Entwurfsangaben.
+<a href="../einbauplan/">Einbauplan</a>; Mengen und 5-/15-V-Ziele sind Entwurfsangaben.
 Leistungen, nutzbare Akkuenergie und thermische Messdaten beginnen unbekannt.
 Nicht vorhandene Baugruppen werden ausdrücklich weggelassen, statt erfundene
 Null-Lasten für vorhandene Technik einzutragen.</p>
@@ -210,10 +217,10 @@ Elektrische Rechnungen sind keine Schaltungs-, Leitungs- oder Sicherungsfreigabe
 statische Momente ersetzen keinen Lastversuch.</p>
 <p>Mit <code>--integration &lt;Datei.json&gt;</code> am Baupaket-Befehl werden Kamera, HUD,
 Highpower-/Pixellicht und Luftwege konfiguriert. Optionen und Beispiel stehen im
-<a href="../../../Documentation/Guides/Mjolnir-Einbauplan.md">Einbauplan</a>. Die Auswahl verändert keine vorhandene
-Budgetdatei automatisch. <a href="../../../Materials/Mjolnir-Licht-Einkauf.md">Licht-Einkauf</a>
+<a href="../einbauplan/">Einbauplan</a>. Die Auswahl verändert keine vorhandene
+Budgetdatei automatisch. <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Materials/Mjolnir-Licht-Einkauf.md">Licht-Einkauf</a>
 mit vorhandenen FOG-/Basispositionen abgleichen. Clamshell-Dateien und
-<a href="../../../Documentation/Guides/Mjolnir-Selbstanziehen.md">Selbstanziehfolge</a> bleiben auch ohne Elektronik nutzbar.</p>
+<a href="../anziehen/">Selbstanziehfolge</a> bleiben auch ohne Elektronik nutzbar.</p>
 <h2 id="5-reihenfolge-bis-zur-ausstellung">5. Reihenfolge bis zur Ausstellung</h2>
 <ol>
 <li>Helm, Brust/Rücken und eine Schulter als leichte Passprobe abstimmen.
@@ -225,12 +232,12 @@ Anschließend eine komplette Arm- und Beineinheit entwickeln.</li>
 Scharnierlehre dient der Fertigungstoleranz, nicht der Lastabnahme.</li>
 <li>Gesamtrohbau wiegen und Bewegung, Geräusch, Wärme, Strom und Ausstieg
 protokollieren. Gegenseite individuell anpassen.</li>
-<li>Sechs <a href="../../../Documentation/Guides/Mjolnir-Detailgestaltung.md">Finishmuster</a> prüfen, Farb-/Glanzwirkung
+<li>Sechs <a href="../details/">Finishmuster</a> prüfen, Farb-/Glanzwirkung
 unter geplantem Licht vergleichen, erst dann die fertigen Schalen lackieren.</li>
-<li>Falls vorgesehen, Nebel gemäß <a href="../../../Documentation/Guides/Elektronik-Schubduesen.md">Nebelmodul</a> integrieren; geplanter
+<li>Falls vorgesehen, Nebel gemäß <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Elektronik-Schubduesen.md">Nebelmodul</a> integrieren; geplanter
 Effekt und reale Veranstaltungsfreigabe bleiben getrennte Nachweise.</li>
 <li>Ständer und Transport mit realen Massen prüfen, Packfolge und
-Vorführung proben; <a href="../../../Documentation/Guides/Mjolnir-Messebetrieb.md">Messebetrieb</a> für das
+Vorführung proben; <a href="../messe/">Messebetrieb</a> für das
 konkrete Veranstaltungsjahr und den Standbetrieb abschließen.</li>
 </ol>
 <h2 id="softwarestand-und-verbleibende-arbeit">Softwarestand und verbleibende Arbeit</h2>
@@ -242,7 +249,7 @@ Softwaretest bestätigt keine gedruckte oder getragene Rüstung.</p>
 <p>Außer den Körpermaßen fehlen weiterhin ein tatsächlich vorliegendes und
 angepasstes Gesamt-Detailmodellset, gemessene Kaufteil-/Lastdaten, reale
 Pass-/Funktionsversuche sowie die Abstimmung mit der konkreten Veranstaltung.
-Diese externen Arbeitsschritte bleiben in der <a href="../../../Documentation/TODO.md">Projektliste</a>
+Diese externen Arbeitsschritte bleiben in der <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/TODO.md">Projektliste</a>
 sichtbar; digitale Vorlagen werden nicht als physische Fertigstellung gezählt.</p>
 <h2 id="zusaetzliche-einbaumodelle-und-schaltblaetter">Zusätzliche Einbaumodelle und Schaltblätter</h2>
 <p><code>Hardware/</code> enthält sechs parametrische Einbaumodelle und die elektrischen
@@ -250,8 +257,9 @@ Referenzentwürfe als portablen Quellenbaukasten. <code>--hardware</code> übern
 eigene geometrische JSON-Konfiguration; Kaufteilmaße werden nicht mit dem
 Körper skaliert. Der separate Export mit <code>tools/suit_hardware.py --render-stl</code>
 kompiliert Einzelteile und protokolliert ihre STL-Kantenprüfung.
-<a href="../../../Documentation/Guides/Mjolnir-CAD-Schaltplaene.md">Dateien, Bearbeitung und Befehle</a>.</p>
+<a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Mjolnir-CAD-Schaltplaene.md">Dateien, Bearbeitung und Befehle</a>.</p>
 
+<footer class="byline"><span itemprop="author" itemscope itemtype="https://schema.org/Organization"><a itemprop="url" href="https://github.com/Huskynarr/HaloCosplay"><span itemprop="name">HaloCosplay-Projekt</span></a></span> · Webfassung vom <time itemprop="dateModified" datetime="2026-12-14">14.12.2026</time> · <a href="https://github.com/Huskynarr/HaloCosplay/commits/main/Documentation/Guides/Mjolnir-Baupaket.md">Änderungsverlauf</a></footer>
 </article>
 <footer class="article-end"><a href="#doc">Zum Seitenanfang</a><a href="../">Alle Anleitungen</a></footer>
 </main>

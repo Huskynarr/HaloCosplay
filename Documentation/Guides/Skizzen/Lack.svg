@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" role="img" aria-labelledby="name description">
+<title id="name">Lackschaden an einer Kante</title><desc id="description">Links löst sich der Farbfilm vom Untergrund. Rechts ist nur der Decklack an einer Kontaktstelle abgerieben.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#146884"/></marker></defs>
+<style>
+text{font:23px sans-serif;fill:#162f3c}.title{font:bold 28px sans-serif}.part,.ghost,.shell,.band,.join,.warn,.measure,.line{stroke:#243c47;stroke-width:3;stroke-linejoin:round;fill:none}
+.part{fill:#c5d3a6}.shell{fill:#c1dfeb}.ghost{stroke:#566e79;stroke-dasharray:8 7}.band{stroke:#aa531b;stroke-width:12}.join{stroke:#185f82;stroke-width:10}.warn{stroke:#b8461a;stroke-width:5}.measure{stroke:#146884;marker-start:url(#arrow);marker-end:url(#arrow)}
+</style>
+<rect width="800" height="440" rx="14" fill="#f3f6f7"/>
+<text class="title" x="30" y="46">Lackschaden an einer Kante</text><path d="M30 66H770" stroke="#adbdc5" stroke-width="2"/>
+
+<text x="57" y="118">Film hebt sich ab</text><text x="445" y="118">Kontaktstelle wird blank</text>
+<path class="part" d="M53 230H350V282H53ZM449 230H749V282H449Z"/>
+<path class="shell" d="M53 205H168L222 178L327 170L338 189L235 198L174 230H53ZM449 205H749V230H449Z"/>
+<path class="band" d="M54 199H164L218 172L329 164M449 199H549M633 199H749"/>
+<path class="warn" d="M570 142L589 176L612 142"/>
+<path class="line" d="M272 216V308H72M590 209V307H475"/>
+<text x="46" y="345">Haftung und Grundierung</text><text x="46" y="375">am Reststück prüfen.</text>
+<text x="444" y="345">Gegenkante suchen und</text><text x="444" y="375">den Abstand vergrößern.</text>
+</svg>

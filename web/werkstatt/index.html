@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosplay-Schnittmuster und Materialrechner | Halo Cosplay</title>
+<meta name="description" content="Drucke A4-Schnittmuster für Unterarm, Oberarm, Schienbein und Oberschenkel. Berechne EVA, Filament, Gurtband und Platz im Helm. Halte Passproben fest.">
+<link rel="canonical" href="https://huskynarr.is-a.dev/HaloCosplay/web/werkstatt/">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="workshop.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Zur Werkstatt</a>
+<header class="mast"><div class="mast-inner">
+<a class="brand" href="../"><img width="38" height="38" src="../favicon.svg" alt="">HALO <span>COSPLAY</span></a>
+<nav aria-label="Handbuch"><a href="../anleitungen/">Anleitungen</a><a href="../configurator/">Profil &amp; Maße</a><a href="../budget/">Budget</a></nav>
+</div></header>
+<main id="main">
+<h1>Werkstatt für deine Rüstung</h1>
+<p>Vom Papiermuster bis zur letzten Anprobe. Alle Zahlen sind Beispiele. Trage deine eigenen Maße ein. Sie bleiben im geöffneten Tab. Mit „Projekt sichern“ kannst du sie als Datei mitnehmen.</p>
+<noscript>Die Rechner benötigen JavaScript. Du kannst direkt mit der <a href="../../Documentation/Guides/Unterarm-Passprobe.pdf">A4-Messvorlage</a> und der <a href="../anleitungen/unterarmschale/">Anleitung für Papierringe</a> arbeiten.</noscript>
+<div id="tools" hidden>
+<nav id="tabs" aria-label="Werkzeuge">
+<a href="#schnitt">Schnittmuster</a><a href="#material">Material</a><a href="#helm">Helm</a><a href="#gurte">Gurtband</a><a href="#protokoll">Lack &amp; Fortschritt</a>
+</nav>
+<section id="schnitt">
+<div class="columns"><div>
+<h2>Schnittmuster für Arme und Beine</h2>
+<p>Lege <a href="../../Documentation/Guides/Unterarm-Passprobe.pdf">Papierstreifen</a> über die spätere Kleidung. Verlängere sie bei Bedarf. Miss jeden Ring ohne doppelte Überlappung und die Abstände der Ringmitten parallel zum Arm oder Bein.</p>
+<label for="piece">Körperteil</label>
+<select id="piece"><option value="forearm">Unterarm</option><option value="arm">Oberarm</option><option value="calf">Schienbein</option><option value="thigh">Oberschenkel</option></select>
+<form id="paper">
+<fieldset data-piece="forearm"><legend>Unterarm mit Handschuh</legend>
+<label>Ring A hinter der Stulpe (mm)<input name="a" value="185" required></label>
+<label>Ring B vor der Armbeuge (mm)<input name="b" value="275" required></label>
+<label>Abstand A–B (mm)<input name="height" value="190" required></label>
+<p>Drehe die Handfläche nach oben und greife zur anderen Schulter. Markiere, wo die Stulpe die Schale verschiebt.</p>
+</fieldset>
+<fieldset data-piece="arm" hidden disabled><legend>Oberarm mit Schulterplatte</legend>
+<label>Ring A über dem Ellenbogen (mm)<input name="armA" value="265" required></label>
+<label>Ring B unter der Schulter (mm)<input name="armB" value="320" required></label>
+<label>Abstand A–B (mm)<input name="armHeight" value="175" required></label>
+<p>Miss noch einmal mit angespanntem Oberarm. Greife mit aufgelegter Schulterplatte nach vorn. Markiere die Berührung an der oberen Innenkante.</p>
+</fieldset>
+<fieldset data-piece="calf" hidden disabled><legend>Schienbein mit Schuh und Kniekappe</legend>
+<label>Ring A über dem Schuh (mm)<input name="calfA" value="245" required></label>
+<label>Ring B um die stärkste Wade (mm)<input name="calfB" value="385" required></label>
+<label>Ring C unter der Kniekehle (mm)<input name="calfC" value="335" required></label>
+<label>Abstand A–B (mm)<input name="calfLower" value="210" required></label>
+<label>Abstand B–C (mm)<input name="calfUpper" value="105" required></label>
+<p>Positioniere B an der Wade, auch wenn der Ring deutlich oberhalb der Mitte sitzt. Hebe im Sitzen die Fußspitze und beuge das Knie. Prüfe Schuhzunge und Kniekehle getrennt.</p>
+</fieldset>
+<fieldset data-piece="thigh" hidden disabled><legend>Oberschenkel mit Hüftplatte</legend>
+<label>Ring A über der Kniekappe (mm)<input name="thighA" value="410" required></label>
+<label>Ring B unter der Hüftbeuge (mm)<input name="thighB" value="565" required></label>
+<label>Abstand A–B (mm)<input name="thighHeight" value="325" required></label>
+<p>Vergleiche die Ringe im Stehen und Sitzen. Markiere die Hüftbeuge vorne und die Sitzkante hinten. Korrigiere beide Kanten einzeln.</p>
+</fieldset>
+<button class="accent">Muster berechnen</button>
+<output></output>
+</form>
+<div class="actions" id="print-actions"><button type="button" id="print">A4 drucken / PDF</button><div class="actions" id="downloads"></div></div>
+<p>Drucke in A4 hoch bei 100 % ohne Seitenanpassung. Vergleiche die Kontrolllinie auf jedem Blatt mit einem Lineal. Bei Abweichung die Druckeinstellungen korrigieren.</p>
+</div>
+<figure><div id="preview"></div><figcaption>Eine Bahn je Abschnitt zum Abpausen. Die Bildschirmgröße ist kein Maßstab.</figcaption></figure>
+</div>
+<h3>Vom Ausdruck zur beweglichen Schale</h3>
+<ol><li>Pause jede Bahn so oft ab wie auf ihrem Blatt angegeben. Markiere A und B sowie alle Zwischenlinien. A liegt immer näher an Hand oder Fuß. Die gestrichelte Mittellinie bleibt ungeschnitten.</li>
+<li>Forme aus jedem Abschnitt eine offene Schale. Verbinde die Längskanten auf Stoß mit Krepp und lass die letzte Naht offen. Setze die Abschnitte an gleichen Buchstaben zusammen, etwa B an B. A1 ist eine zusätzliche Teilung für den Druck.</li>
+<li>Probiere die Bewegung aus dem Messformular. Markiere Falten und Druckstellen. Nimm das Muster ab, korrigiere die betroffene Kante und probiere es erneut.</li>
+<li>Die Ringe sind rechnerisch kreisrund. Passe die Form an deinen Körper an. Die Bahn enthält weder Klebelasche noch Zuschlag für die Materialstärke. Teste die Innenweite an einem Streifen aus deinem <a href="../anleitungen/eva-foam/">EVA-Foam</a>.</li></ol>
+</section>
+<section id="material" hidden>
+<h2>Was muss ich nachkaufen?</h2>
+<div class="columns">
+<form id="plates">
+<h3>EVA-Platten für gleiche Teile</h3>
+<p>Miss das umschließende Rechteck eines Schnittteils samt Schnittabstand. Verwende pro Rechnung eine Materialstärke. Das Raster erlaubt eine Drehung um 90°.</p>
+<label>Nutzbare Plattenbreite (mm)<input name="width" value="500" required></label>
+<label>Nutzbare Plattenlänge (mm)<input name="length" value="1000" required></label>
+<label>Zuschnittbreite (mm)<input name="pw" value="180" required></label>
+<label>Zuschnittlänge (mm)<input name="pl" value="240" required></label>
+<label>Anzahl gleicher Teile<input name="count" value="10" required></label>
+<label>Ganze Platten auf Lager<input name="stock" value="0" required></label>
+<button class="accent">Platten berechnen</button><output></output>
+<p>Ein verschachteltes Schnittbild kann Platz sparen. Bei strukturierter Oberfläche die Drehrichtung am Material prüfen.</p>
+</form>
+<form id="rolls">
+<h3>Filament nach Slicer-Ausgabe</h3>
+<p>Pro Material und Farbe einzeln rechnen. Stützen und Anfahrstreifen nur ergänzen, wenn sie in der Slicer-Summe fehlen.</p>
+<label>Geplante Drucke (g)<input name="weight" value="1150" required></label>
+<label>Proben und Ersatzdrucke (g)<input name="samples" value="250" required></label>
+<label>Nutzbarer Restbestand (g)<input name="stock" value="300" required></label>
+<label>Filament je Rolle (g)<input name="unit" value="1000" required></label>
+<button class="accent">Rollen berechnen</button><output></output>
+<p>Trage die ganzen Packungen mit dem Angebotspreis im <a href="../budget/">Budgetplaner</a> ein. Weitere <a href="../anleitungen/kosten/">Rechenbeispiele</a>.</p>
+</form>
+</div></section>
+<section id="helm" hidden>
+<h2>Platz für Kopf, Brille und Polster</h2>
+<p>Miss mit der späteren Haube und Brille. Vergleiche die Innenmaße an derselben Stelle bei eingesetztem Visier. Trage nur Polster ein, die beim Messen des Innenraums noch fehlten.</p>
+<form id="clearance">
+<div class="columns">
+<fieldset><legend>Breite in mm</legend>
+<label>Innenbreite der Schale<input name="width" value="190" required></label>
+<label>Kopf mit Brillenbügeln<input name="head" value="168" required></label>
+<label>Polster links<input name="left" value="8" required></label>
+<label>Polster rechts<input name="right" value="8" required></label>
+</fieldset>
+<fieldset><legend>Tiefe in mm</legend>
+<label>Innenraum bis zum Visier<input name="depth" value="235" required></label>
+<label>Hinterkopf bis vorderster Punkt<input name="face" value="220" required></label>
+<label>Polster hinten<input name="back" value="10" required></label>
+<label>Einbauten vorn<input name="front" value="8" required></label>
+</fieldset></div>
+<button class="accent">Abstände vergleichen</button><output></output>
+</form>
+<p>Die Rechnung zeigt den gesamten Rest pro Richtung. Prüfe zusätzlich Einstieg, Augenhöhe, Sicht nach unten und Absetzen an einer <a href="../anleitungen/helm/">Pappschablone</a>. Die Kontur der Öffnung und den Weg beim Anziehen erfasst die Rechnung nicht.</p>
+</section>
+<section id="gurte" hidden>
+<h2>Gurtband für eine Aufhängung</h2>
+<p>Markiere am Rohbau Anfang und Ende des Bandes. Probiere den längsten benötigten Weg im Sitzen und beim Greifen mit einem Probeband. Miss zwischen den beiden Befestigungspunkten. Verwende für links und rechts getrennte Rechnungen, wenn sich die Maße unterscheiden.</p>
+<form id="straps">
+<label>Längster Weg je Band (mm)<input name="way" value="325" required></label>
+<label>Umschlag je Ende (mm)<input name="fold" value="35" required></label>
+<label>Verstellreserve je Band (mm)<input name="extra" value="50" required></label>
+<label>Anzahl gleicher Bänder<input name="count" value="2" required></label>
+<label>Zusammenhängender Vorrat (mm)<input name="stock" value="500" required></label>
+<button class="accent">Schnittlängen berechnen</button><output></output>
+</form>
+<p>Teste Umschlag und Versteller mit deiner Schnalle am Reststück. Sichere freie Enden. <a href="../anleitungen/befestigung/">Schulter und Oberarm getrennt aufhängen</a>.</p>
+</section>
+<section id="protokoll" hidden>
+<h2>Bauteile und Lackproben</h2>
+<p>Lege je Seite und Revision einen Eintrag an. Beschreibe bei Lackproben den Untergrund, jede Schicht, die Wartezeit laut Produkt und das Ergebnis beim Biegen. Der Status gehört zu deiner eigenen Probe.</p>
+<form id="record">
+<label>Teil, Seite und Revision<input name="part" required maxlength="90" placeholder="Unterarm links, R2"></label>
+<label>Datum der Probe<input type="date" name="date" required></label>
+<label>Stand<select name="status"><option>Muster geplant</option><option>Rohbau gefertigt</option><option>Passprobe erfolgt</option><option>Lackprobe erfolgt</option><option>Nacharbeit nötig</option><option>Am Kostüm geprüft</option></select></label>
+<label>Material und Schichtfolge<textarea name="layers" rows="3" maxlength="1600" placeholder="EVA-Rest, Grundierung, Farbe, Klarlack"></textarea></label>
+<label>Gewicht dieses Teils in g, optional<input name="grams" type="number" min="0" max="999999" step="0.1" placeholder="Noch nicht gewogen"></label>
+<label>Ausgaben in Euro, optional<input name="paid" type="number" min="0" max="999999" step="0.01" placeholder="Betrag vom Beleg"></label>
+<label>Foto- und Belegnamen, optional<input name="evidence" maxlength="240" placeholder="R2-Seite.jpg, Rechnung-03.pdf"></label>
+<p>Notiere die Namen ohne private Pfade. Fotos und Belege bleiben separat bei dir. Bei einer neuen Revision nur neue Ausgaben eintragen.</p>
+<label>Beobachtung und nächster Schritt<textarea name="notes" rows="3" maxlength="1600" required placeholder="An der Biegekante entstehen weiße Linien. Nächste Probe nur mit Grundierung biegen."></textarea></label>
+<button class="accent">Eintrag hinzufügen</button>
+</form>
+<p id="progress" role="status"></p><ol id="entries"></ol>
+<p><a href="../anleitungen/lackierung/">Lackaufbau überprüfen</a> · <a href="../anleitungen/checkliste/">Ganze Rüstung anprobieren</a></p>
+</section>
+<footer><div class="actions"><button id="save" type="button">Projekt sichern</button><label class="load">Projekt laden (JSON)<input type="file" id="load" accept="application/json,.json"></label></div>
+<p id="message" role="status"></p>
+<p>Gesichert werden die Rechenwerte und hinzugefügte Einträge als lokale JSON-Datei. Beim Laden wird der aktuelle Stand ersetzt. Die Datei enthält deine Maße.</p></footer>
+</div>
+</main>
+</body></html>

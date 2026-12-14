@@ -14,7 +14,13 @@
 <meta property="og:title" content="Ein HUD im Halo-Helm planen und prüfen">
 <meta property="og:description" content="Was leistet der Anzeigecode für das SSD1309? Vergleiche Lichtdetail und ablesbares HUD und prüfe mit einer Kartonschablone den Platz hinter dem Visier.">
 <meta property="og:url" content="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/hud/">
-<meta property="og:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/og-image.svg">
+<meta property="og:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/hud/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ein HUD im Halo-Helm planen und prüfen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="HaloCosplay-Projekt">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" href="../../favicon.svg">
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="../../theme.css">
@@ -27,9 +33,10 @@
 <nav aria-label="Handbuch"><a href="../../anleitungen/">Anleitungen</a><a href="../../configurator/">Profil &amp; Maße</a><a href="../../budget/">Budget</a></nav>
 </div></header>
 <main>
-<nav id="breadcrumb" aria-label="Leseansicht"><a href="../#licht-ton-und-anzeige">Licht, Ton und Anzeige</a><a href="../../#Documentation/Guides/Elektronik-HUD.md">Im Handbuch öffnen</a></nav>
-<article id="doc" tabindex="-1">
-<h1 id="elektronik-hud-inbetriebnahme">Ein HUD im Halo-Helm planen und prüfen</h1>
+<nav id="breadcrumb" aria-label="Brotkrumennavigation"><ol itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../"><span itemprop="name">Anleitungen</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../technik-planen/"><span itemprop="name">Lüfter, Licht und Elektronik für Halo-Cosplay</span></a><meta itemprop="position" content="2"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">Ein HUD im Halo-Helm planen und prüfen</span><meta itemprop="position" content="3"></li></ol><a href="../../#Documentation/Guides/Elektronik-HUD.md">Im Handbuch öffnen</a></nav>
+<article id="doc" tabindex="-1" itemscope itemtype="https://schema.org/Article">
+<meta itemprop="description" content="Was leistet der Anzeigecode für das SSD1309? Vergleiche Lichtdetail und ablesbares HUD und prüfe mit einer Kartonschablone den Platz hinter dem Visier."><link itemprop="mainEntityOfPage" href="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/hud/"><link itemprop="image" href="https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/hud/vorschau.png">
+<h1 itemprop="headline" id="elektronik-hud-inbetriebnahme">Ein HUD im Halo-Helm planen und prüfen</h1>
 <details class="contents"><summary>In dieser Anleitung</summary><ul><li><a href="#hardwarepfad">Hardwarepfad</a></li>
 <li><a href="#vorhandene-software-und-grenzen">Vorhandene Software und Grenzen</a></li>
 <li><a href="#versorgung-und-montage">Versorgung und Montage</a></li>
@@ -38,8 +45,8 @@
 <p>Der vorhandene Python-Code ist eine Anzeige-Demonstration für SSD1309 mit
 128 x 64 Bildpunkten. Eine funktionierende Displayansteuerung und eine im Helm
 lesbare optische Anzeige sind getrennte Arbeitsschritte. Grundlage sind
-<a href="../../../Documentation/Guides/Elektronik-AR-Display.md">Displaywahl und Optik</a> sowie
-<a href="../../../Documentation/Guides/Mjolnir-Helmintegration.md">Einbauorte im Helm</a>.</p>
+<a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Elektronik-AR-Display.md">Displaywahl und Optik</a> sowie
+<a href="../helmtechnik-einbau/">Einbauorte im Helm</a>.</p>
 <h2 id="hardwarepfad">Hardwarepfad</h2>
 <ol>
 <li>Ein gewähltes SSD1309-Modul auf der Werkbank mit der Herstellerdemo prüfen.</li>
@@ -104,7 +111,7 @@ Busfunktion, Stromaufnahme und Optik sind dabei nicht beteiligt.</p>
 <p>Für die Grundausstattung ist kein Akku im Helm vorgesehen. Die Versorgung
 kommt über einen geschützten, lösbaren Helm-Kabelstrang aus dem getragenen
 Elektroniksystem. Akku- und Wandlerwahl richten sich nach dem gemessenen
-<a href="../../../Documentation/Guides/Elektronik-Strombudget.md">Strombudget</a>. Akkus oder Powerbank-Ausgänge werden
+<a href="../akkulaufzeit/">Strombudget</a>. Akkus oder Powerbank-Ausgänge werden
 nicht direkt parallel verbunden. Eine gewünschte Umschaltung zwischen
 Versorgungen braucht dafür ausgelegte Hardware.</p>
 <p>Display und möglicher lokaler Kamerarechner teilen sich nicht automatisch eine
@@ -113,7 +120,7 @@ Showeffekte verfügbar; die konkrete Verteilung beschreibt
 <a href="../elektronik/">Mjolnir-Elektronik</a>.</p>
 <p>Die Platine sitzt in einer lösbaren trockenen Kassette. Die Halterung des
 Anzeigemoduls wird nach der optischen Passprobe festgelegt. Die generische
-<a href="../../../Design/Components/README.md">Visierhalter-Probe</a> liefert keine
+<a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Design/Components/README.md">Visierhalter-Probe</a> liefert keine
 Near-Eye-Optik und keinen Nachweis für das Anbringen von Displayglas am Auge.</p>
 <h2 id="nachweise-vor-geschlossenem-helm">Nachweise vor geschlossenem Helm</h2>
 <ul>
@@ -176,11 +183,12 @@ Bildquelle. Halte die benötigte Signalrichtung, Versorgung und jeden
 Adapter fest. Die hier beschriebene I2C-Ansteuerung des SSD1309 liefert
 kein Videosignal für eine Displaybrille. Plane für eine andere Anzeige
 auch die passende Software und einen eigenen Funktionstest ein.</p>
-<p>Weitere <a href="../../../Documentation/Guides/Elektronik-AR-Display.md">Optikvarianten und stationäre Versuche</a>
+<p>Weitere <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Documentation/Guides/Elektronik-AR-Display.md">Optikvarianten und stationäre Versuche</a>
 sowie die <a href="../helminnenraum/">Montage im Helm</a> sind getrennt
 beschrieben. Für einen Auftritt ohne Anzeige kannst du den gesamten
 Schritt weglassen.</p>
 
+<footer class="byline"><span itemprop="author" itemscope itemtype="https://schema.org/Organization"><a itemprop="url" href="https://github.com/Huskynarr/HaloCosplay"><span itemprop="name">HaloCosplay-Projekt</span></a></span> · Webfassung vom <time itemprop="dateModified" datetime="2026-12-14">14.12.2026</time> · <a href="https://github.com/Huskynarr/HaloCosplay/commits/main/Documentation/Guides/Elektronik-HUD.md">Änderungsverlauf</a></footer>
 </article>
 <footer class="article-end"><a href="#doc">Zum Seitenanfang</a><a href="../">Alle Anleitungen</a></footer>
 </main>

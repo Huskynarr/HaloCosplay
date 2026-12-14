@@ -194,3 +194,9 @@ td:first-child{min-width:3rem}
   h1,h2,h3{break-after:avoid}
   tr,li{break-inside:avoid}
 }
+#breadcrumb ol{margin:0;padding:0;display:flex;flex-wrap:wrap;list-style:none;align-items:center;font-size:.96rem}
+#breadcrumb li{display:flex;align-items:center}
+#breadcrumb li+li::before{content:"›";margin-inline:.55rem;color:var(--dim)}
+#doc .byline{border-top:1px solid var(--line);margin-top:2rem;padding-block:1rem;font-size:1rem;color:var(--dim)}
+#doc .route-list p{margin:0;color:var(--dim);font-size:1rem}
+#doc .route-list li{margin-block:1rem}
