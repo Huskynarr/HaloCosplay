@@ -180,13 +180,46 @@ async function downloadJSON(page, button) {
 
     await page.goto(base + '/web/products/');
     await page.locator('.card').first().waitFor();
-    assert.equal(await page.locator('.card').count(), 52);
+    assert.equal(await page.locator('.card').count(), 54);
+    const starter = page.locator('#starter-items');
+    assert.equal(await starter.locator('input:checked').count(), 2);
+    assert.equal(await starter.locator('a[rel~=sponsored]').count(), 4);
+    await starter.locator('input:checked').first().uncheck();
+    await starter.locator('input:checked').first().uncheck();
+    assert.equal(await page.locator('#starter-export').isDisabled(), true);
+    await starter.locator('[value="fan"]').check();
+    await starter.locator('[value="fan-guard"]').check();
+    await page.locator('#starter-add').click();
+    assert.equal(await page.locator('[data-qty="fan"]').inputValue(), '1');
+    assert.equal(await page.locator('#selected .selected-item').count(), 2);
+    await page.locator('[data-qty="fan"]').fill('2');
+    await page.locator('#starter-add').click();
+    assert.equal(await page.locator('[data-qty="fan"]').inputValue(), '2');
+    await page.locator('#lichtplanung summary').click();
+    assert.equal(await page.locator('#component-list li').count(), 6);
+    assert.equal(await page.locator('#component-list [rel~=sponsored]').count(), 0);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+    await page.locator('#lichtplanung summary').click();
+    await page.locator('[data-add="ldd"]').click();
+    assert.equal(await page.locator('.source-group').count(), 2);
+    await starter.locator('[value="test-light"]').check();
+    await starter.locator('[value="fan-guard"]').uncheck();
+    const [starterFile] = await Promise.all([page.waitForEvent('download'), page.locator('#starter-export').click()]);
+    const contents = await fs.readFile(await starterFile.path(), 'utf8');
+    assert.match(contents, /"test-light"/);
+    assert.match(contents, /"fan";"Noctua NF-A4x10 5V PWM";"1"/);
+    assert.doesNotMatch(contents, /"fan-guard"|"ldd"|DigiKey/);
+    assert.equal(await page.locator('[data-qty="fan"]').inputValue(), '2');
+    assert.match(await page.locator('#selected').innerText(), /1866-3109-ND/);
+    const [orderFile] = await Promise.all([page.waitForEvent('download'), page.locator('#export-csv').click()]);
+    assert.match(await fs.readFile(await orderFile.path(), 'utf8'), /DigiKey · nur prüfen/);
+    await page.locator('#clear').click();
     await page.locator('#category').selectOption('fog');
     assert.equal(await page.locator('.card').count(), 7);
     await page.locator('#search').fill('PMI');
     assert.equal(await page.locator('.card').count(), 6);
     await page.locator('#reset').click();
-    await page.locator('#search').fill('Noctua');
+    await page.locator('#search').fill('Noctua NF-A4x10');
     assert.equal(await page.locator('.card').count(), 1);
     assert.match(await page.locator('.links a').last().getAttribute('rel'), /sponsored/);
     await page.locator('[data-add="fan"]').click();
@@ -206,11 +239,13 @@ async function downloadJSON(page, button) {
     await page.screenshot({path:path.join(output, 'products-desktop.png'), fullPage:true});
     await page.goto(base + '/web/products/?guide=Documentation%2FGuides%2FMjolnir-Nebeltechnik.md');
     assert.equal(await page.locator('.card').count(), 6);
+    assert.ok(await page.locator('.card').first().evaluate(card => card.getBoundingClientRect().top < innerHeight),
+      'A link from a guide lands at its products, below the electronics starter');
     assert.equal(await page.locator('.selected-item').count(), 0, 'Catalog does not silently persist selection');
     await page.locator('#search').fill('does-not-exist');
     assert.equal(await page.locator('#empty').isVisible(), true);
     await page.locator('#reset').click();
-    assert.equal(await page.locator('.card').count(), 52);
+    assert.equal(await page.locator('.card').count(), 54);
 
     // Main page: styles, fonts, markdown parser and sanitizer are served locally.
     const external = [];

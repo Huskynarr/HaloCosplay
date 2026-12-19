@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0B1118">
   <meta name="color-scheme" content="dark">
   <title>Material, Werkzeug und Elektronik | Halo Cosplay</title>
-  <meta name="description" content="Produktkatalog für den Halo-MJOLNIR-Cosplay-Bau: Elektronik, Material und Werkzeug mit Kompatibilitätshinweisen und Einkaufslinks.">
+  <meta name="description" content="Einkaufsliste für Halo-Cosplay mit USB-Helmlüftung und Lichtprobe. Fehlende Teile auswählen, nach Anbieter bündeln und als CSV herunterladen.">
   <link rel="canonical" href="https://huskynarr.is-a.dev/HaloCosplay/web/products/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../fonts/fonts.css">
@@ -22,10 +22,51 @@
   <a class="skip" href="#catalog">Zum Produktkatalog</a>
   <header><div class="mast"><div class="mast-inner"><a class="brand" href="../" aria-label="Halo Cosplay – Startseite"><img src="../favicon.svg" width="38" height="38" alt="">HALO <span>COSPLAY</span></a><nav aria-label="Projekt"><a href="../">Handbuch</a><a href="../configurator/">Profil &amp; Maße</a><a href="../budget/">Budget</a><a aria-current="page" href="../products/">Katalog</a></nav><a class="parts-link" href="../#ruestungsteile"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></svg>Rüstungsteile</a></div></div></header>
   <main id="catalog">
-    <div class="page-title"><div><h1>Produktkatalog</h1><p class="intro">Vergleiche Bauteile für Rüstung, Helm, Licht und Nebel. Lege passende Produkte in deine Merkliste.</p></div><div class="data-date"><strong id="total"></strong> Produkte und Spezifikationen<br><small id="catalog-date"></small></div></div>
-    <div class="notice"><p>Kandidaten sind nicht als Gesamtsystem erprobt. Alternativen nicht automatisch gemeinsam bestellen. Preise und Verfügbarkeit im Shop prüfen; es liegen keine aktuellen Preisangebote vor.</p><p id="disclosure">Werbung / Affiliate: Amazon-Suchlinks enthalten die Partnerkennung huskynarr-21. Herstellerlinks enthalten keine Partnerkennung.</p></div>
-    <noscript><p>Der interaktive Katalog benötigt JavaScript. Die <a href="../../Materials/Einkaufsliste-Links.md">vollstaendige Einkaufsliste als Markdown</a> bleibt verfuegbar.</p></noscript>
-    <section class="filters" aria-label="Produkte filtern">
+    <div class="page-title"><div><h1>Produktkatalog</h1><p class="intro">Merke benötigte Teile vor. Die Liste bündelt sie nach Bezugsquelle und markiert offene Positionen. <a href="#filters">Alle Produkte durchsuchen</a></p></div><div class="data-date"><strong id="total"></strong> Produkte und Spezifikationen<br><small id="catalog-date"></small></div></div>
+    <div class="notice"><p>Kandidaten sind nicht als Gesamtsystem erprobt. Alternativen nicht automatisch gemeinsam bestellen. Prüfe Preise und Verfügbarkeit im Shop.</p><p id="disclosure">Als Amazon-Partner verdient der Betreiber an qualifizierten Verkäufen.</p></div>
+    <noscript><p>Der interaktive Katalog benötigt JavaScript. Die <a href="../../Materials/Einkaufsliste-Links.md">vollständige Einkaufsliste als Markdown</a> bleibt verfügbar.</p></noscript>
+    <section id="elektronik" aria-labelledby="sample-title">
+      <div class="starter-head">
+        <h2 id="sample-title">Helmlüftung und Licht ohne Löten testen</h2>
+        <p>Wähle nur aus, was dir für die Tischprobe fehlt. Die vier Affiliate-Suchen führen zu Amazon.de. Prüfe vor dem Kauf Verkäufer, Versand und die genaue Variante.</p>
+      </div>
+      <fieldset class="starter">
+        <legend>Was fehlt dir noch?</legend>
+        <div id="starter-items"></div>
+      </fieldset>
+      <div class="starter-footer">
+        <div><strong id="starter-count" role="status"></strong>
+          <p>Die Startliste enthält nur die oben markierten Teile. Deine übrige Merkliste bleibt erhalten.</p>
+        </div>
+        <div class="starter-actions">
+          <button type="button" class="accent" id="starter-export" disabled>Startliste als CSV</button>
+          <button type="button" id="starter-add" disabled>Zur Merkliste ergänzen</button>
+        </div>
+      </div>
+      <p role="status" id="sample-result"></p>
+      <details>
+        <summary>So prüfst du Luftweg und Licht am Modell</summary>
+        <ol>
+          <li>Fixiere den geschützten Lüfter am Kartonmodell. Halte die Rotorfläche frei und richte den Luftstrom entlang der Visierinnenseite. Vergleiche zwei Positionen mit demselben Lüfter.</li>
+          <li>Nutze den beiliegenden USB-A-Adapter an einer passenden 5-V-Quelle. Teste unter Aufsicht, ob die Quelle bei kleiner Last eingeschaltet bleibt.</li>
+          <li>Halte eine Taschenlampe hinter ein Diffusormuster an der Brustplatte. Vergrößere den Abstand, bis der Lichtpunkt gleichmäßig wirkt. Für diese Probe brauchst du keinen Controller.</li>
+        </ol>
+      </details>
+      <details id="lichtplanung">
+        <summary>Späterer Ausbau mit DigiKey · Effektlicht erst prüfen</summary>
+        <p><strong>Vor dem Einkauf klären</strong> – Beim LDD-350L bedeutet ein offener DIM-Eingang EIN. Fällt die 5-V-Steuerung aus, kann die Beleuchtung ungewollt aufleuchten. Abschaltung, Temperaturüberwachung und Kabelauslegung sind offen. Den Entwurf am Körper nicht bestromen.</p>
+        <p>Diese Mengen gelten für beide Lichtpaare zusammen. Die Artikelnummern dienen dem Abgleich und werden nicht automatisch vorgemerkt.</p>
+        <ul id="component-list"></ul>
+        <p>Zusätzlich offen sind unter anderem Sicherungen, Schalter, Kühlung, LED-Module und Steckverbinder. Einzelne Angebote können unterschiedliche Versandwege haben.</p>
+        <div class="review-links">
+          <a href="../../Materials/DigiKey-Pruefliste.csv" download>DigiKey-Abgleich als CSV</a>
+          <a href="../../Materials/Elektronik-Pruefliste.csv" download>Gesamte Prüfliste als CSV</a>
+          <a href="https://github.com/Huskynarr/HaloCosplay/blob/main/Design/Electrical/README.md">Schaltplan und offene Prüfungen</a>
+          <a href="https://www.meanwell.com/Upload/PDF/LDD-L/LDD-L-SPEC.PDF">LDD-Datenblatt</a>
+        </div>
+      </details>
+    </section>
+    <section id="filters" class="filters" aria-label="Produkte filtern">
       <label class="search">Produkt oder Funktion<input id="search" type="search" placeholder="z. B. Nebel, RGB, Kamerakabel …"></label>
       <label>Baugruppe<select id="category"><option value="">Alle Baugruppen</option></select></label>
       <label>Auswahlstatus<select id="status"><option value="">Alle Auswahlstände</option><option value="candidate">Kandidat</option><option value="alternative">Option / Alternative</option><option value="specification">Produktspezifikation offen</option></select></label>
@@ -35,7 +76,7 @@
     <p id="context" hidden></p>
     <div class="workspace">
       <section aria-label="Produkte"><p id="count" role="status" aria-live="polite">Katalog wird geladen …</p><div id="cards" class="cards"></div><p id="empty" hidden>Keine passenden Einträge. Suchbegriff kürzen oder Filter zurücksetzen.</p></section>
-      <aside class="selection" aria-labelledby="selection-title"><h2 id="selection-title" tabindex="-1">Einkaufsmerkliste</h2><p id="selection-count" aria-live="polite">0 Positionen</p><div id="selected"></div><p class="hint">Mengen werden einzeln festgelegt. Die Auswahl bleibt in diesem Fenster; zum Aufbewahren JSON herunterladen. Kein automatischer Warenkorb und keine Speicherung im Browser.</p><div class="actions"><button id="export-json" class="accent" type="button" disabled>JSON herunterladen</button><button id="export-csv" type="button" disabled>CSV herunterladen</button><button id="import" type="button">Merkliste importieren</button><button id="clear" type="button" disabled>Auswahl leeren</button></div><input id="file" type="file" accept=".json,application/json" hidden><p id="message" role="status" aria-live="polite"></p><a href="../budget/">Angebotspreise im Budgetplaner erfassen ↗</a><p class="hint">Katalog-Merklisten haben unbekannte Preise. Sie sind kein Importformat des Budgetplaners.</p><a class="return-link" href="#catalog">Zurück zu den Filtern</a></aside>
+      <aside class="selection" aria-labelledby="selection-title"><h2 id="selection-title" tabindex="-1">Einkaufsmerkliste</h2><p id="selection-count" aria-live="polite">0 Positionen</p><div id="selected"></div><p class="hint">Mengen werden einzeln festgelegt. Die Auswahl bleibt in diesem Fenster; zum Aufbewahren JSON herunterladen. Kein automatischer Warenkorb und keine Speicherung im Browser.</p><div class="actions"><button id="export-json" class="accent" type="button" disabled>JSON herunterladen</button><button id="export-csv" type="button" disabled>CSV nach Bezugsquelle</button><button id="import" type="button">Merkliste importieren</button><button id="clear" type="button" disabled>Auswahl leeren</button></div><input id="file" type="file" accept=".json,application/json" hidden><p id="message" role="status" aria-live="polite"></p><a href="../budget/">Angebotspreise im Budgetplaner erfassen ↗</a><p class="hint">Katalog-Merklisten haben unbekannte Preise. Sie sind kein Importformat des Budgetplaners.</p><a class="return-link" href="#filters">Zurück zu den Filtern</a></aside>
     </div>
   </main>
   <a class="selection-shortcut" href="#selection-title" id="selection-jump">Zur Merkliste · 0</a>

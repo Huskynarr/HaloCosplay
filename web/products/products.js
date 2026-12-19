@@ -28,12 +28,32 @@
       (!options.source || p.links.some(l => options.source === 'direct' ? l.kind !== 'search' : l.kind === 'search')) &&
       terms.every(t => normalize([p.name, p.compatibility, p.category, data.categories.find(c => c.id === p.category)?.label || '', ...p.guides].join(' ')).includes(t)));
   }
+  // Match exact electrical parts first. A tagged search is never a verified offer.
+  function sourceFor(data, product) {
+    const group = data.electronics.groups.find(row => row.product === product.id);
+    if (group?.order_code) {
+      return {supplier:'DigiKey · nur prüfen', code:group.order_code, url:group.url, check:group.check};
+    }
+    const search = product.links.find(link => link.kind === 'search' &&
+      affiliate(link.url, data.affiliate.amazon_de_tag));
+    if (search) return {supplier:'Amazon.de · Affiliate-Suche', url:search.url, code:'', check:''};
+    return {supplier:'Bezugsquelle offen', url:'', code:'', check:group?.check || ''};
+  }
+  function groupedSelection(data, quantities) {
+    const groups = new Map();
+    for (const item of selection(data, quantities).items) {
+      const key = item.source.supplier;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(item);
+    }
+    return groups;
+  }
   function selection(data, quantities) {
     const items = [];
     for (const [id, qty] of Object.entries(quantities)) {
       const p = data.products.find(p => p.id === id);
       if (!p || !Number.isSafeInteger(qty) || qty < 1 || qty > 999) throw new Error('Unbekanntes Produkt oder Menge ausserhalb 1 bis 999.');
-      items.push({id, name: p.name, qty, price_eur: null, status: p.status, compatibility: p.compatibility, links: p.links});
+      items.push({id, name: p.name, qty, price_eur: null, status: p.status, compatibility: p.compatibility, links: p.links, source: sourceFor(data, p)});
     }
     return {schema_version: 1, kind: 'halo_product_selection', catalog_date: data.updated_on, currency: 'EUR', prices: 'unknown_not_quotes', items};
   }
@@ -49,9 +69,14 @@
   }
   function csv(list) {
     const cell = v => '"' + String(v ?? '').replace(/^[\s]*[=+@-]/, "'$&").replace(/"/g, '""') + '"';
-    const rows = [['ID', 'Produkt', 'Menge', 'Preis EUR (offen)', 'Status', 'Kompatibilitaet', 'Quellen']];
-    list.items.forEach(p => rows.push([p.id, p.name, p.qty, '', status[p.status], p.compatibility, p.links.map(l => l.url).join(' | ')]));
+    const rows = [['ID', 'Produkt', 'Menge', 'Preis EUR (offen)', 'Status', 'Kompatibilitaet', 'Quellen', 'Bezugsweg', 'Artikelnummer', 'Link', 'Prüfpunkt']];
+    const items = [...list.items].sort((a,b) => (a.source?.supplier || '').localeCompare(b.source?.supplier || '', 'de'));
+    for (const p of items) {
+      const sources = p.links.map(l => l.url + (l.affiliate ? ' (Affiliate)' : '')).join(' | ');
+      rows.push([p.id, p.name, p.qty, '', status[p.status], p.compatibility, sources,
+        p.source?.supplier, p.source?.code, p.source?.url, p.source?.check]);
+    }
     return '\uFEFF' + rows.map(row => row.map(cell).join(';')).join('\r\n') + '\r\n';
   }
-  return {status, normalize, escape, affiliate, linkHTML, filter, selection, importSelection, csv};
+  return {status, normalize, escape, affiliate, linkHTML, filter, selection, groupedSelection, importSelection, csv};
 });

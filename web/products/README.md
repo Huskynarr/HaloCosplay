@@ -61,3 +61,24 @@ Auswahlen.
   Verknuepfungen mit dem Bauhandbuch.
 - GitHub Pages veroeffentlicht weiterhin erst den Stand von `main` gemaess
   dem vorhandenen Deployment-Workflow. Ein Entwurfs-PR ist keine Live-Schaltung.
+
+## Elektronik und Startliste
+
+Unter `#elektronik` kannst du fehlende Teile fuer die Lueftungs- und Lichtprobe
+auswaehlen. Der CSV-Download enthaelt nur die markierten Positionen. Beim
+Ergaenzen der Merkliste bleiben andere Produkte und hoehere Mengen erhalten.
+Die Auswahl uebergibt keine Daten an Haendler. Ein gemeinsamer Suchanbieter
+garantiert weder einen gemeinsamen Verkaeufer noch ein einzelnes Paket.
+
+`electronics.starter` in `Materials/ProductCatalog.json` verweist auf
+Katalogprodukte mit gekennzeichneter Amazon.de-Suche. Fuer den spaeteren
+Leistungslichtaufbau erfasst `electronics.groups` jede Referenz aus
+`Design/Electrical/Netlist.json` genau einmal. Je drei Farbchips bilden
+einen RGB-Star. Die Artikelnummern in den sechs DigiKey-Zeilen dienen dem
+Abgleich. Offene Betriebszustaende und fehlende Bemessungen bleiben sichtbar.
+
+`python3 tools/suit_catalog.py` aktualisiert auch die beiden Pruefdateien
+`Materials/DigiKey-Pruefliste.csv` und `Materials/Elektronik-Pruefliste.csv`.
+Die erste enthaelt nur die identifizierten Haendlerpositionen. Die zweite
+enthaelt den gesamten Schaltplan einschliesslich der offenen Entscheidungen.
+Beide sind vom Download der persoenlichen Merkliste getrennt.

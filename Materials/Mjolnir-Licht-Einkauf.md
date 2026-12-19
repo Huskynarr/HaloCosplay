@@ -8,7 +8,20 @@ Stand: 2026-09-09. Beschaffungsplan fuer zwei Helmlampen und zwei beleuchtete
 Duesen. Die [Lichtauslegung](../Documentation/Guides/Mjolnir-Lichtmodule.md)
 ist massgeblich fuer Verschaltung und Messungen. Es wurde nichts bestellt.
 
-## Verifizierte Produktkandidaten
+## Vor der Bestellung
+
+**Das Leistungslicht ist noch nicht zum Einbau freigegeben.** Ein offener
+DIM-Eingang schaltet den LDD-350L ein. Wenn die 5-V-Steuerung ausfaellt,
+ist das Verhalten der noch versorgten LED-Seite ungeklaert.
+[Abschaltung und Testfaelle](../Design/Electrical/README.md) zuerst pruefen.
+
+Die [zentrale Pruefliste](Elektronik-Pruefliste.csv) fasst die beiden Paare
+aus dem Schaltplan zusammen. Zwoelf Farbchips sitzen auf vier RGB-Stars.
+Sechs Treiber bedienen je zwei gleichfarbige Chips. Die Liste loest unter
+anderem die Sammelposition LIGHT06 auf. Die Einzelteile deshalb nicht
+zusaetzlich zum Budget der Sammelposition rechnen.
+
+## Produktkandidaten
 
 | Komponente | Konkreter Kandidat und Quelle | Abrufstand und Auswahl |
 | --- | --- | --- |
@@ -17,7 +30,7 @@ ist massgeblich fuer Verschaltung und Messungen. Es wurde nichts bestellt.
 | RGBW-Alternative | [LEDSupply CREEXML-RGBW, Cree XM-L Color](https://www.ledsupply.com/leds/cree-xml-rgbw-star-led) | 25,49 USD, beim Abruf ausverkauft; Weisskanal und Revision separat auslegen |
 | Konstantstromtreiber | [MEAN WELL LDD-350L, Herstellerdatenblatt](https://www.meanwell.com/Upload/PDF/LDD-L/LDD-L-SPEC.PDF) | Sechs Stueck fuer zwei RGB-Paare in Reihenschaltung; genaue Bauform L, nicht ungeprueft LW/LS/1000L bestellen |
 | Optik fuer XP-E2-3-Up | [Carclo 10508/10509 im Modulzubehoer](https://www.ledsupply.com/leds/cree-xpe2-rgb-high-power-led) | 2,93 USD je aufgefuehrter Optik; 10509 als nicht verfuegbar angezeigt. Eine mittlere und breite Streuung zuerst vergleichen |
-| Trockener Effektluefter | [Noctua NF-A4x10 5V PWM](https://www.noctua.at/en/products/nf-a4x10-5v-pwm/specifications) | 40 x 40 x 10 mm, maximal 0,35 W und 0,07 A bei 5 V. Nur im separaten trockenen Luftkanal |
+| Trockener Effektluefter | [Noctua NF-A4x10 5V PWM](https://www.noctua.at/en/products/nf-a4x10-5v-pwm/specifications) | Mit Auflagen 40 x 40 x 12 mm, maximal 0,35 W und 0,07 A bei 5 V. Nur im separaten trockenen Luftkanal |
 
 USD-Werte sind Momentaufnahmen der Originalangebote, keine umgerechneten
 deutschen Endpreise. Steuern, Versand und Importkosten sind damit nicht

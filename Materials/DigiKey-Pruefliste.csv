@@ -1,0 +1,7 @@
+﻿DigiKey-Artikelnummer;Menge;Hersteller;Bauteil;Status;Prüfpunkt;Produktseite
+1568-15801-ND;1;SparkFun;DEV-15801 / STUSB4500;Nur prüfen;15-V-Profil und Fehlerverhalten der Quelle prüfen.;https://www.digikey.de/en/products/detail/sparkfun-electronics/15801/11630195
+1866-3109-ND;6;MEAN WELL;LDD-350L;Nur prüfen;Pinbauform. Abschaltung bei Verlust der Steuerung offen.;https://www.digikey.de/en/products/detail/mean-well-usa-inc/LDD-350L/7704754
+296-4708-1-ND;6;Texas Instruments;SN74AHCT1G125DBVR;Nur prüfen;Einzelpuffer, Gurtabschnitt. Abschaltverhalten offen.;https://www.digikey.de/en/products/detail/texas-instruments/SN74AHCT1G125DBVR/376028
+Z3115-ND;1;Omron / Aratas;G5LE-1A DC5;Nur prüfen;Schließer mit 5-V-Spule. Abfallzeit prüfen.;https://www.digikey.de/en/products/detail/aratas-formerly-omron-components/G5LE-1A-DC5/369007
+785-1000-1-ND;1;Alpha & Omega Semiconductor;AO3400A;Nur prüfen;SOT-23, Gurtabschnitt. Pinbelegung prüfen.;https://www.digikey.de/en/products/detail/alpha-omega-semiconductor-inc/AO3400A/1855772
+1N4007E-E3/54GICT-ND;1;Vishay;1N4007;Nur prüfen;Variante 1N4007E-E3/54 als Kandidat. Bauform und Freilauf prüfen.;https://www.digikey.de/en/products/detail/vishay-general-semiconductor-diodes-division/1N4007E-E3-54/3711751

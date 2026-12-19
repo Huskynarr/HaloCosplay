@@ -73,7 +73,22 @@ auch bei gedaempftem Licht. Lass eine dunkle oder verzerrende Scheibe weg.
 | Fertiges Visier oder vorgetoentes Muster | Angebot einholen | Nur bei passender Form und freier Sicht verwenden |
 | Loesbare Halterung | Nach Entwurf | Zum Reinigen und Wechseln mit Handschuhen erproben |
 
-## Elektronik - Kernkomponenten
+## Elektronik in Etappen einkaufen
+
+Lege fuer jede Probe nur fehlende Teile in die [Merkliste nach Bezugsquelle](../web/products/#elektronik).
+Die folgenden Tabellen beschreiben verschiedene Ausbaustufen.
+
+| Was moechtest du testen? | Was reicht fuer den Anfang? | Was bleibt vorerst liegen? |
+| --- | --- | --- |
+| Luftstrom am Visier | 1 x NF-A4x10 5V PWM, mitgelieferter USB-A-Adapter, vorhandene 5-V-Quelle, Kartonmodell | Zweiter Luefter, neue Powerbank, eigener Kabelbaum und Steuerung |
+| Lichtverteilung | Vorhandene Taschenlampe hinter einem Diffusormuster an der ungetragenen Schale | RGB-Stars, Treiber und PD-Versorgung |
+| Effektschaltung | [Pruefliste mit Referenzen](Elektronik-Pruefliste.csv) und [offene Schaltungsfragen](../Design/Electrical/README.md) abgleichen | Bestellung bis zur Klaerung der Abschaltung, Absicherung und Kuehlung |
+
+Die LED-Streifen und Ringe unten gehoeren zum Pixelaufbau. Der separate
+[Leistungslichtentwurf](Mjolnir-Licht-Einkauf.md) verwendet vier RGB-Stars
+an sechs Konstantstromtreibern. Diese beiden Listen nicht zusammenzaehlen.
+
+### Optionale Steuerung und Anzeige
 
 | Komponente | Preis ca. | Hinweis |
 | --- | --- | --- |
@@ -81,7 +96,7 @@ auch bei gedaempftem Licht. Lass eine dunkle oder verzerrende Scheibe weg.
 | microSD Karte (64 GB) | 8-12 EUR | Pi OS + Software |
 | Waveshare Transparent OLED 1,51 Zoll, SSD1309 | 15-25 EUR | Werkseitig SPI. Die [HUD-Demo](../Documentation/Guides/Elektronik-HUD.md) nutzt I2C. Modulkonfiguration vor Kauf klaeren. |
 | Optionale Versorgung fuer einen separaten Pi-Aufbau | Angebot einholen | Fuer den Zero 2 W nennt [PiSugar](https://docs.pisugar.com/docs/product-wiki/battery/pisugar3/pisugar-3-series) die Varianten 3 und 3 Air. Im Helmkonzept sitzt die Versorgung ausserhalb des Helms. |
-| Arduino Nano (Clone) | 5-8 EUR | LED/Luefter-Steuerung |
+| Arduino Nano (Clone) | 5-8 EUR | Option fuer einen Pixelversuch. Fuer die USB-Luefterprobe ueberfluessig. Die Eignung fuer electrical-r1 ist offen. |
 
 ## Elektronik - LEDs
 
@@ -98,15 +113,15 @@ auch bei gedaempftem Licht. Lass eine dunkle oder verzerrende Scheibe weg.
 
 | Komponente | Preis ca. | Hinweis |
 | --- | --- | --- |
-| 10.000 mAh USB Powerbank (schlank) | 15-25 EUR | LED/Luefter Power |
+| 10.000 mAh USB Powerbank (schlank) | 15-25 EUR | Moegliche separate 5-V-Luefterquelle. Zuerst Abschaltung bei kleiner Last pruefen. |
 | Optionale Ersatz-Powerbank | 15-25 EUR | Laufzeit mit realer Last messen und [Bedarf berechnen](../Documentation/Guides/Elektronik-Strombudget.md) |
-| Sicherungen (2-3 A, 3-5 A je nach Pfad) | 3-5 EUR | Nahe Batterie; nie groesser als Stecker/Kabel |
+| Sicherungen und Halter | Angebot nach Auslegung | F10, F20 und F21 einzeln nach Leitung, Stecker, Einschaltstrom und Abschaltvermoegen auslegen. |
 
 ## Elektronik - Luefter und Audio
 
 | Komponente | Preis ca. | Hinweis |
 | --- | --- | --- |
-| 40mm 5V Luefter (2er-Pack) | 10-15 EUR | Noctua oder GDSTIME |
+| 40-mm-Luefter, 5 V PWM | Angebot einholen | Dieselbe Position wie E12 im Prototyp. Mit einem Muster beginnen. |
 | 5V DC Radialluefter (Blower 4010/5015) | 5-8 EUR | Nur separate Ultraschall-Versuche |
 | 5V USB Ultraschall-Vernebler (Mist Maker) | 5-10 EUR | Wasser-Versuch, nicht PMI-Arbeitsbasis |
 | PAM8403 Verstaerker + Lautsprecher | 5-8 EUR | Optional: Voice |

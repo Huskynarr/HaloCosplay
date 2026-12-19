@@ -68,3 +68,41 @@ footer p{max-width:800px}
 .selected-row{flex-wrap:wrap}.selection-shortcut:hover{color:#152218}
 @media(max-width:700px){html{scroll-padding-bottom:5rem}.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.search,.filters button{grid-column:1/-1}.selection-shortcut{bottom:.6rem}.filters label:nth-child(4){grid-column:1/-1}body:has(.selection:focus-within) .selection-shortcut{display:none}}
 footer a{display:block;width:fit-content;padding-block:.75rem;min-height:44px}
+
+#elektronik{margin-block:1.25rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow-wrap:anywhere;scroll-margin-top:2rem}
+#elektronik h2{margin:0;font-size:1.35rem}
+.starter-head{padding:1.25rem 1.3rem .9rem}
+#elektronik p{color:var(--dim);margin:.45rem 0 0;max-width:84ch}
+.starter{min-width:0;margin:0;padding:0 1.3rem;border:0}
+.starter legend{padding:0 0 .65rem;font-weight:600}
+#starter-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.starter-item{display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--control);border-radius:.5rem;padding:0 1rem}
+.starter-item:has(:checked){background:#1b2c2e;border-color:var(--olive)}
+.starter-item label{display:flex;gap:.8rem;cursor:pointer;padding:1rem 0 .25rem}
+.starter-item input{width:1.25rem;height:1.25rem;flex:none;min-height:0;margin:.12rem 0 0;padding:0;accent-color:var(--olive)}
+.starter-item span span{display:block;color:var(--dim);margin-top:.25rem;font-size:.95rem}
+.starter-links,.starter-actions,.starter-footer{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem}
+.starter-links{font-size:.92rem;margin-left:2.05rem}
+.starter-footer{align-items:center;justify-content:space-between;padding:1.1rem 1.3rem}
+.starter-footer p{font-size:.94rem}
+.starter-actions{gap:.65rem}
+.starter-actions button{min-height:44px}
+.starter-links a,.source-group a,#component-list a,.review-links a{display:inline-flex;min-height:44px;align-items:center}
+#elektronik a[rel~=sponsored],.source-group a[rel~=sponsored]{color:var(--gold)}
+#elektronik #sample-result:not(:empty){margin:0 1.3rem 1rem}
+#sample-result:empty{display:none}
+#elektronik details{border-top:1px solid var(--line);padding:0 1.3rem}
+#elektronik summary{cursor:pointer;padding-block:1rem;font-weight:650;color:var(--olive)}
+#elektronik ol{margin:0 0 1rem;padding-left:1.2rem;color:var(--dim);max-width:84ch}
+#elektronik li+li{margin-top:.45rem}
+#component-list{list-style:none;padding:0}
+#component-list li,.review-links{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.3rem 1rem;padding-block:.7rem;border-top:1px solid var(--line)}
+#component-list li div{flex:1 1 24rem;color:var(--dim)}
+#component-list strong,#lichtplanung strong{color:var(--text)}
+.review-links{margin-block:1rem .5rem;justify-content:start}
+.source-group h3{margin:1rem 0 0;color:var(--olive);font-size:1rem}
+@media(max-width:760px){
+  #starter-items{grid-template-columns:minmax(0,1fr)}
+  .starter-links{margin-left:0;gap:0 .9rem}
+  .starter-actions{display:grid;width:100%}
+}

@@ -50,3 +50,21 @@ test('CSV cells cannot start a spreadsheet formula, even after whitespace', () =
   for (const name of ['=1+1', '+1', '-1', '@SUM(A1)', ' =1+1', '\t=1+1', '\r\n@x']) assert.ok(row(name).startsWith('"x";"\''), JSON.stringify(name));
   assert.ok(row('Noctua - 5V').startsWith('"x";"Noctua - 5V"'));
 });
+test('shopping groups keep precise components, affiliate searches and open sourcing apart', () => {
+  const quantities = {ldd:6, fan:1, buck:1, relay:1, petg:2};
+  const groups = lib.groupedSelection(data, quantities);
+  assert.equal(groups.size, 3);
+  assert.deepEqual(groups.get('DigiKey · nur prüfen').map(p => p.source.code), ['1866-3109-ND', 'Z3115-ND']);
+  assert.deepEqual(groups.get('Amazon.de · Affiliate-Suche').map(p => p.id), ['fan', 'petg']);
+  assert.equal(groups.get('Bezugsquelle offen')[0].id, 'buck');
+  const list = lib.selection(data, quantities);
+  const csv = lib.csv(list);
+  assert.match(csv, /Amazon.de · Affiliate-Suche/);
+  assert.match(csv, /1866-3109-ND/);
+  assert.match(csv, /DigiKey · nur prüfen/);
+  assert.equal(csv.split('\r\n').filter(line => line.includes('DigiKey · nur prüfen')).length, 2);
+  assert.equal(list.items[0].id, 'ldd');
+  list.items[0].source.url = 'https://example.invalid';
+  const restored = lib.selection(data, lib.importSelection(data, list));
+  assert.match(restored.items[0].source.url, /^https:\/\/www\.digikey\.de\//);
+});
