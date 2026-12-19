@@ -22,6 +22,8 @@ Dieses Verzeichnis sammelt alle Kerninhalte fuer das Halo MJOLNIR Cosplay Projek
 
 ## Einstieg
 
+- [Inspirationen aus der Cosplay-Praxis und Quellen](References/Inspirationen.md)
+
 - **Komplett-Walkthrough (roter Faden, Anfaenger bis Profi):** `Documentation/Guides/Komplett-Walkthrough.md`
 - Phasen-Kurzuebersicht (verweist auf den Walkthrough): `Documentation/Guides/BuildGuide.md`
 - Start hier: `Documentation/Guides/Start-Hier.md`

@@ -9,7 +9,7 @@ const guideText = require('../web/orthography.js');
 const {ARTICLES} = require('../web/content.js');
 const topics = require('./suit_topics.cjs');
 const repository = 'https://github.com/Huskynarr/HaloCosplay';
-const edition = '2026-12-14';
+const defaultEdition = '2026-12-14';
 const root = path.resolve(__dirname, '..');
 const base = 'https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/';
 const byFile = new Map(ARTICLES.map(page => [page.file, page]));
@@ -65,7 +65,7 @@ function articleBody(page, markdown, links = []) {
   return body.replace('</h1>', () => '</h1>\n' + contents);
 }
 
-function documentHtml({title, description, slug, file, group}, body) {
+function documentHtml({title, description, slug, file, group, edition = defaultEdition}, body) {
   const web = slug ? '../../' : '../';
   const canonical = base + (slug ? slug + '/' : '');
   const heading = escape(title);

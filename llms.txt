@@ -10,6 +10,7 @@ Repository: https://github.com/Huskynarr/HaloCosplay
 
 ## Praktische Bauanleitungen
 
+- [Inspirationen und Quellen zum Halo-Cosplay](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/inspirationen/)
 - [Werkstatt mit Papierschnitt, Materialrechnung und Bauprotokoll](https://huskynarr.is-a.dev/HaloCosplay/web/werkstatt/)
 - [Helm bauen](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/helm-bauen/)
 - [Ruestung anpassen](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/ruestung-anpassen/)

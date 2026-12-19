@@ -72,6 +72,7 @@ const CONTENT = {
       name: "Bauteile und Vorlagen",
       items: [
         { title: "Rüstungsteile", file: "ruestungsteile", sub: "Bauteile, Material und Anleitungen" },
+        chapter('Inspirationen', 'Documentation/References/Inspirationen.md', 'Mark V, Stiefel, TPU, Handschuh, Iron Man, Iron Doom, SolidCraft, PartBuddy und Elektronik'),
         { title: "Offizielle Cosplay-Guides", file: "cosplay-guides", sub: "Mark VII aus Halo Infinite, Ansichten und Details" },
       ],
     },
@@ -199,6 +200,7 @@ const articleGroups = {
     ['unterarmschale', 'Start-Hier', 'Erste Unterarmschale aus Papier bauen', 'Mit der A4-Druckvorlage prüfst du am Unterarm, wie lang deine Schiene sein darf und ob du für den Handschuh eine seitliche Öffnung brauchst.'],
     ['master-chief-ruestung', 'Komplett-Walkthrough', 'Master-Chief-Rüstung Schritt für Schritt bauen', 'Stimme Helm, Brust, Schultern und Beine aufeinander ab. Die Anprobe zeigt vor dem Lackieren, wo beim Sitzen oder Greifen Platz fehlt.'],
     ['mark-vi-mark-vii', 'Authentizitaet-Referenz', 'Mark VI oder Mark VII als Cosplay-Vorlage?', 'Welche Halo-Infinite-Vorlagen passen zu Master Chief? Vergleiche die Kampagnenrüstung mit Mark VII und finde die PDF-Seiten für jedes Bauteil.'],
+    ['inspirationen', 'Documentation/References/Inspirationen.md', 'Inspirationen für dein Halo-Cosplay', 'So testest du Stiefel, Armbewegung und Rückenplatten vor dem 3D-Druck. Mit Ideen aus Halo Mark V, Iron Man und Iron Doom für Master Chiefs Mark VI GEN3.', '2026-12-19'],
     ['foam-oder-3d-druck', 'Varianten', 'EVA-Foam oder 3D-Druck für die Rüstung?', 'Vergleiche Foam, Druck und Hybridbau für Helm, Schulter, Unterarm und Knie. So findest du den passenden Einstieg in die Bauwege V1 bis V4.'],
     ['kosten', 'Kosten', 'Was kostet eine Halo-Rüstung?', 'Berechne an Beispielen für Schaumstoff und Filament, was du verbrauchst und was du tatsächlich kaufen musst. Berücksichtige Werkzeug und Fehlversuche.'],
     ['bauzeit', 'Zeitplan', 'Wie lange dauert der Bau einer Cosplay-Rüstung?', 'Plane am Beispiel zweier Unterarmschalen, wie sich Handarbeit, Druckzeit, Liefertermine und Wartezeiten auf deinen Kalender auswirken.'],
@@ -258,6 +260,6 @@ const articleGroups = {
   ],
 };
 const ARTICLES = Object.entries(articleGroups).flatMap(([group, entries]) =>
-  entries.map(([slug, name, title, description]) => ({group, slug, file: chapter(title, name).file, title, description})));
+  entries.map(([slug, name, title, description, edition]) => ({group, slug, file: chapter(title, name).file, title, description, ...(edition ? {edition} : {})})));
 
 if (typeof module === 'object' && module.exports) module.exports = {ARTICLES, CONTENT};

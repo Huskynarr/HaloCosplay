@@ -155,6 +155,7 @@ Guide-Kategorien. Sie sind keine Pflichtpakete und keine Garantie, dass Module
 ohne Umbau kompatibel sind. Material, Referenz und Elektronik werden fuer jedes
 Projekt getrennt entschieden.
 
+- [Inspirationen fuer dein Halo-Cosplay](Documentation/References/Inspirationen.md) mit Videos, CAD-Werkzeugen und Elektronikquellen
 - [Dokumentationshub](Documentation/README.md)
 - [Varianten und Bauwege](Documentation/Guides/Varianten.md)
 - [Komplett-Walkthrough](Documentation/Guides/Komplett-Walkthrough.md)
