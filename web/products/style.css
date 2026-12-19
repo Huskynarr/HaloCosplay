@@ -2,6 +2,9 @@ main,footer{max-width:90rem;margin:auto;padding:1.75rem clamp(1rem,3vw,3rem)}
 .page-title{display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:1.45rem}
 .intro{color:var(--dim);font-size:1.09rem;max-width:68ch;margin:.65rem 0 0}
 footer{border-top:1px solid var(--edge);color:var(--dim);font-size:.96rem}.return-link,.exhibition{display:block;width:fit-content;padding:.75rem 0}
+.catalog-nav,.result-head{display:flex;align-items:center;gap:0 1.25rem;flex-wrap:wrap}
+.result-head{justify-content:space-between}
+.catalog-nav a,.result-head a,#review-selection{display:inline-flex;align-items:center;min-block-size:44px}
 .notice{border-radius:8px;border:1px solid var(--line);padding:18px 24px;background:#11232f}
 .notice p{margin:.5em 0 0;color:var(--dim);font-size:.95rem}
 #disclosure{font-size:.95rem}
@@ -10,6 +13,11 @@ footer{border-top:1px solid var(--edge);color:var(--dim);font-size:.96rem}.retur
 .search{flex:1;min-width:220px}
 input,select{min-height:44px;border:1px solid var(--control);border-radius:4px;padding:9px;color:var(--text);background:var(--field);width:100%}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:28px;align-items:start}
+/* Leave the first four desktop rows eager, including filtered guide results. */
+@supports (content-visibility:auto) and (contain-intrinsic-size:auto 30rem) {
+  .card:nth-child(n+9){content-visibility:auto;contain-intrinsic-size:none auto 30rem}
+  @media(max-width:440px){.card:nth-child(n+9){contain-intrinsic-block-size:auto 34rem}}
+}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 #count{color:var(--dim);font-size:1rem;margin:16px 0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;min-width:0;scroll-margin-top:20px}
@@ -35,7 +43,10 @@ input,select{min-height:44px;border:1px solid var(--control);border-radius:4px;p
 .selected-item strong{display:block;font-size:.95rem;margin-bottom:8px}
 .selected-row{display:flex;align-items:center;gap:10px}
 .selected-row label{font-size:.95rem;display:flex;align-items:center;gap:8px}
-.selected-row input{width:74px}
+.selected-row input{width:5rem;font-size:1rem}
+.selected-row input[aria-invalid="true"]{border:2px solid var(--warn)}
+.quantity-error{color:var(--warn);margin:.5rem 0 0}
+.quantity-error:empty{margin:0}
 .selected-row button{font-size:.95rem;padding:9px}
 .selection>a{font-size:.95rem}
 #message{font-size:.95rem;color:var(--accent)}
@@ -60,13 +71,13 @@ footer p{max-width:800px}
 .selection-shortcut{display:none}
 #selection-title{scroll-margin-top:28px}
 @media(max-width:700px){body{padding-bottom:66px}
-.selection-shortcut{display:block;position:fixed;bottom:14px;right:18px;z-index:5;background:var(--olive);color:#11180B;padding:12px 18px;border-radius:5px;text-decoration:none;font-weight:700;box-shadow:0 4px 20px #0009}
+.selection-shortcut{display:block;position:fixed;bottom:calc(.6rem + env(safe-area-inset-bottom,0px));right:18px;z-index:5;background:var(--olive);color:#11180B;padding:12px 18px;border-radius:5px;text-decoration:none;font-weight:700;box-shadow:0 4px 20px #0009}
 }
 
 .data-date{color:var(--dim)}.data-date strong{font-size:1.2rem;color:var(--accent)}
-.filters label{min-width:0;max-width:100%}.filters :is(input,select){font-size:1rem}.links a,.guides a{min-height:40px;display:inline-flex;align-items:center;overflow-wrap:anywhere;max-width:100%}.card,.selection,#message{overflow-wrap:anywhere}
+.filters label{min-width:0;max-width:100%}.filters :is(input,select){font-size:1rem}.links a,.guides a{min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere;max-width:100%}.card,.selection,#message{overflow-wrap:anywhere}
 .selected-row{flex-wrap:wrap}.selection-shortcut:hover{color:#152218}
-@media(max-width:700px){html{scroll-padding-bottom:5rem}.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.search,.filters button{grid-column:1/-1}.selection-shortcut{bottom:.6rem}.filters label:nth-child(4){grid-column:1/-1}body:has(.selection:focus-within) .selection-shortcut{display:none}}
+@media(max-width:700px){html{scroll-padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem}.search,.filters button{grid-column:1/-1}body:has(.selection:focus-within) .selection-shortcut{display:none}}
 footer a{display:block;width:fit-content;padding-block:.75rem;min-height:44px}
 
 #elektronik{margin-block:1.25rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow-wrap:anywhere;scroll-margin-top:2rem}
@@ -89,7 +100,9 @@ footer a{display:block;width:fit-content;padding-block:.75rem;min-height:44px}
 .starter-actions button{min-height:44px}
 .starter-links a,.source-group a,#component-list a,.review-links a{display:inline-flex;min-height:44px;align-items:center}
 #elektronik a[rel~=sponsored],.source-group a[rel~=sponsored]{color:var(--gold)}
-#elektronik #sample-result:not(:empty){margin:0 1.3rem 1rem}
+.starter-result{padding-inline:1.3rem}
+#elektronik #sample-result:not(:empty){margin:0}
+#review-selection{margin-bottom:.75rem}
 #sample-result:empty{display:none}
 #elektronik details{border-top:1px solid var(--line);padding:0 1.3rem}
 #elektronik summary{cursor:pointer;padding-block:1rem;font-weight:650;color:var(--olive)}

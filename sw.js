@@ -4,7 +4,7 @@
  * or build evidence - it only keeps already published pages readable offline. */
 'use strict';
 
-const CACHE = 'halo-guide-v4-local-r6';
+const CACHE = 'halo-guide-v4-local-r7';
 const NETWORK_TIMEOUT_MS = 4000;
 const REFRESH_MS = 24 * 60 * 60 * 1000;
 const STAMP = new URL('__offline-guides-stamp', self.registration.scope).href;

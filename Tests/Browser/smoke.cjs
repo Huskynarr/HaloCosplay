@@ -178,9 +178,23 @@ async function downloadJSON(page, button) {
     assert.equal(await page.locator('fieldset.item').count(), 7);
     await page.screenshot({path: path.join(output, 'budget-mobile.png'), fullPage: true});
 
+    const staticPage = await browser.newPage({javaScriptEnabled: false});
+    try {
+      await staticPage.goto(base + '/web/products/');
+      assert.equal(await staticPage.locator('#catalog-fallback').isVisible(), true);
+      assert.equal(await staticPage.locator('#catalog-fallback a').count(), 2);
+      assert.equal(await staticPage.locator('[data-interactive]:visible').count(), 0);
+      await staticPage.locator('#lichtplanung summary').click();
+      assert.equal(await staticPage.locator('#lichtplanung a[download]:visible').count(), 2);
+    } finally { await staticPage.close(); }
     await page.goto(base + '/web/products/');
     await page.locator('.card').first().waitFor();
     assert.equal(await page.locator('.card').count(), 54);
+    assert.equal(await page.locator('#catalog-fallback').isVisible(), false);
+    await page.setViewportSize({width:320, height:760});
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+    assert.ok(await page.locator('#category').evaluate(el => el.clientWidth > 240));
+    await page.setViewportSize({width:390, height:844});
     const starter = page.locator('#starter-items');
     assert.equal(await starter.locator('input:checked').count(), 2);
     assert.equal(await starter.locator('a[rel~=sponsored]').count(), 4);
@@ -192,7 +206,29 @@ async function downloadJSON(page, button) {
     await page.locator('#starter-add').click();
     assert.equal(await page.locator('[data-qty="fan"]').inputValue(), '1');
     assert.equal(await page.locator('#selected .selected-item').count(), 2);
+    await page.locator('#starter-add').press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'review-selection');
+    await page.keyboard.press('Enter');
+    await page.locator('#selection-title:focus').waitFor();
+    const fanQty = page.locator('[data-qty="fan"]');
+    const unexpectedDownloads = [];
+    const trackFile = file => unexpectedDownloads.push(file.suggestedFilename());
+    page.on('download', trackFile);
+    for (const [value, button] of [['', '#export-json'], ['0', '#export-csv'], ['1.5', '#export-json'], ['1000', '#export-csv']]) {
+      await fanQty.fill(value);
+      await fanQty.blur();
+      await page.locator(button).click();
+      assert.equal(await fanQty.inputValue(), value);
+      assert.equal(await fanQty.getAttribute('aria-invalid'), 'true');
+      assert.equal(await fanQty.evaluate(el => document.activeElement === el), true);
+      assert.match(await page.locator('#error-fan').textContent(), /1 bis 999/);
+    }
+    await page.locator('#starter-add').click();
+    assert.equal(await fanQty.inputValue(), '1000', 'Adding items must preserve invalid edits');
+    page.off('download', trackFile);
+    assert.deepEqual(unexpectedDownloads, []);
     await page.locator('[data-qty="fan"]').fill('2');
+    assert.equal(await fanQty.getAttribute('aria-invalid'), null);
     await page.locator('#starter-add').click();
     assert.equal(await page.locator('[data-qty="fan"]').inputValue(), '2');
     await page.locator('#lichtplanung summary').click();
@@ -213,7 +249,12 @@ async function downloadJSON(page, button) {
     assert.match(await page.locator('#selected').innerText(), /1866-3109-ND/);
     const [orderFile] = await Promise.all([page.waitForEvent('download'), page.locator('#export-csv').click()]);
     assert.match(await fs.readFile(await orderFile.path(), 'utf8'), /DigiKey · nur prüfen/);
+    await page.locator('[data-remove="fan"]').press('Enter');
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.remove), 'fan-guard');
+    await page.locator('[data-remove="ldd"]').press('Enter');
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.remove), 'fan-guard');
     await page.locator('#clear').click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'selection-title');
     await page.locator('#category').selectOption('fog');
     assert.equal(await page.locator('.card').count(), 7);
     await page.locator('#search').fill('PMI');
