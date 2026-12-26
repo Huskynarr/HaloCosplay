@@ -14,6 +14,8 @@ open_fraction = 0;
 knee_flex_deg = 0;
 piece = "assembly";
 segment = "all";
+shoe_section = "all"; // all, toe, heel
+assert(shoe_section == "all" || shoe_section == "toe" || shoe_section == "heel");
 $fn = 96;
 
 assert(side == "l" || side == "r", "side must be l or r");
@@ -104,5 +106,12 @@ translate([0, 0, knee_z]) rotate([knee_flex_deg, 0, 0]) translate([0, 0, -knee_z
         translate([0, 0, shin_z])
             shell_segment(shin, true, true, [0, shin[1]], [0, shin[1] - knee_relief_mm], lug_azimuth);
     if ((segment == "all" && piece == "assembly") || segment == "shoe")
-        shoe_cover();
+        if (shoe_section == "all") shoe_cover();
+        else intersection() {
+            shoe_cover();
+            // Straight butt joint ahead of the ankle opening and heel slots.
+            cut = -boot[1] * 0.28;
+            translate([-boot[0], cut - (shoe_section == "toe" ? boot[1] : 0), -1])
+                cube([2*boot[0], boot[1], boot_height_mm+2]);
+        }
 }

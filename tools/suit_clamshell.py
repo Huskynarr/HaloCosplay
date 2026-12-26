@@ -89,7 +89,7 @@ elbow_free_flex_deg = free_flex_deg
 
 
 # Assumptions of the print plan; both are command line options.
-DEFAULT_BUILD_VOLUME_MM = (325.0, 320.0, 325.0)
+DEFAULT_BUILD_VOLUME_MM = (300.0, 320.0, 320.0)  # H2C, common to both hotends
 DEFAULT_DENSITY_G_CM3 = 1.24
 LUG_HEIGHT_MM = 16.0
 LUG_SLOT_CENTRE_MM = 8.0
@@ -193,10 +193,47 @@ def pieces(values):
     return result
 
 
+def split_height(values, piece, height):
+    """Choose a gap between barrels, in local SCAD coordinates, outside latch lands."""
+    name, *suffix = piece["id"].split("_")
+    lap = values["split_lap_mm"]
+    pitch = values["hinge_knuckle_mm"]
+    if name in PARTS:
+        length = values["limbs_mm"][2 * PARTS.index(name) + SIDES.index(suffix[0])][1]
+        relief = values["elbow_relief_mm" if name in PARTS[:2] else "knee_relief_mm"]
+        low = relief if name in ("upperarm", "thigh") else 0
+        span = length - relief
+        # On the thigh the rear is relieved at the bottom, on the upper arm the front.
+        bottom_trimmed = (name, suffix[1]) in (("thigh", "rear"), ("upperarm", "front"))
+        start = low if bottom_trimmed else 0
+        if suffix[1] == "rear" and name != "forearm":
+            start -= LUG_HEIGHT_MM
+        lands = [length / 2]
+    elif name in ("rear", "door"):
+        length = span = values["torso_mm"][2]
+        low = start = 0
+        pitch *= 2
+        # Keep away from the rail shoes on the rear and the two latch pads in front.
+        lands = [length * f for f in ((0.2, 0.8) if name == "rear" else (0.3, 0.75))]
+    else:
+        return None
+    count = max(3, math.floor(span / pitch))
+    candidates = []
+    for index in range(1, count):
+        cut = round(low + index * span / count, 4)
+        if any(cut <= z + values["latch_pad_mm"][0] / 2 and
+               cut + lap >= z - values["latch_pad_mm"][0] / 2 for z in lands):
+            continue
+        if max(cut + lap - start, start + piece["bbox_mm"][2] - cut) <= height:
+            candidates.append(cut)
+    return min(candidates, key=lambda z: abs(z - (length / 2 + 25)), default=None)
+
+
 def print_plan(values, build_volume=DEFAULT_BUILD_VOLUME_MM, density=DEFAULT_DENSITY_G_CM3):
     """Fit every piece into the build volume along the machine axes and estimate solid-wall mass."""
-    volume = sorted(float(v) for v in build_volume)
-    if len(volume) != 3 or min(volume) <= 0 or not 0.5 <= density <= 3:
+    dimensions = tuple(float(v) for v in build_volume)
+    volume = sorted(dimensions)
+    if len(volume) != 3 or not all(math.isfinite(v) and v > 0 for v in volume) or not 0.5 <= density <= 3:
         raise ValueError("Bauraum braucht drei positive Masse, Dichte 0.5 bis 3 g/cm3")
     rows = []
     for piece in pieces(values):
@@ -204,13 +241,9 @@ def print_plan(values, build_volume=DEFAULT_BUILD_VOLUME_MM, density=DEFAULT_DEN
         fits = all(b <= v for b, v in zip(box, volume))
         # Cutting across the longest edge only; the two shorter edges must fit as they are.
         parts = 1 if fits else (math.ceil(box[2] / volume[2]) if box[0] <= volume[0] and box[1] <= volume[1] else None)
-        # One lap joint, placed 25 mm above the middle so it clears the latch land there.
         split = None
-        if parts == 2 and piece["id"].split("_")[0] in ("thigh", "shin", "upperarm", "forearm", "rear", "door"):
-            # (rails start with "rail" and are never split)
-            cut = round(piece["bbox_mm"][2] / 2 + 25, 1)
-            if max(cut + values["split_lap_mm"], piece["bbox_mm"][2] - cut) <= volume[2]:
-                split = cut
+        if parts == 2 and piece["bbox_mm"][2] == box[2]:
+            split = split_height(values, piece, dimensions[2])
         rows.append({**piece, "fits_build_volume": fits, "parts_if_cut_across_longest_edge": parts,
                      "suggested_split_z_mm": split,
                      "mass_estimate_g": round(piece["shell_volume_cm3"] * density)})

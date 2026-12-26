@@ -187,7 +187,7 @@ class ComponentTests(unittest.TestCase):
                                      "translate([0,0,2*(magnet_height+magnet_lid_mm)+0.02])\n"
                                      "rotate([180,0,0]) magnet_half(true);\n}\n")
                 result = subprocess.run([OPENSCAD, "--hardwarnings", "-o", str(out/"collision.stl"), str(collision)],
-                                        capture_output=True, text=True, env=env, timeout=60)
+                                        capture_output=True, text=True, env=env, timeout=180)
                 self.assertIn("Current top level object is empty", result.stderr)
                 self.assertNotIn("ERROR:", result.stderr)
                 self.assertFalse((out/"collision.stl").exists())

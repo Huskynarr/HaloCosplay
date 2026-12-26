@@ -20,9 +20,9 @@ strap_slot_w = 25.0;       // Gurtschlitz
 strap_slot_h = 4.0;
 m3_clear = 3.4;            // M3-Durchgang
 
-// Visier (separat drucken, transparentes Filament oder Abguss)
+// Formprobe im Fensterausschnitt, ohne optische Funktion
 visor_wall = 2.5;
-visor_frame = 8.0;
+visor_gap = 0.6;          // umlaufender Spalt in der XZ-Projektion
 
-// Detailgrad fuer Vorschau; STL-Export nutzt $fn=64
+// Detailgrad fuer Vorschau und Export
 $fn = 48;
