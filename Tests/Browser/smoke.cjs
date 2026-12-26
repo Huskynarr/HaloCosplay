@@ -293,6 +293,17 @@ async function downloadJSON(page, button) {
     const recordExternal = request => { if (/^https?:/.test(request.url()) && !request.url().startsWith(base)) external.push(request.url()); };
     page.on('request', recordExternal);
     await page.goto(base + '/web/');
+    await page.locator('.projects a[href="anleitungen/gebieter/"]').click();
+    await page.locator('#doc[data-loaded="Documentation/Guides/Gebieter.md"]').waitFor();
+    assert.equal(await page.locator('#journey-foot').isVisible(), false);
+    await page.locator('#doc a[href*="Instagram.md#gebieter-und-spartans"]').click();
+    await page.locator('#h-gebieter-und-spartans:focus').waitFor();
+    assert.equal(await page.locator('#doc a[href*="instagram.com/p/DegYcguPQS8/"]').count(), 1);
+    await page.locator('#doc a[href$="#schuhe-verschluesse-und-beweglichkeit"]').click();
+    await page.locator('#h-schuhe-verschluesse-und-beweglichkeit:focus').waitFor();
+    await page.locator('#doc a[href$="#magnete-an-der-schuhabdeckung"]').click();
+    await page.locator('#h-magnete-an-der-schuhabdeckung:focus').waitFor();
+    await page.locator('#breadcrumb a[href="#"]').click();
     for (const [variant, chapter] of Object.entries({
       V1: 'Start-Hier', V2: 'Authentizitaet-Referenz', V3: 'Mjolnir-Elektronik', V4: 'Mjolnir-Konfiguration'
     })) {
@@ -312,6 +323,16 @@ async function downloadJSON(page, button) {
     assert.match(page.url(), /anleitungen\/checkliste\/$/);
     const plain = await browser.newContext({javaScriptEnabled: false, viewport: {width: 320, height: 800}});
     const reader = await plain.newPage();
+    reader.on('request', recordExternal);
+    for (const slug of ['mark-vi-mark-vii', 'gebieter', 'requisiten', 'fahrzeuge', 'instagram']) {
+      await reader.goto(base + '/web/');
+      assert.ok(await reader.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      const link = reader.locator(`:is(.projects, .source-links) a[href="anleitungen/${slug}/"]`);
+      await link.click();
+      assert.equal(reader.url(), base + '/web/anleitungen/' + slug + '/');
+      assert.equal(await reader.locator('h1').count(), 1);
+      assert.ok(await reader.evaluate(() => document.documentElement.scrollWidth <= innerWidth), slug);
+    }
     await reader.goto(base + '/web/');
     await reader.locator('.cover-links [data-guide]').click();
     await reader.locator('#doc a[href="../3d-druck/"]').first().click();

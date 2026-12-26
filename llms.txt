@@ -1,12 +1,20 @@
-# HaloCosplay: konfigurierbare MJOLNIR-Projektmappe
+# Halo-Cosplay fuer Spartans, Sangheili und Requisiten
 
-> Deutschsprachige Projektmappe fuer Halo-Cosplays mit eigenen Koerperprofilen,
-> waehlbarer Ruestungsreferenz, Materialweg, Einsatz und optionaler Technik.
-> Enthalten sind Bauraum-CAD, Konfigurator, Budget-Editor, Bauanleitungen und
-> Elektronikbeispiele. Keine fertigen Halo-Detailmodelle oder Hardwarefreigaben.
+> Deutschsprachiges Handbuch fuer Master Chief, weitere Spartans, den Gebieter,
+> Buehnenrequisiten und Fahrzeugmodelle. Die Bauwege V1 bis V4 und das
+> parametrische CAD beziehen sich auf menschliche MJOLNIR-Ruestungen.
+> Keine fertigen Halo-Detailmodelle oder Hardwarefreigaben.
 
 Web-App: https://huskynarr.is-a.dev/HaloCosplay/web/
 Repository: https://github.com/Huskynarr/HaloCosplay
+
+## Figuren, Requisiten und Fahrzeuge
+
+- [Master Chief und Mark VII](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/mark-vi-mark-vii/)
+- [Der Gebieter aus Halo 2 Anniversary](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/gebieter/)
+- [Energieschwert, Needler und weitere Requisiten](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/requisiten/)
+- [Covenant Type-32 Ghost und Warthog als Modelle](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/fahrzeuge/)
+- [Instagram-Verzeichnis nach Motiv](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/instagram/)
 
 ## Praktische Bauanleitungen
 

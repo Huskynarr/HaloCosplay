@@ -1,5 +1,14 @@
 # Inspirationen fuer dein Halo-Cosplay
 
+Im [Instagram-Verzeichnis nach Motiv](Instagram.md) findest du alle
+Beitraege einschliesslich der offenen Quellen. Hier kannst du die Ideen
+an eigenen Probestuecken ausprobieren.
+
+- [Gebieter aus Halo 2 Anniversary](../Guides/Gebieter.md) mit einem Kopfprofil und vier beweglich angehefteten Papierkiefern
+- [Needler und Energieschwert](../Guides/Waffen-Prop.md) mit Griffprobe im Handschuh
+- [Covenant Type-32 Ghost und Warthog](../Guides/Fahrzeuge.md) als Standmodelle aus Karton
+- [Magnet oder Klett an der Schuhabdeckung](../../Materials/Shoes.md#magnete-an-der-schuhabdeckung) fuer die Lasche ueber dem Spann
+
 ## Ruestung leichter anziehen
 
 [Instagram-Reel von @the_makyr zu TPU und Halo-Ruestungen](https://www.instagram.com/reel/Df4xyeyuSml/)
@@ -155,7 +164,7 @@ So kannst du den Effekt ohne zusaetzliche Elektronik ausprobieren.
 ## TODO - Instagram-Reel noch einordnen
 
 [Instagram-Reel DfiPv6zJCkn](https://www.instagram.com/reels/DfiPv6zJCkn/)
-war am 19. Dezember 2026 nicht oeffentlich abrufbar.
+war auch am 26. Dezember 2026 nicht oeffentlich abrufbar.
 Sobald der Beitrag sichtbar ist, den Account und die Idee fuer die Ruestung ergaenzen.
 
 ## Halo-Vorlagen und Details

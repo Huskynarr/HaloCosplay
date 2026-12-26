@@ -1,4 +1,17 @@
-# Halo-Cosplay selber bauen - Helm und MJOLNIR-Ruestung
+# Halo-Cosplay selber bauen
+
+| Projekt | Erste Probe |
+| --- | --- |
+| Master Chief oder eigener Spartan | [Mark VI GEN3 und Mark VII vergleichen](Documentation/Guides/Authentizitaet-Referenz.md) |
+| Gebieter aus Halo 2 Anniversary | [Kopfprofil, Kiefer und Schulter anpassen](Documentation/Guides/Gebieter.md) |
+| Energieschwert, Needler und weitere Requisiten | [Griff mit Handschuh testen](Documentation/Guides/Waffen-Prop.md) |
+| Covenant Type-32 Ghost und Warthog | [Standmodell aus Karton bauen](Documentation/Guides/Fahrzeuge.md) |
+
+Das [Instagram-Verzeichnis](Documentation/References/Instagram.md) ordnet die
+Beitraege nach Motiv. Die [Werkstattproben](Documentation/References/Inspirationen.md)
+zeigen, welche Details sich auf die eigene Ruestung uebertragen lassen.
+
+## MJOLNIR fuer Spartans
 
 Mit einer [Unterarmschale aus Papier](Documentation/Guides/Start-Hier.md)
 pruefst du die Bewegungsfreiheit und den Einstieg mit Handschuhen.
@@ -34,7 +47,7 @@ kannst du den Einkauf fuer EVA-Schalen und einen PETG-Helm durchrechnen.
 Der [Kostenleitfaden](Documentation/Guides/Kosten.md) erklaert, welche
 Materialien, Werkzeuge und Preise dabei angenommen werden.
 
-## Was liefert das digitale Baupaket?
+## Was liefert das digitale MJOLNIR-Baupaket fuer V4?
 
 **Stand:** Erzeugbares digitales Baupaket mit Referenzkatalog, parametrischem
 Bauraum-CAD, sechs Komponentenproben, Modelldateipruefung, Technikrechnungen und

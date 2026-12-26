@@ -73,6 +73,31 @@ test('static links and section anchors resolve under the GitHub Pages subdirecto
   }
 });
 
+test('Instagram sources are preserved once across posts and reels, including the open references', () => {
+  const archive = generated.get('instagram/index.html');
+  const examples = generated.get('inspirationen/index.html');
+  const posts = html => Array.from(html.matchAll(/href="https:\/\/www\.instagram\.com\/(?:[\w.]+\/)?(?:p|reels?)\/([\w-]{11})\/"/g), match => match[1]);
+  const ids = posts(archive + examples);
+  assert.equal(new Set(ids).size, ids.length, 'Compare by shortcode even for /p/ and /reel/ aliases');
+  const originalSources = `
+    Df4xyeyuSml DggKp_2yRQQ Df5B0VVvTPR DfXwNahsf6J DfZ7p8jsxVF DfiPv6zJCkn DfJeY_PRngw DfietdTKGAj
+    DhWP2MLxMyy DfhcTSsB9eX DhW3yCPh2wj DhUAYkEBpwc DgijLG_y8Dt DgLUmdWhpCX Dg3tGqsG84F DfgijFWP8bZ
+    DhMixudCCFv DgedU9MIJ3c DhJ009ox-2o DhN3tcao2ry DhL---wIEKW Dg4CeJBBr27 DhGNXsQNZeQ Dg6E6XLNFAM
+    DesBbjPoEmK DgdS8g8Pq49 DgIGtSxoSS8 Df29pNmo_aT Df2KMHBMsZ8 Dfq1wQsxB-U DfqBy-6iS0u DegYcguPQS8
+    DfFg9V4oCSv DfFLfurv-YB DffOmLkPnfQ DeqaTZUxB-c DgYg5ImSCvc DgxYqjSo7mx Dgl8dBuhzrJ DgsprNconU6
+    Dgu6pgCBLQK DgFvjSXMWl6 DgwTf5NuLLO Dgs29wZz6mT Dd9vzCas-D2 Dg0qZe7MCi5 Dg-Dk8yRbpj Dg-boNKCP_S
+    C5q9R2AJqGl DgbNlBPNNVr Dg_h7XRhRwz Dg6b4yxRW29 DhEhuVsiW9v DgfyNI4tOJf Dg834KECKSk DfZ1dBdRPpE
+    DgHYMYTh7XK DhKCdQAxNZC DfLnCsvPPOL`.trim().split(/\s+/);
+  for (const id of originalSources) assert.ok(ids.includes(id), id);
+  for (const section of examples.split('<h2 ').slice(1)) {
+    if (posts(section).length) assert.ok(archive.includes('../inspirationen/#' + section.match(/^id="([^"]+)"/)[1]));
+  }
+  const open = [archive, examples].flatMap(html => posts(html.split(/<h2 [^>]+>TODO/)[1].split('<h2 ')[0]));
+  for (const id of ['DfiPv6zJCkn', 'DhUAYkEBpwc', 'DhN3tcao2ry', 'DgIGtSxoSS8', 'DfFg9V4oCSv', 'DgxYqjSo7mx', 'Dgu6pgCBLQK']) {
+    assert.ok(open.includes(id), id);
+  }
+});
+
 test('reading paths have distinct starting points and every chapter is in the library', () => {
   const library = new Set(CONTENT.categories.flatMap(category => category.items.map(item => item.file)));
   for (const file of library) {

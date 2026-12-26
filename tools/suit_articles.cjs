@@ -133,8 +133,8 @@ ${file ? '<footer class="article-end"><a href="#doc">Zum Seitenanfang</a><a href
 
 function pages(records = []) {
   const result = new Map();
-  const index = {title: 'Bauanleitungen für deine Halo-Rüstung',
-    description: 'Vom ersten Papiermuster bis zum Conventionbesuch. Hier findest du Anleitungen für Helm, Visier, EVA-Foam, 3D-Druck, Befestigung und Lackierung.'};
+  const index = {title: 'Bauanleitungen für dein Halo-Cosplay',
+    description: 'Vom Spartan bis zum Gebieter. Finde Anleitungen für Rüstungen, Requisiten und Fahrzeugmodelle aus Karton, EVA-Foam und Druckteilen.'};
   const routes = topics.map(topic => {
     const steps = topic.steps.map(([slug, question]) => {
       const match = ARTICLES.find(page => page.slug === slug);

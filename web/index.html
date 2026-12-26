@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script src="monitoring.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Halo-Cosplay selber bauen – Master Chiefs MJOLNIR-Rüstung</title>
-<meta name="description" content="Baue deine Halo-Rüstung aus EVA-Foam oder mit dem 3D-Drucker. Vom Papiermuster über Helm und Visier bis zur Anprobe mit Schulterplatten und Gurten." />
+<title>Halo-Cosplay bauen – Spartans, Gebieter und Requisiten</title>
+<meta name="description" content="Plane dein Halo-Cosplay als Master Chief, eigener Spartan oder Gebieter. Teste Rüstung und Requisiten mit Papier und EVA-Foam oder baue Ghost und Warthog als Modelle." />
 <meta name="author" content="Huskynarr" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0B1118" />
@@ -16,16 +16,16 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="de_DE" />
-<meta property="og:site_name" content="Master Chief Cosplay Guide" />
-<meta property="og:title" content="Halo-Cosplay selber bauen – Master Chiefs MJOLNIR-Rüstung" />
-<meta property="og:description" content="Baue deine Halo-Rüstung aus EVA-Foam oder mit dem 3D-Drucker. Vom Papiermuster über Helm und Visier bis zur Anprobe mit Schulterplatten und Gurten." />
+<meta property="og:site_name" content="Halo Cosplay" />
+<meta property="og:title" content="Halo-Cosplay bauen – Spartans, Gebieter und Requisiten" />
+<meta property="og:description" content="Plane dein Halo-Cosplay als Master Chief, eigener Spartan oder Gebieter. Teste Rüstung und Requisiten mit Papier und EVA-Foam oder baue Ghost und Warthog als Modelle." />
 <meta property="og:url" content="https://huskynarr.is-a.dev/HaloCosplay/web/" />
 <meta property="og:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/og-image.svg" />
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Halo-Cosplay selber bauen – Master Chiefs MJOLNIR-Rüstung" />
-<meta name="twitter:description" content="Baue deine Halo-Rüstung aus EVA-Foam oder mit dem 3D-Drucker. Vom Papiermuster über Helm und Visier bis zur Anprobe mit Schulterplatten und Gurten." />
+<meta name="twitter:title" content="Halo-Cosplay bauen – Spartans, Gebieter und Requisiten" />
+<meta name="twitter:description" content="Plane dein Halo-Cosplay als Master Chief, eigener Spartan oder Gebieter. Teste Rüstung und Requisiten mit Papier und EVA-Foam oder baue Ghost und Warthog als Modelle." />
 <meta name="twitter:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/og-image.svg" />
 
 <link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,7 +40,7 @@
 <script src="orthography.js" defer></script>
 <script src="app.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Halo Cosplay","inLanguage":"de-DE","url":"https://huskynarr.is-a.dev/HaloCosplay/web/","description":"Baue deine Halo-Rüstung aus EVA-Foam oder mit dem 3D-Drucker. Vom Papiermuster über Helm und Visier bis zur Anprobe mit Schulterplatten und Gurten."}
+{"@context":"https://schema.org","@type":"WebSite","name":"Halo Cosplay","inLanguage":"de-DE","url":"https://huskynarr.is-a.dev/HaloCosplay/web/","description":"Plane dein Halo-Cosplay als Master Chief, eigener Spartan oder Gebieter. Teste Rüstung und Requisiten mit Papier und EVA-Foam oder baue Ghost und Warthog als Modelle."}
 </script>
 <noscript><style>
   #sidebar,#menu-toggle,.parts-link,.choice,#home-reset,#journey-foot{display:none}
@@ -81,17 +81,31 @@
       <div id="welcome">
         <div class="cover">
           <div class="cover-copy">
-            <h1>Halo-Cosplay <span>MJOLNIR-Rüstung bauen</span></h1>
-            <p>Passt die Hand durch die Unterarmschale? Mit zwei Papierstreifen und deinem Handschuh prüfst du den ersten Schnitt für deine Master-Chief-Rüstung.</p>
-            <div class="cover-links">
-              <a class="btn btn-accent" href="anleitungen/unterarmschale/" data-guide="Documentation/Guides/Start-Hier.md">Unterarm anprobieren <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-              <a class="text-link" href="../Documentation/Guides/Unterarm-Passprobe.pdf">A4-Vorlage herunterladen (PDF)</a>
-            </div>
+            <h1>Halo-Cosplay <span>Was möchtest du bauen?</span></h1>
+            <nav class="projects" aria-label="Figuren, Requisiten und Fahrzeuge">
+              <a href="anleitungen/mark-vi-mark-vii/" data-guide="Documentation/Guides/Authentizitaet-Referenz.md">Master Chief und eigene Spartans</a>
+              <a href="anleitungen/gebieter/" data-guide="Documentation/Guides/Gebieter.md">Der Gebieter aus Halo 2 Anniversary</a>
+              <a href="anleitungen/requisiten/" data-guide="Documentation/Guides/Waffen-Prop.md">Energieschwert, Needler und weitere Requisiten</a>
+              <a href="anleitungen/fahrzeuge/" data-guide="Documentation/Guides/Fahrzeuge.md">Ghost und Warthog als Standmodelle</a>
+            </nav>
           </div>
           <img width="500" height="390" src="helmet.svg" alt="" fetchpriority="high">
         </div>
+        <nav class="source-links" aria-label="Inspirationen und Quellen">
+          <a href="anleitungen/instagram/" data-guide="Documentation/References/Instagram.md">Instagram-Funde nach Motiv</a>
+          <a href="anleitungen/inspirationen/" data-guide="Documentation/References/Inspirationen.md">Werkstattproben und Quellen</a>
+          <a href="anleitungen/schuhabdeckung/" data-guide="Materials/Shoes.md">Schuhabdeckung mit Magnet oder Klett</a>
+        </nav>
+        <section class="reference" aria-labelledby="sample-title">
+          <h2 id="sample-title">Erste Passprobe für deine Spartan-Rüstung</h2>
+          <p>Passt die Hand durch die Unterarmschale? Mit zwei Papierstreifen und deinem Handschuh prüfst du, ob du eine seitliche Öffnung brauchst.</p>
+          <div class="cover-links">
+            <a class="btn btn-accent" href="anleitungen/unterarmschale/" data-guide="Documentation/Guides/Start-Hier.md">Unterarm anprobieren <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a class="text-link" href="../Documentation/Guides/Unterarm-Passprobe.pdf">A4-Vorlage herunterladen (PDF)</a>
+          </div>
+        </section>
         <section class="choice" aria-labelledby="path-title">
-          <h2 id="path-title">Womit möchtest du anfangen?</h2>
+          <h2 id="path-title">Bauwege für MJOLNIR-Rüstungen</h2>
           <div class="paths">
             <button class="variant-pick" type="button" aria-pressed="true" data-v="V4"><span><strong>V4</strong> Projektprofil</span><small>Maße und Baupaket</small></button>
             <button class="variant-pick" type="button" aria-pressed="false" data-v="V1"><span><strong>V1</strong> EVA-Foam</span><small>Schneiden und kleben</small></button>
@@ -110,6 +124,8 @@
         <nav class="reference" aria-labelledby="topics">
           <h2 id="topics">Anleitungen für die Werkstatt</h2>
           <ul class="topic-links">
+            <li><a href="anleitungen/master-chief-ruestung/" data-guide="Documentation/Guides/Komplett-Walkthrough.md">Master Chiefs Rüstung zusammenbauen</a></li>
+            <li><a href="anleitungen/projektprofil/" data-guide="Documentation/Guides/Mjolnir-Konfiguration.md">V4-Profil für MJOLNIR anlegen</a></li>
             <li><a href="anleitungen/foam-oder-3d-druck/" data-guide="Documentation/Guides/Varianten.md">EVA-Foam oder 3D-Druck?</a></li>
             <li><a href="anleitungen/helm/" data-guide="BuildGuides/Helmet/Step1.md">Helmöffnung und Visier anpassen</a></li>
             <li><a href="anleitungen/eva-foam/" data-guide="Documentation/Guides/Foam-Bau.md">EVA-Foam schneiden und formen</a></li>
@@ -129,7 +145,7 @@
             <p>Für die Kampagne von Halo Infinite ist es Mark VI GEN3. Der offizielle Cosplay-Guide zeigt Mark VII aus dem Multiplayer. Vergleiche <a href="anleitungen/mark-vi-mark-vii/" data-guide="Documentation/Guides/Authentizitaet-Referenz.md">Helm, Brust und Schultern beider Vorlagen</a>.</p>
           </details>
           <details><summary>Bekomme ich eine fertige Druckdatei?</summary>
-            <p>Das V4-Profil hält deine Maße und Ausstattung fest. Die Werkzeuge im Projekt erzeugen einfache Hüllen für Passproben. Für die sichtbaren Details brauchst du eine eigene Vorlage oder ein passendes Modell.</p>
+            <p>Das V4-Profil hält deine Maße und Ausstattung für MJOLNIR fest. Das Baupaket enthält einfache Hüllen für menschliche Körpermaße. Für Sangheili, Requisiten und Fahrzeuge gibt es eigene Werkstattproben ohne V4-Profil. Für die sichtbaren Details brauchst du eine eigene Vorlage oder ein passendes Modell.</p>
           </details>
           <details><summary>Was speichert das Handbuch?</summary>
             <p>Lesefortschritt und Einkaufshaken bleiben in diesem Browser. Die Haken zeigen, was du gelesen hast. Sie bestätigen keine fertige oder tragbare Rüstung. Körperprofile speichert der Konfigurator nur auf Wunsch im Browser.</p>

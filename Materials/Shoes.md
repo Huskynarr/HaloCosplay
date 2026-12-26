@@ -165,6 +165,35 @@ Platten zunaechst provisorisch auf die Basis. Wenn sie beim Abrollen
 aneinanderstossen, kuerze oder verschiebe sie. Fuer die Klebeprobe siehe
 [Klebetechniken](../Documentation/Guides/Klebetechniken.md#klebeprobe-anlegen-und-beurteilen).
 
+## Magnete an der Schuhabdeckung
+
+Willst du die Lasche ueber dem Spann mit Handschuhen schliessen?
+Teste zuerst ein Stueck Klett an einer **leichten Zierlasche**.
+Schuhverschluss und Halteband der Abdeckung funktionieren bereits
+bei offener Lasche. Die Sohle bleibt frei. Ein Magnet darf hier nur
+die Zierlasche ausrichten und traegt weder Schuh noch Koerpergewicht.
+
+1. Hefte eine Lasche aus einem EVA-Rest seitlich am leeren Cover an.
+   Oeffne sie mit Handschuhen. Findest du die Kante nicht, lass eine
+   kleine textile Griffschlaufe ueberstehen.
+2. Vergleiche am Tisch Klett und einen fertig ummantelten, eingenaehten
+   Magnetverschluss an zwei gleichen Stoffresten. Bewege die Enden
+   seitlich gegeneinander. Verschiebt sich die Lasche schon bei leichtem
+   Zug, bleibe bei Klett.
+3. Biege den leeren Schuh an der Ballenfalte. Oeffne die Lasche ganz.
+   Auch so darf kein Teil unter die Sohle reichen oder am anderen Schuh
+   streifen. Aendere sonst Laenge und Sitz der Lasche. Pruefe anschliessend
+   den Einstieg im Sitzen und das Abrollen mit geschlossener Lasche.
+
+Verwende keine losen Magnete. [Verschluckte Magnete koennen schwere Verletzungen verursachen](https://www.kindergesundheit-info.de/infomaterial-service/nachrichten/artikel/artikel/gefahren-unterm-weihnachtsbaum-achten-sie-auf-kinderspielzeug/).
+Bei [magnetempfindlichen Implantaten](https://www.fda.gov/radiation-emitting-products/cell-phones/magnets-cell-phones-and-smart-watches-may-affect-pacemakers-and-other-implanted-medical-devices)
+bleibe bei Klett. Nimm die Abdeckung bei beschaedigtem Verschluss ab.
+
+Vergleiche die [Schuhentwuerfe und Bewegungsproben](../Documentation/References/Instagram.md#schuhe-verschluesse-und-beweglichkeit).
+Der [gedruckte Magnethalter fuer Ruestungsteile](../Documentation/Guides/Unteranzug-Befestigung.md#neodym-magnete)
+ist eine separate CAD-Probe. Seine Passform an der Schuhlasche wurde
+bisher nicht getestet.
+
 <a name="7-painting--finishing-der-boot-cover"></a>
 <a name="5-komfort-fuer-ganztaegige-convention"></a>
 <a name="kriterien-zusammenfassung"></a>

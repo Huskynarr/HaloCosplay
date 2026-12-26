@@ -6,6 +6,28 @@ Lege beide Helmansichten nebeneinander und vergleiche den oberen
 Visierrand, die Wangen und den Uebergang zum Kinn, bevor du ein
 Schnittmuster oder eine Druckdatei auswaehlst.
 
+## Master Chief oder eigener Spartan
+
+Fuer den [Aufbau von Master Chief](Komplett-Walkthrough.md) lege die
+Position der 117 erst fest, wenn du Helm und beide Schulterplatten
+zusammen tragen kannst. Schneide die Ziffern aus Papier und hefte sie
+mit Krepp auf die Brust. Vergleiche ein Foto mit gesenkten Armen und
+eines mit beiden Haenden vor der Brust. Verdeckt eine Schulter die
+Ziffern, pruefe zuerst den Sitz der Platte anhand der Spielansicht.
+
+Fuer einen eigenen Spartan speichere Vorderseite, Ruecken und beide
+Seiten derselben Auswahl aus dem Spiel. Notiere Helm, linke und rechte
+Schulter sowie Knieschutz getrennt. Baue verschiedene Schulterformen
+aus Karton und greife mit beiden Haenden nach vorn. Stoesst nur die
+breitere Seite am Helm an, versetze dort die [Aufhaengung](Unteranzug-Befestigung.md).
+So kannst du die schmalere Seite unveraendert lassen.
+
+Vergleiche [Spartans aus der Community](../References/Instagram.md#gebieter-und-spartans)
+fuer die Farbwirkung. Die Kopf- und Schulterprobe fuer den
+[Gebieter](Gebieter.md) folgt der Sangheili-Silhouette.
+
+## Vorlage im V4-Profil festhalten
+
 Halte deine Wahl im [Projektprofil](Mjolnir-Konfiguration.md) fest. Ein Referenzpaket gehoert zu genau einem Spiel, Ruestungstyp und
 Aussehen. Die mechanische Oeffnung ist eine eigene Interpretation und soll
 die geschlossene Silhouette der gewaehlten Vorlage erhalten.

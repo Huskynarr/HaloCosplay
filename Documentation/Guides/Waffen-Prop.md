@@ -1,160 +1,109 @@
-# Waffen-Prop (Master Chief)
+# Halo-Requisiten aus EVA-Foam planen
 
-> **Level:** [A] Anfaenger | [F] Fortgeschritten | [P] Profi  |  **Varianten:** alle  |  **Voraussetzungen:** Foam- oder 3D-Druck-Grundkenntnisse; Waffengesetz und Con-Regeln vorab pruefen
+Ein Energieschwert braucht Platz neben dem Bein, beim Needler kommen
+die Kristalle der Armschale nahe. Probiere die Pose mit dem fertigen
+Handschuh und einer flachen Pappform aus. So kannst du den Griff noch
+verschieben, bevor du zwei Seiten aus Foam zuschneidest.
 
-Ziel ist eine sichere, konforme Prop-Waffe mit authentischer Silhouette.
+Die Entwuerfe hier sind **funktionslose Foto- und Buehnenrequisiten**.
+Verwende weiche, abgerundete Formen ohne harte Kerne, spitze Einsaetze,
+Geschosse oder Flammeneffekte. Klaere vor dem Materialkauf, ob du
+die Requisite zur geplanten Veranstaltung mitnehmen kannst.
 
-## Typische Master Chief Waffen
+## Griffprobe mit Handschuh
 
-| Waffe | Groesse ca. | Schwierigkeit | Con-Kompatibilitaet |
-| --- | --- | --- | --- |
-| MA5 Assault Rifle | 80-90 cm | Mittel | Problematisch (realistisch) - siehe unten |
-| M6D Magnum | 25-30 cm | Einfach | Problematisch (Pistolenform) |
-| Energy Sword | 90-100 cm Klinge | Mittel | Gut (offensichtlich Sci-Fi) |
-| Gravity Hammer | 130-150 cm | Schwer | Gut (uebergroess, offensichtlich Prop) |
-| SPNKr Raketenwerfer | 100-120 cm | Schwer | Problematisch (realistischer Look) |
+1. Rolle einen Streifen Wellpappe locker auf. Umfasse ihn mit deinem
+   Kostuemhandschuh. Passe den Durchmesser an, bis die Finger bequem
+   schliessen und du die Rolle sofort wieder loslassen kannst.
+2. Markiere auf der Rolle beide Aussenkanten der Hand. Lege sie auf die
+   Seitenansicht deiner Requisite und zeichne die freie Griffflaeche ein.
+   Gib neben den Markierungen Platz fuer die Fingerplatten.
+3. Schneide den Umriss aus Karton und hefte die Rolle mit Krepp daran.
+   Halte das Modell vor die Brust und dann seitlich nach unten. Lass
+   beide Haltungen von der Seite fotografieren. Zeichne jede Beruehrung
+   mit Handplatte, Unterarm oder Bein direkt am Modell an.
+4. Versetze den Griff am Karton und wiederhole beide Posen. Pruefe bei
+   jeder Handhaltung die [Fuge am Handgelenk](../References/Inspirationen.md#handschuh-und-unterarm-verbinden).
 
-## Waffengesetz-Warnung
+## Energieschwert
 
-**Par. 42a WaffG:** Anscheinswaffen (Gegenstaende die Schusswaffen aehneln) duerfen NICHT offen in der Oeffentlichkeit getragen werden. Bussgelder bis 10.000 EUR.
+Zeichne eine Haelfte des **Energy Sword** auf gefaltetes Papier. Schneide
+die innere Aussparung zuerst und dann den Aussenrand. Klappe das Blatt auf
+und halte es vor einen dunklen Stoff. Bleibt zwischen den beiden Armen
+ein klarer Spalt? Wird er im Foto von der Faust verdeckt, versetze die
+Griffschablone. Runde beide Enden grosszuegig ab.
 
-**Fuer Convention-Props:**
-- IMMER in einem verschlossenen, blickdichten Behaeltnis transportieren
-  (das Gesetz verlangt verschlossen, nicht nur geschlossen: Schloss oder
-  Kabelbinder am Reissverschluss)
-- Am Veranstaltungsort auspacken, NICHT vorher
-- Regeln der konkreten Veranstaltung und Ausgabe vorab pruefen; manche
-  Veranstaltungen lassen keine Waffen-Props zu. Pruefliste: `Convention-Regeln.md`
-- Fotos vorab an Con senden fuer Freigabe
+Die [Ukonic-Leuchtreplik](../References/Instagram.md#energieschwert-needler-und-halterungen)
+ist eine Tischlampe. Nutze sie als Farbvorlage. Fuer den ersten
+Lichtvergleich reichen hellblauer Foam und ein weisser Streifen an
+der Innenkante. Pruefe mit dem [Gebieter-Kostuem](Gebieter.md), ob du
+beide Enden beim Absenken sehen kannst und sie den Boden freilassen.
 
-Keine Rechtsberatung; im Zweifel beim Veranstalter oder der zustaendigen
-Behoerde nachfragen.
+## Needler
 
-**Sicherste Waffen:** Energy Sword und Gravity Hammer - offensichtlich nicht-realistisch.
+Schneide zwei gleiche Seiten aus [EVA-Foam](Foam-Bau.md). Lege einen
+schmalen Streifen als Ruecken dazwischen und hefte ihn vorerst mit
+Krepp an. Markiere die Reihe der Kristalle auf dem Streifen.
 
-## Bauoptionen
+Stecke die Kristallform zuerst mit **einer** weichen, abgerundeten
+Foam-Lasche am hinteren Ende ab. Beuge die Hand im Handschuh nach oben.
+Beruehrt die Lasche den Unterarm, kuerze sie oder neige sie vom Arm weg.
+Erst danach folgen die uebrigen Laschen. Fotografiere die Reihe schraeg
+von vorne. Sind alle Zwischenraeume verschwunden, teste weniger Laschen
+mit groesserem Abstand. Rosa Seiten und eine helle Oberkante lassen die
+Form schon ohne Beleuchtung hervortreten.
 
-### Option 1: EVA-Foam + PVC-Kern (empfohlen fuer Cons)
+## MA5, MA40 und SMG als Attrappen
 
-**Vorteile:** Leicht, con-sicher, guenstig, stabil genug fuer Fotoshootings
+Zeichne fuer die breite Silhouette der MA5 oder MA40 zunaechst nur
+den oberen Umriss und die Griffpositionen auf Karton. Nimm die zweite
+Hand dazu. Stoesst die vordere Schulterplatte am Helm an, versetze die
+Markierung fuer die Hand zur Koerpermitte. Bleibt der Konflikt, nutze
+fuer das Foto eine tiefere Pose. Pruefe die Abmessungen erneut mit
+[Brustplatte und Schultern](../../BuildGuides/Armor/Step1.md).
 
-**MA5 Assault Rifle Bau-Ablauf:**
+Fuer die Anzeige reicht eine aufgemalte Zahl auf einem kleinen dunklen
+Foam-Rechteck. Wer die Lesbarkeit am Tisch mit einem Display vergleichen
+will, findet im Projekt ein [OLED-Beispiel fuer den Zaehler](../../Code/WeaponControl/ammo_counter.ino).
+Teste die Zifferngroesse aus der Entfernung der geplanten Aufnahme.
 
-1. **Kern:** PVC-Rohr (20 mm Durchmesser) auf ca. 80 cm zugeschnitten als Rueckgrat
-2. **Grundform:** 10 mm EVA-Foam-Platten um den Kern kleben (Kontaktkleber)
-   - Seitenprofile nach Referenzbild ausschneiden
-   - Oberseite und Unterseite aufbauen
-3. **Details:** 4-6 mm Foam fuer Magazin, Handgriff, Rails, Visieraufnahme
-4. **Kanten:** Mit Heissluftpistole (heat-seal) glaetten - verschliesst die Foam-Poren
-5. **Versiegelung:** 2-3 Schichten Plasti-Dip oder Mod Podge (Foam muss versiegelt sein vor Lackierung!)
-6. **Lackierung:** Grundierung > Dunkelgrau/Schwarz > Gunmetal Akzente > Weathering
+Bei einer SMG an der Huefte markierst du zuerst mit Krepp, wo deine
+Hand beim Gehen am Oberschenkel vorbeistreicht. Befestige einen leeren
+Pappkarton in der geplanten Groesse an einem Probegurt. Setze dich und
+pruefe, ob er gegen Brustplatte oder Stuhlkante drueckt. Der
+[Fidlock-Beitrag](../References/Instagram.md#energieschwert-needler-und-halterungen)
+zeigt eine Anordnung. Ob eine Halterung das fertige Teil haelt, bleibt
+am eigenen Modell zu pruefen.
 
-### Option 2: 3D-Druck
+## Druckdetails an der Foam-Schale
 
-**Vorteile:** Hoehere Detailtreue, exakte Nachbildung
+Fuer ein Ausstellungsmodell kannst du den Rahmen der Anzeige separat
+drucken. Nimm die Woelbung am Pappmodell mit einem Papierstreifen ab.
+Drucke auf dem H2C mit der 0,4-mm-Duese zuerst nur einen schmalen
+Querschnitt des PETG-Rahmens. Lege ihn quer auf einen gebogenen
+Foam-Rest. Kippelt die Probe oder steht eine Ecke ab, korrigiere die
+Unterseite im Modell. Mache eine [Klebeprobe](Klebetechniken.md) und
+biege den Rest nach dem Aushaerten wie beim Greifen.
 
-1. STLs herunterladen (Galactic Armory, 405th, Thingiverse)
-2. In Segmenten drucken (H2C Bauvolumen beachten)
-3. Zusammenkleben (CA + Epoxy)
-4. Schleifen > Filler > Grundierung > Lackierung
-5. PVC-Rohr innen als Verstaerkung (hohle Drucke sind zerbrechlich!)
-6. **ACHTUNG:** 3D-gedruckte Props sehen realistischer aus als Foam - erhoehtes Risiko bei Waffenkontrollen
+Das [MA40-Elektronikset von 3D Something Australia](https://3dsomethingaustralia.com/products/ma40-electronic-control-kit-only)
+ist ein Beispiel fuer eine vorverdrahtete Anzeige ohne gedrucktes
+Gehaeuse. Vergleiche Ausschnitt, Platinenmasse und Steckerposition mit
+deiner Schablone, bevor du etwas bestellst. Der aeltere Link zum
+[MA40-Modell auf MakerWorld](https://makerworld.com/en/models/2024592-halo-ma40-ammo-counter-galactic-armory)
+liess sich beim letzten Abgleich nicht oeffnen.
 
-### Option 3: Hybrid (Foam + 3D-Druck-Details)
+## Vor dem Transport
 
-Bester Kompromiss:
-- Grundkoerper aus Foam (leicht, con-sicher)
-- Detailteile 3D-gedruckt (Magazin, Visierung, Griff-Details)
-- Ergibt guten Detailgrad bei geringerem Gewicht
+Schicke dem Veranstalter ein Foto mit Massstab, Material, Gesamtlaenge
+und Hinweis auf abnehmbare Teile. Frage auch nach der Abgabe am Eingang
+und der Aufbewahrung. Eine fruehere Zulassung, eine bestimmte Farbe oder
+ein weiches Material garantieren keinen Einlass. Plane eine zweite Pose
+ohne Requisite. Nutze die [Pruefliste fuer deinen Termin](Convention-Regeln.md).
 
-## Con-sichere Gestaltung
-
-Damit Props auf Conventions nicht eingezogen werden:
-
-- **Farbe:** NICHT komplett schwarz/grau realistisch - deutliche Cosplay-Farben nutzen (Game-Gruen, Akzente)
-- **Oranger Tip:** Am "Lauf"-Ende ein oranges Element (nicht Pflicht in DE, aber hilfreich)
-- **Uebergroesse oder Untermass:** Props die 50% groesser oder kleiner sind als echte Waffen gelten eher als "offensichtlich Spielzeug"
-- **Leuchtende Elemente:** LEDs einbauen - macht den Prop-Charakter sofort klar
-- **Material sichtbar:** Foam-Textur oder 3D-Druck-Linien nicht komplett wegschleifen - zeigt dass es kein echtes Material ist
-
-## Elektronik (optional)
-
-### LEDs
-
-- Gruen/blau leuchtende Visierung (2-3 WS2812B LEDs)
-- Ammo-Counter Display (kleines OLED, anspruchsvoll aber episch)
-- Daten-LED am Magazin
-- Stromversorgung: kleiner LiPo oder AAA-Batterien im Griff
-
-### Sound
-
-- **DFPlayer Mini** (MP3-Player-Modul, ~3 EUR) + kleiner Lautsprecher
-- Halo-Sounds auf microSD laden
-- Taster am Griff als Trigger
-- Lautstaerke niedrig halten (Convention-Hoeflichkeit!)
-
-### Ammo-Counter: selbst bauen oder fertig kaufen
-
-Der OLED-Munitionszaehler (Schuss zaehlen, Nachladen, Magazingroesse) ist das
-ikonischste Waffen-Gimmick. Drei Wege:
-
-1. **Selbst bauen (DIY):** Unser Code laeuft fertig - `Code/WeaponControl/ammo_counter.ino`
-   (Arduino + SSD1306-OLED + Taster/Hall-Sensor, MA40/MA5-Magazingroessen). Guenstig,
-   voll anpassbar, du verstehst jedes Bauteil. Aufwand: Loeten + Flashen.
-2. **Fertiges Elektronik-Kit:** `3D Something Australia` verkauft vorgefertigte
-   "Electronic Control Kits" passend zu ihren Rifle-STLs (MA5B/MA5C/MA40/MA5D) -
-   vorverdrahtet, Firmware vorinstalliert, einzeln getestet. Sound + Anzeige,
-   ca. 180-250 AUD (MA40 ~110 USD). Plug-and-play, aber teurer und nicht offen.
-   https://3dsomethingaustralia.com/collections/eletronic-control-unit
-3. **Kostenlose STL-Vorlage:** MakerWorld "Halo MA40 Ammo Counter" (Core Matrix /
-   Galactic Armory) als druckbares Gehaeuse fuer die eigene Elektronik:
-   https://makerworld.com/en/models/2024592-halo-ma40-ammo-counter-galactic-armory
-
-STL-Quellen fuer die Waffe selbst (mit/ohne Firmware): `Resources/STL-Quellen.md`.
-
-## PMI Smoke Vest als Inspiration: Nebel aus der Waffe
-
-Die **PMI Smoke Vest / das On-Body Smoke System** ist eine gute Referenz fuer
-die Systemarchitektur: Der Fogger sitzt geschuetzt am Koerper und wird ueber
-flexible Schlaeuche zu frei waehlbaren Austrittspunkten gefuehrt. Fuer die
-Prop-Waffe uebernehmen wir dieses Prinzip, statt einen heissen und schweren
-Fogger in die Waffe einzubauen.
-
-### Empfohlener Aufbau
-
-1. **Fogger am Koerper:** Eine eigene, gut belueftete Tasche am Ruecken- oder
-   Hueftmodul nimmt Fogger, Fluid und dessen Akku auf. Die Tasche muss fuer
-   Akkuwechsel, Nachfuellen und eine schnelle Trennung erreichbar bleiben.
-2. **Schlaucharm zur Waffe:** Ein hitzebestaendiger Silikon- oder PU-Schlauch
-   laeuft unter dem Arm entlang. Ein Schnellverschluss am Unterarm oder
-   Vordergriff trennt die Waffe vom restlichen System.
-3. **Prop-Diffusor:** Am Laufende sitzt kein offener, realistischer Lauf,
-   sondern ein klar als Requisite erkennbarer, milchiger Muendungs- oder
-   Seitenauslassring. So verteilt sich der Nebel weich und kann mit einer
-   kleinen LED synchronisiert werden.
-4. **Drei Betriebsarten:** `Vest only` fuer die Duesen, `Weapon only` fuer
-   Fotos und `Both` fuer den kurzen Show-Impuls. Das Umschalten erfolgt per
-   verriegeltem Taster oder ueber das vorhandene Boost-Signal.
-
-### Wichtige Grenzen
-
-- Den beheizten Fogger, das Fluid und den Akku **nicht** in Griff, Magazin
-  oder Lauf der Waffe unterbringen: Hitze, Gewicht und Leckage gehoeren aus
-  dem Handmodul heraus.
-- Der Nebelauslass ist ein visueller Effekt fuer Fotos/Outdoor und macht die
-  Prop-Waffe nicht con-tauglicher. Veranstalterfreigabe und die Regeln aus
-  `Convention-Regeln.md` gelten weiterhin.
-- Fuer Conventions: Fogger deaktiviert lassen oder nur die kalte
-  Ultraschall-Variante verwenden, sofern der Veranstalter das ausdruecklich
-  erlaubt.
-
-## Sicherheits-Checkliste
-
-- [ ] Keine scharfen Kanten oder Spitzen
-- [ ] Keine Metallteile an Spitze/Klinge
-- [ ] Kein beweglicher Abzug (kann als "realistisch" gewertet werden)
-- [ ] Prop ist deutlich als kuenstlich erkennbar
-- [ ] Farbe/Finish nicht 100% realistisch (Game-Stil, nicht Milsim)
-- [ ] Gewicht angemessen (zu schwer = Verletzungsgefahr, zu leicht wirkt billig)
-- [ ] Transport in geschlossener Tasche geplant
-- [ ] Con-Regeln geprueft, ggf. Fotos eingesendet
+In Deutschland regelt [Paragraf 42a WaffG](https://www.gesetze-im-internet.de/waffg_2002/__42a.html)
+das Verbot des Fuehrens unter anderem von Anscheinswaffen und nennt
+Ausnahmen, etwa den Transport in einem verschlossenen Behaeltnis.
+Die [Begriffsbestimmungen in Anlage 1](https://www.gesetze-im-internet.de/waffg_2002/anlage_1.html)
+helfen bei der Einordnung. Klaere Zweifelsfaelle vor dem Transport mit
+der zustaendigen Behoerde. Veranstaltungsregeln und gesetzliche Vorgaben
+sind getrennt zu pruefen.

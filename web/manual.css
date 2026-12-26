@@ -40,7 +40,10 @@ main{width:100%;min-width:0;padding:clamp(1.7rem,3vw,3.8rem) clamp(2rem,4vw,4.6r
 .cover-copy{padding:clamp(1.45rem,2.7vw,3rem) 0 clamp(1.45rem,2.7vw,3rem) clamp(1.4rem,2.8vw,3rem);position:relative;z-index:1}
 .cover h1{font-size:clamp(2.35rem,4.35vw,4.8rem);letter-spacing:.015em;line-height:1;color:#f5fbfb}
 .cover h1 span{display:block;text-wrap:balance;color:var(--olive);font-size:.5em;letter-spacing:-.025em;line-height:1.2;margin-top:.2em}
-.cover p{max-width:47ch;color:#cfdee5;font-size:1.15rem;line-height:1.55;margin:1.2rem 0 1.7rem}
+.projects{display:grid;margin-top:1.3rem}
+.projects a,.source-links a{display:flex;align-items:center;min-height:44px;padding:.6rem 0;overflow-wrap:anywhere}
+.projects a{font-size:1.1rem;border-top:1px solid var(--line);font-weight:600}
+.source-links{display:flex;flex-wrap:wrap;gap:0 1.7rem;margin-top:.5rem}
 .cover img{display:block;width:100%;height:auto}
 .cover-links{display:flex;gap:.5rem 1.3rem;align-items:center;flex-wrap:wrap}
 .cover-links .text-link{min-height:44px;display:flex;align-items:center;color:var(--text)}
@@ -123,7 +126,6 @@ td:first-child{min-width:3rem}
 @media(min-width:62.01rem) and (max-width:78rem){
  #layout{grid-template-columns:17rem minmax(0,1fr)}
  .cover{grid-template-columns:1.35fr 1fr}
- .cover p{font-size:1.04rem}
  .paths{grid-template-columns:1fr 1fr}
  main{padding:1.8rem}
 }
@@ -146,7 +148,7 @@ td:first-child{min-width:3rem}
  .cover img{position:absolute;right:-5%;top:.2rem;width:43%}
  .cover h1{font-size:clamp(1.42rem,7.15vw,3.15rem);line-height:1.1;max-width:63%;min-height:24vw;display:flex;flex-direction:column;justify-content:center}
  .cover h1 span{font-size:max(1rem,.57em)}
- .cover p{font-size:1.035rem;margin:.95rem 0 1.15rem}
+ .projects a{font-size:1.035rem}
  .cover-links{align-items:flex-start;gap:.15rem .65rem}
  .cover-links .btn{width:100%}
  .cover-links .text-link{min-height:39px;margin:auto}

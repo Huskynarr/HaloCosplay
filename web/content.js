@@ -23,7 +23,7 @@ const CONTENT = {
   journeys: {
     V4: {
       label: 'V4 · Projektprofil',
-      tag: 'Lege Maße und Material für deine Rüstung fest. Das digitale Baupaket liefert Maße und einfache Hüllen für Passproben. Die sichtbaren Halo-Details modellierst du selbst.',
+      tag: 'Plane deine MJOLNIR-Rüstung mit Körpermaßen, Material und Ausstattung. Das Baupaket liefert einfache Hüllen für Passproben. Detailmodelle und Tests am realen Aufbau stehen noch aus.',
       steps: [
         setup, reference, measuring, chapter('Baupaket erzeugen', 'Mjolnir-Baupaket'),
         chapter('Prototypen planen', 'BuildGuides/Armor/Mjolnir-Prototypen.md'),
@@ -69,6 +69,16 @@ const CONTENT = {
   // Full library, grouped (variant-agnostic). Every entry points at a real file.
   categories: [
     {
+      name: "Figuren, Requisiten und Fahrzeuge",
+      items: [
+        reference,
+        chapter('Der Gebieter', 'Gebieter', 'Sangheili, Arbiter, Inquisidor, Halo 2 Anniversary'),
+        chapter('Waffen als Requisiten', 'Waffen-Prop', 'Energieschwert, Needler, MA5, MA40, SMG'),
+        chapter('Fahrzeugmodelle', 'Fahrzeuge', 'Warthog und Covenant Type-32 Ghost'),
+        chapter('Instagram-Funde nach Motiv', 'Documentation/References/Instagram.md', 'Spartans, Sangheili, Schuhmagnete, Fidlock, Fahrzeuge und Fremdreferenzen'),
+      ],
+    },
+    {
       name: "Bauteile und Vorlagen",
       items: [
         { title: "Rüstungsteile", file: "ruestungsteile", sub: "Bauteile, Material und Anleitungen" },
@@ -111,7 +121,6 @@ const CONTENT = {
         { title: "Klebetechniken", file: "Documentation/Guides/Klebetechniken.md" },
         { title: "Lackierung + Finishing", file: "Documentation/Guides/Lackierung-Finishing.md" },
         { title: "Unteranzug + Befestigung", file: "Documentation/Guides/Unteranzug-Befestigung.md" },
-        { title: "Waffen-Prop", file: "Documentation/Guides/Waffen-Prop.md" },
         { title: "Exoskelett als Konzept", file: "Documentation/Guides/Exoskelett.md" },
         { title: "Exoskelett-Eigenbau (X01)", file: "Documentation/Guides/Exoskelett-Eigenbau.md" },
       ],
@@ -155,7 +164,7 @@ const CONTENT = {
         chapter('Beispiel für eine Stückliste', 'Materials/Mjolnir-BOM.md'),
         { title: "Komponentenliste", file: "Materials/ShoppingList.md" },
         { title: "Material und Werkzeug", file: "Documentation/Guides/Materialien.md" },
-        { title: "Schuhe", file: "Materials/Shoes.md" },
+        chapter('Schuhabdeckung', 'Materials/Shoes.md', 'Schuhe, Magnete, Klett und freies Abrollen'),
         { title: "STL-Quellen", file: "Resources/STL-Quellen.md" },
       ],
     },
@@ -178,7 +187,6 @@ const CONTENT = {
       name: "Referenz",
       items: [
         { title: "Glossar", file: "Documentation/Guides/Glossar.md" },
-        { title: "Master Chief oder Mark VII?", file: "Documentation/Guides/Authentizitaet-Referenz.md" },
         { title: "Muster spiegeln und dokumentieren", file: "Documentation/Guides/Best-Practices.md" },
         { title: "Weitere Werkstatttechniken", file: "Documentation/Guides/Praxis-Tipps-Fortgeschritten.md" },
         { title: "LED-Visor-Forschung", file: "Documentation/Guides/LED-Visor-Forschung.md" },
@@ -196,11 +204,17 @@ const SHOPPING_FILES = new Set([
 
 // Published reading pages. Each topic has one address across all four paths.
 const articleGroups = {
+  'Figuren, Requisiten und Fahrzeuge': [
+    ['mark-vi-mark-vii', 'Authentizitaet-Referenz', 'Mark VI oder Mark VII als Cosplay-Vorlage?', 'Vergleiche Master Chief und deinen eigenen Spartan aus Halo Infinite. Teste Schulterform und Markierungen und finde die passenden Seiten im Mark-VII-Guide.', '2026-12-26'],
+    ['gebieter', 'Gebieter', 'Der Gebieter als Cosplay aus Halo 2 Anniversary', 'Zeichne das Kopfprofil des Sangheili auf Karton. Prüfe mit vier Papierkiefern, wie viel du siehst und wo der Helm beim Drehen die Schulter berührt.', '2026-12-26'],
+    ['requisiten', 'Waffen-Prop', 'Energieschwert, Needler und weitere Halo-Requisiten', 'Teste den Griff mit Handschuh und Armschale. Plane weiche Attrappen aus EVA-Foam für Fotos und kläre vor dem Bau die Regeln deiner Veranstaltung.', '2026-12-26'],
+    ['fahrzeuge', 'Fahrzeuge', 'Ghost und Warthog als Halo-Modelle bauen', 'Übertrage die Proportionen des Covenant Type-32 Ghost und des Warthog auf Karton. Baue Standmodelle und finde den Kamerawinkel für deine Fotoszene.', '2026-12-26'],
+    ['instagram', 'Documentation/References/Instagram.md', 'Halo-Cosplay auf Instagram nach Bauteil und Motiv', 'Finde Vorbilder für den Gebieter, Spartan-Rüstungen, Schuhabdeckungen, Requisiten und Fahrzeuge. Mit Links zu den Beiträgen und passenden Werkstattproben.', '2026-12-26'],
+  ],
   'Einstieg und Planung': [
     ['unterarmschale', 'Start-Hier', 'Erste Unterarmschale aus Papier bauen', 'Mit der A4-Druckvorlage prüfst du am Unterarm, wie lang deine Schiene sein darf und ob du für den Handschuh eine seitliche Öffnung brauchst.'],
     ['master-chief-ruestung', 'Komplett-Walkthrough', 'Master-Chief-Rüstung Schritt für Schritt bauen', 'Stimme Helm, Brust, Schultern und Beine aufeinander ab. Die Anprobe zeigt vor dem Lackieren, wo beim Sitzen oder Greifen Platz fehlt.'],
-    ['mark-vi-mark-vii', 'Authentizitaet-Referenz', 'Mark VI oder Mark VII als Cosplay-Vorlage?', 'Welche Halo-Infinite-Vorlagen passen zu Master Chief? Vergleiche die Kampagnenrüstung mit Mark VII und finde die PDF-Seiten für jedes Bauteil.'],
-    ['inspirationen', 'Documentation/References/Inspirationen.md', 'Inspirationen für dein Halo-Cosplay', 'So testest du Stiefel, Armbewegung und Rückenplatten vor dem 3D-Druck. Mit Ideen aus Halo Mark V, Iron Man und Iron Doom für Master Chiefs Mark VI GEN3.', '2026-12-19'],
+    ['inspirationen', 'Documentation/References/Inspirationen.md', 'Inspirationen für dein Halo-Cosplay', 'So testest du Stiefel, Armbewegung und Rückenplatten vor dem 3D-Druck. Mit Vorlagen für Spartans, den Gebieter und Requisiten sowie Quellen für CAD und Elektronik.', '2026-12-26'],
     ['foam-oder-3d-druck', 'Varianten', 'EVA-Foam oder 3D-Druck für die Rüstung?', 'Vergleiche Foam, Druck und Hybridbau für Helm, Schulter, Unterarm und Knie. So findest du den passenden Einstieg in die Bauwege V1 bis V4.'],
     ['kosten', 'Kosten', 'Was kostet eine Halo-Rüstung?', 'Berechne an Beispielen für Schaumstoff und Filament, was du verbrauchst und was du tatsächlich kaufen musst. Berücksichtige Werkzeug und Fehlversuche.'],
     ['bauzeit', 'Zeitplan', 'Wie lange dauert der Bau einer Cosplay-Rüstung?', 'Plane am Beispiel zweier Unterarmschalen, wie sich Handarbeit, Druckzeit, Liefertermine und Wartezeiten auf deinen Kalender auswirken.'],
@@ -227,7 +241,7 @@ const articleGroups = {
     ['torso', 'BuildGuides/Armor/Step1.md', 'Torso und Gliedmaßen für die Rüstung anpassen', 'Markiere Gelenke und Gurtpositionen auf dem Unteranzug. Teste mit Karton und kurzen Druckproben, wo deine Schalen Bewegungsraum brauchen.'],
     ['montage', 'BuildGuides/Armor/Step2.md', 'Gedruckte Rüstungsteile montieren', 'Setze die Rohteile zusammen und prüfe vor dem Finish, wie Schulter, Brust, Knie und Schienbein beim Anziehen und Bewegen zusammenspielen.'],
     ['befestigung', 'Unteranzug-Befestigung', 'Rüstung am Unteranzug und an Gurten befestigen', 'Finde die Gurtführung für Brust und Beine, hänge Schulter und Oberarm getrennt auf und teste die Verschlüsse mit Handschuhen.'],
-    ['schuhabdeckung', 'Materials/Shoes.md', 'Schuhabdeckungen für die Halo-Rüstung bauen', 'Passe die Rüstung an deine eigenen Schuhe an. Prüfe mit einer Schablone, wo sich der Fuß beim Abrollen beugt und wie viel Platz das Schienbein braucht.'],
+    ['schuhabdeckung', 'Materials/Shoes.md', 'Schuhabdeckungen für die Halo-Rüstung bauen', 'Passe Zehenkappe und Ferse an deinen Schuh an. Teste mit einer Papierprobe die Ballenfalte und vergleiche Klett und Magnet an der Zierlasche.', '2026-12-26'],
     ['einstieg', 'Mjolnir-Einstieg', 'Einstieg und Verschlüsse der Rüstung planen', 'Plane die Öffnung von Torso, Armen und Beinen. Prüfe am Muster, ob Hände, Kopf und Schuhe beim Anziehen genug Platz haben.'],
     ['anziehen', 'Mjolnir-Selbstanziehen', 'Die Rüstung selbst anziehen und ablegen', 'Teste Verschlüsse mit der freien Hand, lege die Reihenfolge der Schalen fest und probiere das Abnehmen der letzten Armschiene.'],
     ['details', 'Mjolnir-Detailgestaltung', 'Panellinien und Details der Halo-Rüstung übertragen', 'Vergleiche deine Vorlage mit Helm, Brustpanzer und Gliedmaßen. Plane Fugen, weiche Übergänge und sichtbare Markierungen vor dem Lackieren.'],
