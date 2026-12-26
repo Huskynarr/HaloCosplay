@@ -1,15 +1,16 @@
 # Halo-Cosplay fuer Spartans, Sangheili und Requisiten
 
 > Deutschsprachiges Handbuch fuer Master Chief, weitere Spartans, den Gebieter,
-> Buehnenrequisiten und Fahrzeugmodelle. Die Bauwege V1 bis V4 und das
-> parametrische CAD beziehen sich auf menschliche MJOLNIR-Ruestungen.
-> Keine fertigen Halo-Detailmodelle oder Hardwarefreigaben.
+> Buehnenrequisiten und Fahrzeugmodelle. V4 bleibt auf menschliche
+> MJOLNIR-Ruestungen begrenzt. Die CAD-Werkstatt bietet separate
+> Fanentwuerfe fuer alle Projekte. Druck- und Tragetests stehen aus.
 
 Web-App: https://huskynarr.is-a.dev/HaloCosplay/web/
 Repository: https://github.com/Huskynarr/HaloCosplay
 
 ## Figuren, Requisiten und Fahrzeuge
 
+- [CAD-Modelle, STL und A4-Schablonen](https://huskynarr.is-a.dev/HaloCosplay/web/modelle/)
 - [Master Chief und Mark VII](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/mark-vi-mark-vii/)
 - [Der Gebieter aus Halo 2 Anniversary](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/gebieter/)
 - [Energieschwert, Needler und weitere Requisiten](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/requisiten/)

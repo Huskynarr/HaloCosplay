@@ -1,20 +1,18 @@
-# Props
+# Requisiten
 
-Parametrische Prop-Modelle fuer den Master-Chief-Kosplay. Alle Modelle sind
-Konstruktionsmodelle ohne Freigabe; sie sind stumpf, ohne Spitze und ohne
-Funktion als Waffe.
+Fuer das [Energieschwert mit zwei Gabelarmen](../../web/modelle/#schwert)
+gibt es eine A4-Schablone und ein geteiltes Ausstellungsmodell. Die
+[CAD-Werkstatt](../Workshop/README.md) enthaelt ausserdem Needler, MA5,
+MA40, SMG und die Unterarmblende. Die starren Modelle sind funktionslos.
+Fuer die Kostuemprobe verwende die Papiervorlagen und weichen EVA-Foam.
 
-## Waffenrecht
+Pruefe vor dem Bau die Hinweise zu Transport und Veranstaltung im
+[Requisiten-Guide](../../Documentation/Guides/Waffen-Prop.md).
 
-Vor jedem Bau und Transport die WaffG- und Con-Regeln pruefen. Siehe
-[Waffen-Prop-Guide](../../Documentation/Guides/Waffen-Prop.md). Der Transport
-erfolgt immer blickdicht und am Veranstaltungsort erst ausgepackt.
+## Archiv mit Einzelklinge
 
-## Teile
-
-| Teil | Datei | Hinweis |
-| --- | --- | --- |
-| Energy Sword | energy_sword.stl | Con-sicher, offensichtlich Sci-Fi. Klinge stumpf, ohne Spitze. |
+Die Dateien `EnergySword.scad`, `EnergySword.blend` und `energy_sword.stl`
+zeigen die fruehere Form. Sie sind keine Freigabe fuer eine Veranstaltung.
 
 ## Export
 

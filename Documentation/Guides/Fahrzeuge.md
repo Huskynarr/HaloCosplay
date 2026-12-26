@@ -6,6 +6,12 @@ die Luecke zwischen den seitlichen Verkleidungen ueber die Silhouette.
 Beim Warthog faellt zuerst auf, wie gross die Reifen im Verhaeltnis zur
 Karosserie sind.
 
+Die [CAD-Bausaetze fuer Ghost und Warthog](../../web/modelle/#fahrzeuge)
+enthalten die Baugruppen als STEP und jedes Teil als STL. Der Ghost
+ist auf 250 mm Breite ausgelegt, der Warthog auf 250 mm Laenge. Lege
+beim Ghost zuerst den Sockel, beim Warthog den Rahmen auf die Platte.
+Pruefe an der 3D-Ansicht, auf welcher Seite die Anbauteile sitzen.
+
 Waehle eine Spielversion und sammle dazu eine Front-, Seiten- und
 Draufsicht. [Halopedia ordnet den Type-32 Ghost ein](https://www.halopedia.org/Type-32_Ghost).
 Die [Fahrzeugprojekte und Fanfilmszenen](../References/Instagram.md#ghost-warthog-und-filmszenen)

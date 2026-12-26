@@ -5,6 +5,12 @@ wirkt. Der Helm ragt nach hinten, die Kiefer stehen vor dem Gesicht und
 der Hals verschwindet zwischen den Schultern. Diese drei Formen kannst
 du auf dem Tisch abstimmen, bevor du einen tragbaren Kopf baust.
 
+In den [vier CAD-Paketen fuer den Gebieter](../../web/modelle/#gebieter)
+findest du den Kopf mit vier einzelnen Kiefern, den Torso und getrennte
+Arm- und Beinmodule. Beginne mit dem Sichtausschnitt auf A4. Halte
+ihn vor die Augen und zeichne die Unterkante an, bevor du den ersten
+Kiefer anheftest. Die Masse sind ein Beispiel fuer die tragende Person.
+
 Als Vorlage dient das [Cosplay von @julian_dvr_117](../References/Instagram.md#gebieter-und-spartans).
 Im Beitrag heisst die Figur **Inquisidor**, auf Englisch **Arbiter**.
 Nimm dazu ein Standbild aus der Kampagne von Halo 2 Anniversary.

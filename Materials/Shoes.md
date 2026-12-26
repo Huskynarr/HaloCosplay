@@ -6,6 +6,12 @@ Laufsohle bleiben unveraendert. Die kantige Form entsteht an Zehenkappe,
 Seiten und Ferse. Fuer den ersten Aufbau reichen Papier, Malerkrepp,
 Materialreste und die tatsaechlich vorgesehenen Baender.
 
+Bei den [CAD-Dateien fuer Schuhe und Laschen](../web/modelle/#schuhe-und-proben)
+findest du die Draufsicht beider Schuhe als A4-Vorlage. Stelle den Schuh
+darauf und markiere, wo er beim Abrollen knickt. Reicht die Kappe bis
+in diese Falte, kuerze zuerst das Papiermuster. Probiere das Band am
+kleinen Pruefstueck, bevor du beide Kappen druckst.
+
 ## Ausgangspunkt fuer alle Schuhformen
 
 Trage die Schuhe mit den Socken, die du spaeter im Kostuem nutzt. Gehe

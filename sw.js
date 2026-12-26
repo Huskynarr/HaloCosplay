@@ -4,7 +4,7 @@
  * or build evidence - it only keeps already published pages readable offline. */
 'use strict';
 
-const CACHE = 'halo-guide-v4-local-r9';
+const CACHE = 'halo-guide-v4-local-r10';
 const NETWORK_TIMEOUT_MS = 4000;
 const REFRESH_MS = 24 * 60 * 60 * 1000;
 const STAMP = new URL('__offline-guides-stamp', self.registration.scope).href;
@@ -30,11 +30,12 @@ const SHELL = [
   'Documentation/Guides/Skizzen/Schulter.svg',
   'Documentation/Guides/Skizzen/Unterarm.svg',
   'Materials/Hybrid-Beispiel.json', 'Materials/Mjolnir-BOM.json', 'Materials/Elektronik-Pruefliste.csv', 'Materials/DigiKey-Pruefliste.csv',
+  'web/modelle/', 'web/modelle/index.html', 'web/modelle/style.css', 'web/modelle/viewer.js',
   'web/werkstatt/', 'web/werkstatt/index.html', 'web/werkstatt/style.css', 'web/werkstatt/workshop.js', 'web/werkstatt/app.js',
   'web/skalierung/', 'web/skalierung/index.html', 'web/skalierung/style.css', 'web/skalierung/scale.js',
 ];
 // Large downloads stay network only: they would fill the cache without helping at a convention.
-const SKIP = /\.(glb|gltf|pdf|stl|blend|zip|3mf|scad)$/i;
+const SKIP = /\.(glb|gltf|pdf|stl|step|blend|zip|3mf|scad)$/i;
 
 function cacheable(url) {
   return !url.pathname.includes('/vendor/model-viewer-') && url.origin === self.location.origin && url.pathname.startsWith(new URL(self.registration.scope).pathname) &&

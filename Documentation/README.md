@@ -7,6 +7,10 @@
 - [Instagram-Verzeichnis](References/Instagram.md) mit Vorbildern nach Bauteil und Motiv
 - [Schuhabdeckung](../Materials/Shoes.md#magnete-an-der-schuhabdeckung) mit Klett oder Magnet an der Zierlasche
 
+In der [CAD-Werkstatt](../Design/Workshop/README.md) findest du fuer
+jedes Projekt die passende Baugruppe und Hinweise zur Massanpassung.
+Die [Modelle und Schablonen](../web/modelle/) nutzen Beispielmasse.
+
 ## MJOLNIR mit V4 planen
 
 [Digitales Baupaket erzeugen](Guides/Mjolnir-Baupaket.md): ein gemeinsamer

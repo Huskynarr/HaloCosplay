@@ -6,6 +6,12 @@ Lege beide Helmansichten nebeneinander und vergleiche den oberen
 Visierrand, die Wangen und den Uebergang zum Kinn, bevor du ein
 Schnittmuster oder eine Druckdatei auswaehlst.
 
+Mit den [CAD-Entwuerfen fuer Chief und Spartans](../../web/modelle/#mjolnir)
+kannst du die beiden Sichtoeffnungen bei 100 % auf Papier vergleichen.
+Mark VI GEN3 hat eine dreiteilige 117, Mark VII ein separates Abzeichen.
+Beide verwenden dieselben Arm- und Beinmodule. Die Entwuerfe sind
+vereinfachte Massproben mit eigenen Konturen.
+
 ## Master Chief oder eigener Spartan
 
 Fuer den [Aufbau von Master Chief](Komplett-Walkthrough.md) lege die

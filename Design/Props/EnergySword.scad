@@ -1,5 +1,5 @@
 
-// Energy Sword Prop - offensichtlich Sci-Fi, con-sicher.
+// Archivmodell mit einer Klinge. Gabelentwurf in Design/Workshop/props.py.
 // Konstruktionsmodell ohne Freigabe; Klinge ist stumpf und ohne Spitze.
 // Einheit mm. OpenSCAD 2021.01+.
 

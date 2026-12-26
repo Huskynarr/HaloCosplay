@@ -7,6 +7,11 @@
 | Energieschwert, Needler und weitere Requisiten | [Griff mit Handschuh testen](Documentation/Guides/Waffen-Prop.md) |
 | Covenant Type-32 Ghost und Warthog | [Standmodell aus Karton bauen](Documentation/Guides/Fahrzeuge.md) |
 
+Die [CAD-Werkstatt](Design/Workshop/README.md) enthaelt eigene
+[STEP-Baugruppen, STL-Dateien und Schablonen](web/modelle/dateien/)
+fuer alle vier Projekte. In der [Modelluebersicht](https://huskynarr.is-a.dev/HaloCosplay/web/modelle/)
+kannst du die Teile drehen und die PETG-Schaetzungen vergleichen.
+
 Das [Instagram-Verzeichnis](Documentation/References/Instagram.md) ordnet die
 Beitraege nach Motiv. Die [Werkstattproben](Documentation/References/Inspirationen.md)
 zeigen, welche Details sich auf die eigene Ruestung uebertragen lassen.

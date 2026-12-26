@@ -1,0 +1,49 @@
+Vor dem Druck
+-------------
+Die STEP-Baugruppe zeigt alle Bauteile an ihrem Platz. Die einzelnen
+STL-Dateien stehen bereits in Drucklage. Öffne sie einzeln in Millimetern.
+Wer alle STL auf dieselbe Platte zieht, verliert die Montagelage.
+Für den Zusammenbau am Rechner enthält Montage.json je Teil eine
+4×4-Matrix „placement“. Sie überführt STL-Koordinaten als Spaltenvektor
+(x, y, z, 1) in die Baugruppe. Maße und Koordinaten sind in Millimetern.
+
+Die Körpermaße sind ein Rechenbeispiel (180 cm). Die Entwürfe wurden
+digital geprüft. Ein realer Druck- oder Tragetest steht aus. Das Material
+ist kein Schutz für Kopf oder Körper. Keine Freigabe für Veranstaltungen.
+Falls eine PDF beiliegt, bei 100 % auf A4 drucken. Kontrolllinie 100 mm
+nachmessen. Reihen von oben nach unten mit 10 mm Überlappung auslegen.
+Die Schablonen zeigen Umrisse. Rundungen am gedruckten Teil können abweichen.
+
+H2C.csv nennt je STL den simulierten PETG-Verbrauch und die Zeit in Sekunden.
+Bambu Lab H2C, 0,4-mm-Düse, 0,20 mm Standard, Generic PETG, strukturierte
+PEI-Platte, automatische Baumstützen. Kontrolliere in deiner Schichtansicht
+besonders die erste Lage, ablösbare Stützen und freie Durchlässe. Drucke
+vor einer ganzen Schale einen Ausschnitt über einer Fuge oder einem Schlitz.
+
+Montage nach Bauteil
+--------------------
+* Rüstung und Schuhe. l und r gelten aus Sicht der tragenden Person.
+  v ist vorn, h hinten. An Brust, Bauch und Hüfte steht 1 für rechts und
+  2 für links. Am Bein liegt 1 unten und 2 oben. Richte geteilte Platten
+  mit Krepp aus. Hinterlege die innere Naht probeweise mit einem Stoffrest.
+  Die seitlichen Fugen zwischen Vorder- und Rückseite bleiben beweglich.
+  Erst 20-mm-Band einfädeln, dann am textilen Träger anheften und Länge
+  beim Hinsetzen, Greifen und Beugen markieren. Kniekehlen frei lassen.
+* Helm. Front und Heck getrennt halten. Teste am offenen Pappmuster,
+  ob Augen und Mund frei bleiben, die Füße sichtbar sind und du es mit
+  Handschuhen abnehmen kannst. Ein Helfer prüft die Öffnung von außen.
+  Bei eingeschränkter Sicht, Luftzufuhr oder Beweglichkeit abbrechen.
+* Schuhe. Lasche mit 15-mm-Band sichern, Kappe und Ferse separat am
+  Obermaterial halten. Die Sohle bleibt frei. Erst Klett probieren.
+  Für die optionale Tischprobe beide Pole vor dem Verschließen markieren.
+  Scheiben vollständig einschließen und den Deckel durch alle vier Löcher
+  vernähen. Lose Magnete von Kindern und Tieren fernhalten. Keine Last
+  über Magnete einleiten. Bei lockerer Naht die ganze Tasche abnehmen.
+* Requisiten. A und B mit der ebenen Seite zueinander ausrichten. Beide
+  Lagen erst trocken von Abschnitt 1 aus zusammensetzen. Beim Schwert
+  stehen o und u für den oberen und unteren Arm in der Papiervorlage.
+  Starre Teile bleiben in der Ausstellung. Für Kostüme weichen EVA-Foam
+  ohne festen Kern verwenden. Keine beweglichen Mechanismen vorgesehen.
+* Fahrzeuge. Erst die Basis auf eine ebene Platte setzen, dann beide Seiten
+  gleichzeitig ausrichten. A und B sind gegenüberliegende Seiten.
+  Verklebe erst nach der Stellprobe und einer Klebeprobe an einem Reststück.

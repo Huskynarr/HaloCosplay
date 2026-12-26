@@ -54,6 +54,7 @@ test('static links and section anchors resolve under the GitHub Pages subdirecto
   const files = new Map([...generated].map(([file, html]) => [directory + file, html]));
   files.set('web/index.html', read('web/index.html'));
   files.set('web/werkstatt/index.html', read('web/werkstatt/index.html'));
+  files.set('web/modelle/index.html', read('web/modelle/index.html'));
   files.set('web/skalierung/index.html', read('web/skalierung/index.html'));
   for (const [file, html] of files) {
     for (const [, href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -63,7 +64,7 @@ test('static links and section anchors resolve under the GitHub Pages subdirecto
       const target = decodeURIComponent(url.pathname.slice(new URL(base).pathname.length));
       const local = target.endsWith('/') ? target + 'index.html' : target;
       assert.ok(fs.existsSync(path.join(root, local)), file + ': ' + href);
-      if (url.hash && (local.startsWith(directory) || local === 'web/werkstatt/index.html')) {
+      if (url.hash && (local.startsWith(directory) || local === 'web/werkstatt/index.html' || local === 'web/modelle/index.html')) {
         assert.ok(files.get(local)?.includes('id="' + url.hash.slice(1) + '"'), file + ': ' + href);
       }
     }

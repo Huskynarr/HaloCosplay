@@ -5,6 +5,12 @@ die Kristalle der Armschale nahe. Probiere die Pose mit dem fertigen
 Handschuh und einer flachen Pappform aus. So kannst du den Griff noch
 verschieben, bevor du zwei Seiten aus Foam zuschneidest.
 
+Die [Vorlagen fuer sechs Requisiten](../../web/modelle/#requisiten)
+lassen sich auf A4 ausdrucken. Beginne beim Schwert mit der Seite,
+die den Griff zeigt. Die 100-mm-Linie muss nach dem Druck stimmen.
+Fuer den Auftritt bleibst du bei weichem EVA. Die starren CAD-Bausaetze
+sind fuer die Ausstellung gedacht.
+
 Die Entwuerfe hier sind **funktionslose Foto- und Buehnenrequisiten**.
 Verwende weiche, abgerundete Formen ohne harte Kerne, spitze Einsaetze,
 Geschosse oder Flammeneffekte. Klaere vor dem Materialkauf, ob du
