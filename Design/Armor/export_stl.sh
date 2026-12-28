@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Exportiert alle MJOLNIR-Ruestungsteile als STL. Benoetigt OpenSCAD.
-# Aufruf: ./Design/Armor/export_stl.sh [pfad-zu-openscad]
+# Aufruf: ./Design/Armor/export_stl.sh [pfad-zu-openscad] [Zielordner]
 set -euo pipefail
 
 OPENSCAD="${1:-openscad}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-OUT_DIR="${SCRIPT_DIR}/STL"
+OUT_DIR="${2:-${SCRIPT_DIR}/STL}"
 
 mkdir -p "${OUT_DIR}"
 
@@ -15,13 +15,8 @@ parts=(helmet visor chest back shoulder_l shoulder_r
 
 for part in "${parts[@]}"; do
     echo "Exportiere ${part} ..."
-    if [[ "${part}" == boot_* ]]; then
-        "${OPENSCAD}" -o "${OUT_DIR}/armor-${part}.stl" -D "part=\"${part}\"" -D '$fn=24' \
-            "${SCRIPT_DIR}/MasterChiefArmor.scad"
-    else
-        "${OPENSCAD}" -o "${OUT_DIR}/armor-${part}.stl" -D "part=\"${part}\"" \
-            "${SCRIPT_DIR}/MasterChiefArmor.scad"
-    fi
+    "${OPENSCAD}" --hardwarnings --export-format binstl -o "${OUT_DIR}/armor-${part}.stl" \
+        -D "part=\"${part}\"" "${SCRIPT_DIR}/MasterChiefArmor.scad"
 done
 
 echo "Fertig: ${OUT_DIR}"

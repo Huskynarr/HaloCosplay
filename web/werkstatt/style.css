@@ -1,0 +1,41 @@
+main{max-width:70rem;margin:0 auto;padding:clamp(1rem,4vw,3rem) clamp(.9rem,3vw,2rem) 4rem}
+p,li{max-width:74ch;line-height:1.55;font-size:1.07rem;overflow-wrap:anywhere}
+li{margin-block:.65rem}
+#tabs,.actions{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+#tabs{padding-block:1rem;margin:1.2rem 0 1.8rem;border-block:1px solid var(--line);scroll-margin-top:.8rem}
+#tabs a{min-height:44px;display:flex;align-items:center;padding:.5rem .85rem;text-decoration:none;border:1px solid var(--line);border-radius:.32rem;background:var(--panel)}
+#tabs a:hover{border-color:var(--hud)}
+#tabs [aria-current]{background:var(--armor-light);color:var(--bg);font-weight:600}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,4vw,3rem);align-items:start}
+form,figure{padding:1.25rem;background:var(--panel);border:1px solid var(--line);border-radius:.65rem;margin:0 0 1rem}
+form{display:grid;gap:.9rem;max-width:48rem}
+form h3,form p{margin:0}
+form button{justify-self:start}
+label{display:flex;align-items:center;justify-content:space-between;gap:.65rem;overflow-wrap:anywhere}
+input{width:7.25rem;flex-shrink:0;font-variant-numeric:tabular-nums}
+fieldset{display:grid;gap:.85rem;border:0;padding:0;min-width:0;margin:0}
+legend{font-weight:600;color:var(--hud);padding:0 0 1rem}
+output{display:block;color:var(--armor-light);font-size:1.12rem;font-weight:600;border-top:1px solid var(--line);padding-top:.9rem}
+#preview svg{display:block;width:100%;height:auto;max-height:34rem}
+figcaption{margin-top:.7rem;color:var(--dim)}
+footer{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--dim)}
+#piece{width:100%;margin:.5rem 0 1.2rem}
+#preview svg+svg{margin-top:1rem}
+#paper fieldset[hidden]{display:none}
+#record label,.load{display:grid;justify-content:stretch;gap:.3rem;min-width:0}
+#record input,#record select,#record textarea,.load input{width:100%;min-width:0}
+#entries p{white-space:pre-line}
+#entries li{margin-block:1.4rem}
+#message{color:var(--gold)}
+@media(max-width:50rem){.columns{grid-template-columns:1fr}#tabs a{padding:.45rem .65rem}form,figure{padding:.85rem}}
+@media(max-width:24rem){label{display:grid;justify-content:stretch}input{width:100%}}
+@page{size:A4 portrait;margin:0}
+@media print{
+  :root{background:white;color:black}
+  body:has(#preview svg) :is(header,.skip-link,main>h1,main>p,#tabs,#schnitt .columns>div,#schnitt>h3,#schnitt>ol,figcaption,footer){display:none}
+  body:has(#preview svg) :is(main,#tools,#schnitt,.columns,figure,#preview){display:block;padding:0;margin:0;border:0;max-width:none;background:white}
+  body:has(#preview svg) #preview svg{width:210mm;height:297mm;max-height:none;margin:0;break-inside:avoid}
+  #preview svg+svg{break-before:page}
+  body:has(#schnitt[hidden]) #schnitt{display:none!important}
+  body:has(#schnitt[hidden]) #tabs,body:has(#schnitt[hidden]) footer{display:none}
+}

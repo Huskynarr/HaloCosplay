@@ -20,6 +20,7 @@
 
   function current() { return records.find(record => record.id === active); }
   function message(text = '', error = false) {
+    $('message').classList.remove('pending');
     $('message').textContent = text;
     $('message').classList.toggle('error', error);
   }
@@ -54,67 +55,6 @@
       return false;
     }
   }
-  function keepBackup(raw) {
-    try { localStorage.setItem(BACKUP_KEY, raw); return true; } catch (error) { return false; }
-  }
-  function backupControl() {
-    let raw = null;
-    try { raw = localStorage.getItem(BACKUP_KEY); } catch (error) { raw = null; }
-    const existing = $('backup-download');
-    if (!raw) { if (existing) existing.remove(); return; }
-    if (existing) return;
-    const button = document.createElement('button');
-    button.type = 'button'; button.id = 'backup-download';
-    button.textContent = 'Sicherung der frueheren Browserkopie herunterladen';
-    button.addEventListener('click', () => {
-      let stored = null;
-      try { stored = localStorage.getItem(BACKUP_KEY); } catch (error) { stored = null; }
-      if (!stored) { message('Keine Sicherung mehr vorhanden.', true); backupControl(); return; }
-      const url = URL.createObjectURL(new Blob([stored], {type: 'application/json'})), link = document.createElement('a');
-      link.href = url; link.download = 'mjolnir-browserkopie-sicherung.local.json';
-      document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-      message('Download gestartet: ' + link.download + '. Die Datei enthaelt die damals gespeicherten Koerpermasse.');
-    });
-    $('privacy').insertAdjacentElement('afterend', button);
-  }
-  function restore() {
-    let raw = null;
-    try {
-      if (localStorage.getItem(CONSENT_KEY) !== 'yes') return;
-      raw = localStorage.getItem(DATA_KEY);
-      if (!raw || raw.length > MAX_BYTES) throw new Error('Browserkopie fehlt oder ist zu gross.');
-      const saved = JSON.parse(raw);
-      if (saved.schema_version !== 1 || !Array.isArray(saved.profiles) || !saved.profiles.length || saved.profiles.length > 100) throw new Error('Unbekanntes Speicherformat.');
-      const ids = new Set();
-      let added = 0, dropped = 0;
-      const restored = saved.profiles.map(record => {
-        if (!record || typeof record.id !== 'string' || !/^[A-Za-z0-9-]{1,80}$/.test(record.id) || ids.has(record.id)) throw new Error('Ungueltige Profil-ID.');
-        ids.add(record.id);
-        try { return {id: record.id, data: CORE.imported(record.data, schema), dirty: false}; }
-        catch (strict) {
-          // Written under an older schema: upgrade the structure, then validate again.
-          const upgraded = CORE.migrate(record.data, schema);
-          const data = CORE.imported(upgraded.profile, schema);
-          added += upgraded.added.length; dropped += upgraded.dropped.length;
-          return {id: record.id, data, dirty: true};
-        }
-      });
-      records = restored;
-      active = ids.has(saved.active) ? saved.active : records[0].id;
-      persistent = true; $('persist').checked = true;
-      $('privacy').textContent = 'Zuvor aktivierte Browser-Speicherung ist eingeschaltet. Gespeicherte Profile wurden geladen.';
-      if (added || dropped) {
-        const kept = keepBackup(raw);
-        message('Gespeicherte Profile wurden an das aktuelle Formular angepasst: ' + added + ' Felder leer ergaenzt, ' + dropped + ' unbekannte Felder entfernt. ' +
-          (kept ? 'Die unveraenderte fruehere Kopie bleibt als Sicherung im Browser.' : 'Eine Sicherung der frueheren Kopie konnte nicht angelegt werden; vor dem Weiterarbeiten exportieren.'), !kept);
-      }
-    } catch (error) {
-      // Keep the unreadable copy: enabling storage again would otherwise replace it.
-      const kept = raw ? keepBackup(raw) : false;
-      message('Browserkopie konnte nicht geladen werden. ' + (kept ? 'Sie bleibt als Sicherung im Browser erhalten und kann unten heruntergeladen werden. ' : 'Sie wurde nicht ueberschrieben; Speicherung erst nach einem Export wieder einschalten. ') + error.message, true);
-    }
-    backupControl();
-  }
   function options(select, values, selected) {
     select.replaceChildren();
     values.forEach(([value, label]) => {
@@ -126,20 +66,22 @@
   function profileList() {
     options($('profiles'), records.map(record => [record.id, record.data.profile || '(Name fehlt)']), active);
   }
-  function changed() {
+  function changed(kind) {
     current().dirty = true;
-    profileList(); summary(); save();
+    if (kind === 'name') $('profiles').selectedOptions[0].textContent = current().data.profile || '(Name fehlt)';
+    summary(kind === 'build'); save();
   }
   function numberField(container, key, definition, section) {
     const wrap = document.createElement('div'), label = document.createElement('label');
     const input = document.createElement('input'), hint = document.createElement('small'), error = document.createElement('small');
     const path = section + '.' + key, fieldId = section + '-' + key;
-    label.htmlFor = fieldId; label.textContent = definition.label + ' (mm)';
+    label.htmlFor = fieldId; label.textContent = window.SuitRegions.label(definition.label) + ' (mm)';
     input.id = fieldId; input.type = 'number'; input.inputMode = 'decimal'; input.step = 'any';
     input.min = definition.min; input.max = definition.max; input.autocomplete = 'off';
     input.value = current().data[section][key] === null ? '' : current().data[section][key];
     hint.id = fieldId + '-hint'; hint.textContent = definition.min + '-' + definition.max + ' mm';
     error.id = fieldId + '-error'; error.className = 'field-error';
+    input.setAttribute('aria-invalid', 'false');
     input.setAttribute('aria-describedby', hint.id + ' ' + error.id);
     input.addEventListener('input', () => {
       const value = input.validity.badInput ? NaN : input.value === '' ? null : Number(input.value);
@@ -159,49 +101,62 @@
       const label = document.createElement('label'), select = document.createElement('select');
       label.textContent = definition.label; select.id = 'build-' + key; label.htmlFor = select.id;
       options(select, definition.options.map(value => [value, LABELS[value] || value]), profile.build[key]);
-      select.addEventListener('change', () => { current().data.build[key] = select.value; changed(); });
+      select.addEventListener('change', () => { current().data.build[key] = select.value; changed('build'); });
       label.appendChild(select); $('build').appendChild(label);
     });
     Object.entries(schema.feature_fields).forEach(([key, definition]) => {
       const label = document.createElement('label'), input = document.createElement('input'), span = document.createElement('span');
       label.className = 'check'; input.type = 'checkbox'; input.checked = profile.build.features[key]; input.id = 'feature-' + key;
       span.textContent = definition.label;
-      input.addEventListener('change', () => { current().data.build.features[key] = input.checked; changed(); });
+      input.addEventListener('change', () => { current().data.build.features[key] = input.checked; changed('build'); });
       label.append(input, span); $('features').appendChild(label);
     });
     const groups = new Map();
     Object.entries(schema.measurements).forEach(([key, definition]) => {
       if (!groups.has(definition.group)) {
         const fieldset = document.createElement('fieldset'), legend = document.createElement('legend'), grid = document.createElement('div');
-        fieldset.className = 'measurement-group'; legend.textContent = definition.group; grid.className = 'fields';
-        fieldset.append(legend, grid); $('measurements').appendChild(fieldset); groups.set(definition.group, grid);
+        fieldset.className = 'measurement-group'; legend.textContent = definition.group === 'Koerper' ? 'Körpergröße' : definition.group;
+        const back = document.createElement('a'); back.href = '#project'; back.textContent = 'Zur Grafik'; grid.className = 'fields';
+        fieldset.append(legend, back, grid); $('measurements').appendChild(fieldset); groups.set(definition.group, grid);
       }
       numberField(groups.get(definition.group), key, definition, 'measurements_mm');
     });
     Object.entries(schema.allowances).forEach(([key, definition]) => numberField($('allowances'), key, definition, 'allowances_mm'));
-    summary();
+    summary(true);
   }
   function guide(title, file) {
     const item = document.createElement('li'), link = document.createElement('a');
-    link.textContent = title; link.href = '../index.html#' + file;
+    link.textContent = title; link.href = '../index.html#' + file; link.target = '_blank'; link.rel = 'noopener';
     item.appendChild(link); $('guides').appendChild(item);
   }
-  function summary() {
+  function write(id, text) {
+    const el = $(id);
+    if (el.textContent !== text) el.textContent = text;
+  }
+  let missingKeys;
+  function summary(buildChanged) {
     const profile = current().data, report = CORE.inspect(profile, schema), total = Object.keys(schema.measurements).length;
-    const valid = Object.entries(schema.measurements).filter(([key, range]) => {
-      const value = profile.measurements_mm[key];
-      return typeof value === 'number' && Number.isFinite(value) && value >= range.min && value <= range.max;
-    }).length;
-    $('count').textContent = valid + ' / ' + total;
-    $('progress').max = total; $('progress').value = valid;
-    $('kind').textContent = profile.status === 'synthetic' ? 'SYNTHETISCHE DEMO' : profile.status === 'measured' ? 'SELBSTAUSKUNFT' : 'MESSWERTE OFFEN';
-    $('status-label').textContent = profile.status === 'synthetic' ? 'Demo: keine realen Koerpermasse.' : profile.status === 'measured' ? 'Messwerte als selbst gemessen gekennzeichnet.' : 'Messwerte noch nicht als vollstaendig gemessen gekennzeichnet.';
-    $('missing-summary').textContent = report.missing.length + ' offene Messwerte; ' + report.errors.length + ' Eingabefehler.';
-    $('missing').replaceChildren();
-    report.missing.forEach(key => { const item = document.createElement('li'); item.textContent = schema.measurements[key].label; $('missing').appendChild(item); });
-    if (!report.missing.length) { const item = document.createElement('li'); item.textContent = 'Keine leeren Messfelder. Eingabefehler und Messherkunft gesondert beachten.'; $('missing').appendChild(item); }
-    fields.forEach(({input, error}) => { input.setAttribute('aria-invalid', 'false'); error.textContent = ''; });
-    $('name').setAttribute('aria-invalid', 'false'); $('errors').replaceChildren();
+    const regions = window.SuitRegions(profile, schema, report);
+    const valid = regions.valid;
+    window.ProfileMap.update(profile, regions, LABELS);
+    write('count', valid + ' / ' + total);
+    if ($('progress').max !== total) $('progress').max = total;
+    if ($('progress').value !== valid) $('progress').value = valid;
+    write('kind', profile.status === 'synthetic' ? 'SYNTHETISCHE DEMO' : profile.status === 'measured' ? 'SELBSTAUSKUNFT' : regions.invalid ? 'EINGABEN PRÜFEN' : regions.missing ? 'MESSWERTE OFFEN' : 'HERKUNFT OFFEN');
+    write('status-label', profile.status === 'synthetic' ? 'Demo: keine realen Körpermaße.' : profile.status === 'measured' ? 'Messwerte als selbst gemessen gekennzeichnet.' : 'Messwerte noch nicht als vollständig gemessen gekennzeichnet.');
+    write('missing-summary', report.missing.length + ' offene Messwerte; ' + report.errors.length + ' Eingabefehler.');
+    const keys = report.missing.join();
+    if (missingKeys !== keys) {
+      missingKeys = keys;
+      $('missing').replaceChildren();
+      report.missing.forEach(key => { const item = document.createElement('li'); item.textContent = window.SuitRegions.label(schema.measurements[key].label); $('missing').appendChild(item); });
+      if (!report.missing.length) { const item = document.createElement('li'); item.textContent = 'Keine leeren Messfelder. Eingabefehler und Messherkunft gesondert beachten.'; $('missing').appendChild(item); }
+    }
+    fields.forEach(({input, error}) => {
+      if (error.textContent) { input.setAttribute('aria-invalid', 'false'); error.textContent = ''; }
+    });
+    if ($('name').ariaInvalid !== 'false') $('name').ariaInvalid = 'false';
+    if ($('errors').firstChild) $('errors').replaceChildren();
     report.errors.forEach(issue => {
       if (fields.has(issue.field)) { const field = fields.get(issue.field); field.input.setAttribute('aria-invalid', 'true'); field.error.textContent = issue.message; }
       if (issue.field === 'profile') $('name').setAttribute('aria-invalid', 'true');
@@ -209,6 +164,7 @@
     });
     $('export').disabled = report.errors.length > 0;
     $('confirm').disabled = report.errors.length > 0 || report.missing.length > 0 || profile.status === 'synthetic' || profile.status === 'measured';
+    if (!buildChanged) return;
     $('guides').replaceChildren();
     guide('Messung und Passprobe', 'Documentation/Guides/Mjolnir-Massanpassung.md');
     guide(profile.build.material === 'foam' ? 'Schaumstoff konstruieren' : 'Schalen und Verbindungen ausarbeiten', profile.build.material === 'foam' ? 'Documentation/Guides/Foam-Bau.md' : 'Documentation/Guides/Mjolnir-Fertigung.md');
@@ -220,16 +176,29 @@
     if (profile.build.fog_system !== 'none') guide('Nebelmodul, Einkauf und Pruefung', 'Documentation/Guides/Elektronik-Schubduesen.md');
     if (profile.build.features.lighting || profile.build.features.audio) guide('Elektronik und Strombudget', 'Documentation/Guides/Mjolnir-Elektronik.md');
   }
-  async function json(url) {
-    const response = await fetch(url, {credentials: 'omit'});
+  async function json(url, credentials = 'omit') {
+    const response = await fetch(url, {credentials});
     if (!response.ok) throw new Error('Datei nicht erreichbar: ' + url + ' (HTTP ' + response.status + ')');
     return response.json();
   }
   function events() {
-    $('profiles').addEventListener('change', () => { active = $('profiles').value; render(); save(); });
-    $('name').addEventListener('input', () => { current().data.profile = $('name').value; changed(); });
+    $('offline-tools').hidden = !('serviceWorker' in navigator);
+    $('offline').onclick = async () => {
+      $('offline').disabled = true;
+      const status = $('offline-state');
+      status.textContent = 'Kapitel und Website werden gespeichert …';
+      try {
+        const {saveSite} = await import('./offline.js');
+        const count = await saveSite();
+        status.textContent = 'Profilansicht und ' + count + ' Kapitel offline verfügbar. Deine Eingaben bleiben davon getrennt.';
+      } catch {
+        status.textContent = 'Offline-Kopie unvollständig. Verbindung und freien Speicher prüfen und erneut versuchen.';
+      } finally { $('offline').disabled = false; }
+    };
+    $('profiles').addEventListener('change', () => { active = $('profiles').value; message(''); render(); save(); });
+    $('name').addEventListener('input', () => { current().data.profile = $('name').value; changed('name'); });
     $('new').addEventListener('click', () => {
-      try { add(CORE.create(schema, 'Profil-' + (records.length + 1))); message('Leeres Profil angelegt. Alle Koerpermasse sind unbekannt.'); }
+      try { add(CORE.create(schema, 'Profil-' + (records.length + 1))); message('Leeres Profil angelegt. Alle Körpermaße sind unbekannt.'); }
       catch (error) { message(error.message, true); }
     });
     $('demo').addEventListener('click', async () => {
@@ -237,7 +206,7 @@
       try {
         const profile = CORE.imported(await json('../../Design/Parametric/Profiles/Demo.json'), schema);
         if (profile.status !== 'synthetic') throw new Error('Die Demoquelle ist nicht als synthetisch gekennzeichnet.');
-        add(profile); message('Synthetisches Demoprofil geladen. Fuer reale Messwerte ein leeres Profil anlegen.');
+        add(profile); message('Demo mit erfundenen Maßen geladen. Nutze für eigene Werte ein leeres Profil.');
       } catch (error) { message(error.message, true); }
       finally { $('demo').disabled = false; }
     });
@@ -258,7 +227,7 @@
         const url = URL.createObjectURL(blob), link = document.createElement('a');
         link.href = url; link.download = profile.profile.replace(/ /g, '-') + '.local.json';
         document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-        current().dirty = false; message('Download gestartet: ' + link.download + '. Das Profil enthaelt die eingetragenen Koerpermasse.');
+        current().dirty = false; message('Download gestartet: ' + link.download + '. Das Profil enthaelt die eingetragenen Körpermaße.');
       } catch (error) { message(error.message, true); }
     });
     $('confirm').addEventListener('click', () => {
@@ -277,7 +246,7 @@
       persistent = $('persist').checked;
       if (persistent) save();
       else {
-        try { localStorage.removeItem(DATA_KEY); localStorage.removeItem(CONSENT_KEY); localStorage.removeItem(BACKUP_KEY); backupControl(); message('Browserkopie entfernt. Aktuelle Profile bleiben bis zum Neuladen im Arbeitsspeicher.'); }
+        try { localStorage.removeItem(DATA_KEY); localStorage.removeItem(CONSENT_KEY); localStorage.removeItem(BACKUP_KEY); $('backup-download')?.remove(); message('Browserkopie entfernt. Aktuelle Profile bleiben bis zum Neuladen im Arbeitsspeicher.'); }
         catch (error) { message('Browserkopie konnte nicht entfernt werden. Website-Daten in den Browser-Einstellungen loeschen.', true); }
         records.forEach(record => { record.dirty = true; });
         $('privacy').textContent = 'Nur Arbeitsspeicher: Eingaben gehen beim Neuladen verloren. JSON-Export sichert das aktive Profil.';
@@ -287,12 +256,29 @@
   }
   async function start() {
     try {
-      schema = await json('../../Design/Parametric/ProfileSchema.json');
-      message(''); restore();
+      // Match the anonymous preload so the browser can reuse its response.
+      schema = await json('../../Design/Parametric/ProfileSchema.json', 'same-origin');
+      message('');
+      let consent = false;
+      try { consent = localStorage.getItem(CONSENT_KEY) === 'yes'; }
+      catch { message('Kein Zugriff auf den Browserspeicher. Profile bleiben im Arbeitsspeicher.'); }
+      if (consent) {
+        const {restore} = await import('./restore.js');
+        const saved = restore(schema, DATA_KEY, BACKUP_KEY, MAX_BYTES, message);
+        if (saved) {
+          records = saved.records;
+          active = saved.active;
+          persistent = true;
+        }
+      }
       if (!records.length) records.push({id: id(), data: CORE.create(schema), dirty: false});
       if (!active) active = records[0].id;
-      events(); render(); $('workspace').hidden = false;
+      window.ProfileMap.init(); events(); render();
+      $('preview').inert = false;
+      $('workspace').hidden = false;
     } catch (error) {
+      $('kind').textContent = 'Profil nicht geladen';
+      $('count-map').textContent = '';
       if (window.HaloMonitoring) window.HaloMonitoring.captureException(error, 'configurator-start');
       message('Konfigurator konnte nicht starten. Das Repository ueber einen lokalen HTTP-Server oder GitHub Pages oeffnen; file:// unterstuetzt das Nachladen des Schemas nicht. ' + error.message, true);
     }

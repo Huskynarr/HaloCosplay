@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-09-11",
+  "updated_on": "2026-12-19",
   "affiliate": {
     "amazon_de_tag": "huskynarr-21",
-    "disclosure": "Als Amazon-Partner verdient der Betreiber an qualifizierten Verkaeufen. Amazon-Suchen sind als Affiliate gekennzeichnet; Herstellerlinks enthalten keine Partnerkennung."
+    "disclosure": "Als Amazon-Partner verdient der Betreiber an qualifizierten Verkäufen. Nur die gekennzeichneten Amazon.de-Suchen verwenden den Partnercode. Hersteller und DigiKey sind direkt verlinkt."
   },
   "categories": [
     {
@@ -441,8 +441,8 @@
       "name": "Noctua NF-A4x10 5V PWM",
       "category": "comfort",
       "status": "candidate",
-      "compatibility": "5-V-Version, kein 12-V-Ersatz. Rahmen 40 x 40 mm; Bauraum inklusive Auflagen laut Datenblatt bis 12 mm. Luftweg und Geraeusch im Helm pruefen.",
-      "quantity_note": "Nach Luftweg, Start: 2",
+      "compatibility": "5 V PWM, vierpolig. USB-A-Adapter im Lieferumfang. Maximal 0,07 A pro Lüfter laut Noctua. Mit Auflagen 40 × 40 × 12 mm einplanen. Vor dem zweiten Lüfter Luftweg, Geräusch und Abschaltautomatik der Quelle am Tisch prüfen.",
+      "quantity_note": "1 für die Tischprobe, bei Bedarf insgesamt 2 am Helm",
       "guides": [
         "Documentation/Guides/Elektronik-Luefter.md",
         "Documentation/Guides/Mjolnir-Einbauplan.md",
@@ -458,7 +458,7 @@
           "url": "https://www.noctua.at/en/products/nf-a4x10-5v-pwm/specifications",
           "kind": "manufacturer",
           "affiliate": false,
-          "checked_on": "2026-09-11"
+          "checked_on": "2026-12-19"
         },
         {
           "label": "Amazon-Suche (Affiliate)",
@@ -499,11 +499,11 @@
     },
     {
       "id": "comfort-bank",
-      "name": "USB-Powerbank fuer 5-V-Komfortversorgung",
+      "name": "USB-Powerbank für die 5-V-Lüftung",
       "category": "power",
       "status": "specification",
-      "compatibility": "Abschaltautomatik bei kleiner Last und Dauerbetrieb testen. Entnehmbar nahe Huefte oder seitlich tief am Rumpf; Entriegelung frei halten.",
-      "quantity_note": "1 getrennte Komfortversorgung",
+      "compatibility": "Für die Lüfterprobe zuerst eine vorhandene 5-V-Quelle mit USB-A testen. Bei kleiner Last schalten manche Powerbanks ab. Anschlüsse und Betriebsdauer prüfen. Komfortversorgung von Licht und Effekten getrennt halten.",
+      "quantity_note": "Nur bei fehlender geeigneter Quelle 1",
       "guides": [
         "Documentation/Guides/Elektronik-Strombudget.md",
         "Documentation/Guides/Mjolnir-Einbauplan.md"
@@ -514,7 +514,7 @@
       "links": [
         {
           "label": "Amazon-Suche (Affiliate)",
-          "url": "https://www.amazon.de/s?k=USB+Powerbank+5V+3A+Dauerbetrieb&tag=huskynarr-21",
+          "url": "https://www.amazon.de/s?k=Powerbank+USB-A+5V+Kleinstrommodus&tag=huskynarr-21",
           "kind": "search",
           "affiliate": true,
           "checked_on": null
@@ -657,7 +657,7 @@
       "name": "Mean Well LDD-350L",
       "category": "light",
       "status": "candidate",
-      "compatibility": "350 mA Konstantstrom, je Farbkanal ein Treiber. Eingangsspielraum und PWM-Pegel nach Referenzschaltung; kein direkter RGB-Star-Anschluss an GPIO.",
+      "compatibility": "Nur LDD-350L mit Pins. Ein offener DIM-Eingang bedeutet EIN. Das Verhalten bei Verlust der 5-V-Steuerung ist ungeklärt. Vor dem Einkauf die Abschaltung von electrical-r1 prüfen.",
       "quantity_note": "6 im Referenzaufbau",
       "guides": [
         "Documentation/Guides/Mjolnir-Lichtmodule.md",
@@ -674,7 +674,7 @@
           "url": "https://www.meanwell.com/Upload/PDF/LDD-L/LDD-L-SPEC.PDF",
           "kind": "datasheet",
           "affiliate": false,
-          "checked_on": null
+          "checked_on": "2026-12-19"
         },
         {
           "label": "Amazon-Suche (Affiliate)",
@@ -688,10 +688,10 @@
     },
     {
       "id": "buffer",
-      "name": "TI SN74AHCT1G125",
+      "name": "TI SN74AHCT1G125DBVR",
       "category": "light",
       "status": "candidate",
-      "compatibility": "5-V-Puffer fuer 3,3-V-Steuersignal. Gehaeuse, Enable-Pegel und Verhalten bei Ausfall der Steuerspannung nach Schaltplan pruefen.",
+      "compatibility": "Einzelpuffer mit 5 V im SOT-23-5-Gehäuse. Rückspeisung bei ausfallender Steuerung ist noch zu prüfen. Der vierfache 74AHCT125 aus der Pixel-Liste hat eine andere Belegung.",
       "quantity_note": "6 im Referenzaufbau",
       "guides": [
         "Documentation/Guides/Mjolnir-CAD-Schaltplaene.md",
@@ -706,7 +706,7 @@
           "url": "https://www.ti.com/product/SN74AHCT1G125",
           "kind": "manufacturer",
           "affiliate": false,
-          "checked_on": "2026-09-11"
+          "checked_on": "2026-12-19"
         }
       ],
       "price_eur": null
@@ -795,7 +795,7 @@
       "name": "Arduino-kompatibler Mikrocontroller",
       "category": "control",
       "status": "specification",
-      "compatibility": "Pinbelegung, PWM-Kanaele, Logikpegel und Firmware mit der gewaehlten Boardvariante abgleichen. Boardauswahl bleibt offen.",
+      "compatibility": "Für die USB-Lüfterprobe entfällt der Controller. Für electrical-r1 vor der Boardwahl sechs PWM-Ausgänge, READY, 3,3-V-Logik, 5-V-Versorgung und Startverhalten nachweisen.",
       "quantity_note": "Nach Aufbau",
       "guides": [
         "Documentation/Guides/Mjolnir-Elektronik.md",
@@ -1443,6 +1443,299 @@
         }
       ],
       "price_eur": null
+    },
+    {
+      "id": "fan-guard",
+      "name": "Noctua NA-FG1-4 Sx2",
+      "category": "comfort",
+      "status": "candidate",
+      "compatibility": "40-mm-Schutzgitter. Platz vor und hinter dem Rotor, Befestigung und Abstand zu Haaren prüfen. Wenn eine passende Abdeckung vorhanden ist, entfällt das Set.",
+      "quantity_note": "1 Set mit 2 Gittern",
+      "guides": [
+        "Documentation/Guides/Elektronik-Luefter.md"
+      ],
+      "parts": [
+        "helm"
+      ],
+      "links": [
+        {
+          "label": "Hersteller / Produktquelle",
+          "url": "https://www.noctua.at/en/products/na-fg1-4-sx2",
+          "kind": "manufacturer",
+          "affiliate": false,
+          "checked_on": "2026-12-19"
+        },
+        {
+          "label": "Amazon-Suche (Affiliate)",
+          "url": "https://www.amazon.de/s?k=Noctua+NA-FG1-4+Sx2&tag=huskynarr-21",
+          "kind": "search",
+          "affiliate": true,
+          "checked_on": null
+        }
+      ],
+      "price_eur": null
+    },
+    {
+      "id": "test-light",
+      "name": "VARTA Day Light Multi LED F10 16631",
+      "category": "light",
+      "status": "candidate",
+      "compatibility": "Unabhängige Lichtquelle mit einer AA-Batterie für die Diffusorprobe am Tisch. Prüfe am Brustmuster, ob einzelne Lichtpunkte sichtbar bleiben. Eine vorhandene Taschenlampe erfüllt denselben Zweck.",
+      "quantity_note": "1, nur wenn keine Taschenlampe vorhanden ist",
+      "guides": [
+        "Documentation/Guides/Mjolnir-Lichtmodule.md"
+      ],
+      "parts": [
+        "brust"
+      ],
+      "links": [
+        {
+          "label": "Hersteller / Produktquelle",
+          "url": "https://www.varta-ag.com/fileadmin/varta/consumer/downloads/general-catalogue/de/9018101241_DE_GC_AW2024_v01_DS-LQ.pdf#page=38",
+          "kind": "datasheet",
+          "affiliate": false,
+          "checked_on": "2026-12-19"
+        },
+        {
+          "label": "Amazon-Suche (Affiliate)",
+          "url": "https://www.amazon.de/s?k=VARTA+Day+Light+Multi+LED+F10+16631&tag=huskynarr-21",
+          "kind": "search",
+          "affiliate": true,
+          "checked_on": null
+        }
+      ],
+      "price_eur": null
     }
-  ]
+  ],
+  "electronics": {
+    "revision": "electrical-r1",
+    "groups": [
+      {
+        "refs": [
+          "J20"
+        ],
+        "label": "DEV-15801 / STUSB4500",
+        "check": "15-V-Profil und Fehlerverhalten der Quelle prüfen.",
+        "product": "pd-sink",
+        "manufacturer": "SparkFun",
+        "order_code": "1568-15801-ND",
+        "url": "https://www.digikey.de/en/products/detail/sparkfun-electronics/15801/11630195"
+      },
+      {
+        "refs": [
+          "U30",
+          "U31",
+          "U32",
+          "U33",
+          "U34",
+          "U35"
+        ],
+        "label": "LDD-350L",
+        "check": "Pinbauform. Abschaltung bei Verlust der Steuerung offen.",
+        "product": "ldd",
+        "manufacturer": "MEAN WELL",
+        "order_code": "1866-3109-ND",
+        "url": "https://www.digikey.de/en/products/detail/mean-well-usa-inc/LDD-350L/7704754"
+      },
+      {
+        "refs": [
+          "B30",
+          "B31",
+          "B32",
+          "B33",
+          "B34",
+          "B35"
+        ],
+        "label": "SN74AHCT1G125DBVR",
+        "check": "Einzelpuffer, Gurtabschnitt. Abschaltverhalten offen.",
+        "product": "buffer",
+        "manufacturer": "Texas Instruments",
+        "order_code": "296-4708-1-ND",
+        "url": "https://www.digikey.de/en/products/detail/texas-instruments/SN74AHCT1G125DBVR/376028"
+      },
+      {
+        "refs": [
+          "K20"
+        ],
+        "label": "G5LE-1A DC5",
+        "check": "Schließer mit 5-V-Spule. Abfallzeit prüfen.",
+        "product": "relay",
+        "manufacturer": "Omron / Aratas",
+        "order_code": "Z3115-ND",
+        "url": "https://www.digikey.de/en/products/detail/aratas-formerly-omron-components/G5LE-1A-DC5/369007"
+      },
+      {
+        "refs": [
+          "Q20"
+        ],
+        "label": "AO3400A",
+        "check": "SOT-23, Gurtabschnitt. Pinbelegung prüfen.",
+        "manufacturer": "Alpha & Omega Semiconductor",
+        "order_code": "785-1000-1-ND",
+        "url": "https://www.digikey.de/en/products/detail/alpha-omega-semiconductor-inc/AO3400A/1855772"
+      },
+      {
+        "refs": [
+          "D20"
+        ],
+        "label": "1N4007",
+        "check": "Variante 1N4007E-E3/54 als Kandidat. Bauform und Freilauf prüfen.",
+        "manufacturer": "Vishay",
+        "order_code": "1N4007E-E3/54GICT-ND",
+        "url": "https://www.digikey.de/en/products/detail/vishay-general-semiconductor-diodes-division/1N4007E-E3-54/3711751"
+      },
+      {
+        "refs": [
+          "R20"
+        ],
+        "label": "100 Ω",
+        "check": "Bauform, Leistung und Toleranz offen."
+      },
+      {
+        "refs": [
+          "R21",
+          "R30",
+          "R31",
+          "R32",
+          "R33",
+          "R34",
+          "R35"
+        ],
+        "label": "10 kΩ",
+        "check": "Ein Gate-Pulldown und sechs Eingänge. Bauform und Leistung offen."
+      },
+      {
+        "refs": [
+          "C20"
+        ],
+        "label": "33 µF / 50 V",
+        "check": "Entwurfswert. Eingangsspitzen und Bauform prüfen."
+      },
+      {
+        "refs": [
+          "C30",
+          "C31",
+          "C32",
+          "C33",
+          "C34",
+          "C35"
+        ],
+        "label": "100 nF, mindestens 10 V",
+        "check": "Je einer pro Puffer. Bauform und Dielektrikum offen."
+      },
+      {
+        "refs": [
+          "U20"
+        ],
+        "label": "Pololu D24V10F5 #2831",
+        "check": "Wärme und Last am Steuerzweig prüfen. Beschaffung offen.",
+        "product": "buck"
+      },
+      {
+        "refs": [
+          "F10",
+          "F20",
+          "F21"
+        ],
+        "label": "Sicherungen",
+        "check": "Drei separate Auslegungen nach Leitungen, Steckern und Last. Keine gemeinsame Amperezahl."
+      },
+      {
+        "refs": [
+          "S10",
+          "S20"
+        ],
+        "label": "Schalter",
+        "check": "Komfort und Licht getrennt auslegen. DC-Schaltvermögen offen."
+      },
+      {
+        "refs": [
+          "J21"
+        ],
+        "label": "Temperaturkontaktkette",
+        "check": "Kontaktart, Abschaltpunkt und Wiedereinschaltsperre offen. Nicht überbrücken."
+      },
+      {
+        "refs": [
+          "J10"
+        ],
+        "label": "Komfortversorgung",
+        "check": "Stecker, Strom und Polung des 5-V-Eingangs offen. Für die einzelne USB-Probe entfällt dieser Kabelbaum."
+      },
+      {
+        "refs": [
+          "J11",
+          "J12",
+          "J13",
+          "J14"
+        ],
+        "label": "Lüfteranschlüsse",
+        "check": "Zwei Anschlüsse im Helm und zwei am Torso. Nur belegte Plätze zählen. Die erste Probe braucht einen Lüfter."
+      },
+      {
+        "refs": [
+          "J22",
+          "J30"
+        ],
+        "label": "Controlleranschlüsse",
+        "check": "Zwei Schnittstellen für eine Steuerung. Board, Stecker und Startverhalten offen."
+      },
+      {
+        "refs": [
+          "JHL",
+          "JHR",
+          "JNL",
+          "JNR"
+        ],
+        "label": "RGB-Anschlüsse",
+        "check": "Je Modul sechs getrennte Pads. Verbinder und Kabelweg vor der Bestellung prüfen."
+      },
+      {
+        "refs": [
+          "LED_HL_R",
+          "LED_HR_R",
+          "LED_HL_G",
+          "LED_HR_G",
+          "LED_HL_B",
+          "LED_HR_B",
+          "LED_NL_R",
+          "LED_NR_R",
+          "LED_NL_G",
+          "LED_NR_G",
+          "LED_NL_B",
+          "LED_NR_B"
+        ],
+        "label": "RGB-Stars",
+        "check": "Vier Baugruppen mit je drei Farbchips. Kühlkörper, Optik und Befestigung extra auslegen. Bezugsquelle offen.",
+        "product": "rgb-star",
+        "refs_per_unit": 3
+      }
+    ],
+    "starter": [
+      {
+        "product": "fan",
+        "qty": 1,
+        "selected": true,
+        "note": "40-mm-Lüfter mit USB-A-Adapter. Die 5-V-Version für die Probe am Visiermodell wählen."
+      },
+      {
+        "product": "fan-guard",
+        "qty": 1,
+        "selected": true,
+        "note": "Ein Set enthält zwei Schutzgitter für den Lüfter. Bei vorhandener Abdeckung abwählen."
+      },
+      {
+        "product": "comfort-bank",
+        "qty": 1,
+        "selected": false,
+        "note": "Nur falls eine passende USB-A-Quelle fehlt. Abschaltung bei kleiner Last prüfen."
+      },
+      {
+        "product": "test-light",
+        "qty": 1,
+        "selected": false,
+        "note": "Nur falls eine Taschenlampe für den Lichttest am Brustmuster fehlt."
+      }
+    ]
+  }
 }

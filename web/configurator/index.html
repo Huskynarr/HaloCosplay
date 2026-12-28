@@ -1,70 +1,170 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-local-only>
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://browser.sentry-cdn.com https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://logging.gardenpiratez.de https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
-  <script src="../monitoring.js"></script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1118">
   <meta name="color-scheme" content="dark">
-  <title>MJOLNIR - Profilkonfigurator</title>
-  <meta name="description" content="Masskonfigurator fuer Halo-MJOLNIR-Cosplay: eigenes Koerperprofil mit 32 Massen anlegen, lokal im Browser bearbeiten und als JSON exportieren.">
+  <title>Projektansicht und Profilkonfigurator | Halo Cosplay</title>
+  <meta name="description" content="Mit der interaktiven Projektansicht alle 32 Messwerte für dein Halo-Cosplay erfassen, offene Felder finden und das Profil lokal als JSON sichern.">
   <link rel="canonical" href="https://huskynarr.is-a.dev/HaloCosplay/web/configurator/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../Design/Parametric/ProfileSchema.json" as="fetch" crossorigin fetchpriority="high">
+  <link rel="preload" href="../fonts/chakra-petch-700-profile.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../theme.css">
   <link rel="stylesheet" href="style.css">
+  <script defer src="../monitoring.js" fetchpriority="low"></script>
   <script defer src="profile.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="regions.js"></script>
+  <script defer src="map.js"></script>
+  <script defer fetchpriority="high" src="app.js"></script>
 </head>
 <body>
-  <a class="skip" href="#editor">Zum Profil</a>
-  <header>
-    <nav aria-label="Projekt"><a class="back" href="../index.html">&larr; Bauhandbuch</a> · <a href="../products/">Produktkatalog</a> · <a href="../budget/">Budgetplaner</a></nav>
-    <p class="eyebrow">MJOLNIR / V4 BAUKASTEN</p>
-    <h1>Ein Baukasten.<br>Viele passende Profile.</h1>
-    <p class="intro">Ruestungsreferenz, Bauweise und Ausstattung waehlen. Koerper- und Schuhmasse pro Profil erfassen und fuer die Planung exportieren.</p>
-  </header>
+  <a class="skip" href="#project">Zur Projektansicht</a>
+  <header><div class="mast"><div class="mast-inner"><a class="brand" href="../" aria-label="Halo Cosplay – Startseite"><img src="../favicon.svg" width="38" height="38" alt="">HALO <span>COSPLAY</span></a><nav aria-label="Projekt"><a href="../">Handbuch</a><a aria-current="page" href="../configurator/">Profil &amp; Maße</a><a href="../budget/">Budget</a><a href="../products/">Katalog</a></nav><a class="parts-link" href="../#ruestungsteile"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></svg>Rüstungsteile</a></div></div></header>
   <main>
-    <p id="message" class="message" role="status" aria-live="polite">Profilschema wird geladen ...</p>
-    <noscript>Der Konfigurator benoetigt JavaScript. Alternativ lassen sich die JSON-Profile und Python-Werkzeuge im Repository verwenden.</noscript>
-    <div id="workspace" class="workspace" hidden>
-      <aside class="panel profiles" aria-label="Profilverwaltung">
-        <h2>Profile</h2>
-        <label for="profiles">Aktives Profil</label>
-        <select id="profiles"></select>
-        <div class="button-grid">
-          <button id="new" type="button">Leeres Profil</button>
-          <button id="demo" type="button">Demo laden</button>
-        </div>
-        <p class="help">Neue Profile beginnen ohne Koerpermasse. Die Demo enthaelt ausschliesslich erfundene Werte.</p>
+    <p id="message" class="message pending" role="status">Profil wird geladen …</p>
+    <noscript>Der Konfigurator benötigt JavaScript. Alternativ lassen sich die JSON-Profile und Python-Werkzeuge im Repository verwenden.</noscript>
+    <div id="preview" inert>
+      <div class="project-top"><h1>Projektansicht</h1><label for="profiles">Aktives Profil</label><select id="profiles"><option>Profil wird geladen …</option></select><button id="new" type="button">Leeres Profil</button><button id="demo" type="button">Demo laden</button></div>
+      <section class="project" id="project" tabindex="-1" aria-label="Messwerte im aktiven Profil">
+      <figure class="figure"><div class="figure-head"><span id="kind" class="badge">PROFIL</span><span id="count-map">Messwerte laden …</span></div>
+      <div class="diagram"><svg class="blueprint" viewBox="0 0 600 550" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="var(--hud)" stroke-width=".8" opacity=".22"/></pattern>
+<pattern id="scale" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 5H6" stroke="var(--hud)"/></pattern>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#fff3b4"/><stop offset=".46" stop-color="var(--gold)"/><stop offset="1" stop-color="#aa5323"/></linearGradient>
+<linearGradient id="sheen" x2=".8" y2="1"><stop stop-color="white" stop-opacity=".24"/><stop offset=".65" stop-color="white" stop-opacity="0"/><stop offset="1" stop-opacity=".3"/></linearGradient>
+<g id="arm-half">
+<path d="M224 130l-8 71-21 73-16 3-7-10 15-83 9-52z" class="under"/>
+<path d="M237 92l-16 10-13 30-28 1 4-23 13-21 23-5z"/>
+<path d="M231 92l-14 8-12 25-21 1 9-20 8-11 20-5z" fill="url(#sheen)"/>
+<path d="M210 100l-12 21m8-18-10 17m5-12-7 12M184 128h22l12-24" class="line"/>
+<path d="M216 136l9 8-9 36-25 7-4-10 5-38z"/>
+<path d="M215 141l-7 30-16 8m16-38-4 18-11 3" class="line"/>
+<path d="M189 191l21-6 7 12-10 14-21-2-4-11z" class="joint"/>
+<circle cx="200" cy="198" r="6" class="under"/>
+<path d="M185 212l24 4 2 12-16 45-22-6-4-13 9-39z"/>
+<path d="M185 217l15 3-6 28-15 11-5-8z" fill="url(#sheen)"/>
+<path d="M184 234l-5 16m24-29-8 32-16 10m-3 6 18 5" class="line"/>
+<path d="M173 273l18 5 5 20-8 11-8-3-3-9-3 12-8-6-2-13z" class="joint"/>
+<path d="M175 278l11 3 2 12-17-2zm-6 17 2 8m12-7 2 8" class="line"/>
+</g>
+<g id="leg-half">
+<path d="M244 240l49 10-3 102-17 140-29 1-3-139-12-67z" class="under"/>
+<path d="M237 255l41 5 14 24-12 63-31 6-16-29-8-49z"/>
+<path d="M243 265l29 6 9 15-8 51-21 7-11-21-5-43z" fill="url(#sheen)"/>
+<path d="M234 265l-2 17 7 43 13 22m29-72 6 12-10 55-17 5m-17-62 7 43 8 8m-11-31 27-9m-25 14 24-8" class="line"/>
+<path d="M242 360l37-9 6 18-12 21-26 1-11-18z" class="joint"/>
+<path d="M246 364l28-6 4 11-9 15-18-1-8-10z"/>
+<path d="M247 368l22-5 4 6-19 9z" fill="url(#sheen)"/>
+<path d="M239 391l11 7h19l9-5 3 26-11 61-28 3-10-63z"/>
+<path d="M242 399l12 9 15-4-7 64-14 4z" fill="url(#sheen)"/>
+<path d="M276 403l-10 70-18 4-10-64m14-1 5 50m-13-24 5 27m18-47 8-5m-9 11 8-5" class="line"/>
+<path d="M238 484l34-2 2 12-38 2z" class="joint"/>
+</g>
+<g id="foot-half">
+<path d="M236 493l37 1 6 27-6 8h-59l-1-13 19-11z"/>
+<path d="M238 496l28 3-4 11-35 2zm-21 22h45l11-6m-56 11h56" class="line"/>
+</g>
+</defs>
+<rect width="600" height="550" fill="url(#grid)"/>
+<g fill="none" stroke="var(--hud)" opacity=".45">
+<circle cx="300" cy="263" r="193" stroke-dasharray="3 7"/>
+<circle cx="300" cy="263" r="152"/>
+<path d="M300 0v550M68 263h464M150 14h201M150 530h201" stroke-dasharray="6 6"/>
+<path d="M100 263h12m376 0h12M300 63v14m0 372v14M187 150l12 12m202 0 12-12M187 376l12-12m202 0 12 12"/>
+</g>
+<g stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65">
+<g data-piece="body">
+<path d="M159 14h-9v516h9M150 140h7m-7 130h7m-7 130h7" class="line"/>
+<rect x="151" y="15" width="8" height="510" fill="url(#scale)" stroke="none"/>
+</g>
+<g data-piece="legs"><use href="#leg-half"/><use href="#leg-half" transform="translate(600 0) scale(-1 1)"/></g>
+<g data-piece="boots"><use href="#foot-half"/><use href="#foot-half" transform="translate(600 0) scale(-1 1)"/></g>
+<g data-piece="arms"><use href="#arm-half"/><use href="#arm-half" transform="translate(600 0) scale(-1 1)"/></g>
+<g data-piece="torso">
+<path d="M278 60h44l3 28 44 12 9 36-29 41-4 56-23 35h-44l-23-35-4-56-29-41 9-36 44-12z" class="under"/>
+<path d="M234 98l37-17 29 11 29-11 37 17 6 32-21 39-51 8-51-8-21-39z"/>
+<path d="M236 105l30-13 24 11 4 44-47-10-10-12zm128 0-30-13-24 11-4 44 47-10 10-12z" fill="url(#sheen)"/>
+<path d="M240 110l41-2m79 2-41-2m-71 37 52 11 52-11m-100 7 48 10 48-10m-79-68 31 16 31-16" class="line"/>
+<path d="M287 113h26l-3 21-10 6-10-6z" class="joint"/>
+<path d="M294 119h12m-12 5h12m-10 5h8" class="line"/>
+<path d="M259 174l41 9 41-9-2 15-39 9-39-9zm4 21 37 9 37-9-2 15-35 7-35-7z"/>
+<path d="M251 211l49 12 49-12 13 18-9 24-32-3-21 23-21-23-32 3-9-24z"/>
+<path d="M250 221l26 7-6 14-21 3zm100 0-26 7 6 14 21 3z" class="joint"/>
+<path d="M283 226h34l-4 16h-26zM291 247l9 13 9-13" class="line"/>
+</g>
+<g data-piece="head">
+<path d="M269 33l9-14 10-5h24l10 5 9 14 2 23-11 18-12 6h-20l-12-6-11-18z"/>
+<path d="M270 36l12-13 9-3h18l9 3 12 13-17-6h-26z" fill="url(#sheen)"/>
+<path d="M268 39l15-5h34l15 5-2 15-14 10-16-6-16 6-14-10z" class="under"/>
+<path d="M273 41l12-4h30l12 4-3 11-10 7-14-5-14 5-10-7z" fill="url(#glass)" stroke="#ffdc90"/>
+<path d="M285 68l15-7 15 7-5 7h-20zM297 66v7m6-7v7M269 54l-5-3V40l4-3m63 17 5-3V40l-4-3" class="line"/>
+</g>
+</g>
+<g class="leaders" fill="none" stroke-width="1.7">
+<path data-lead="head" d="M314 49h57l27 21h82"/>
+<path data-lead="body" d="M150 70H92"/>
+<path data-lead="torso" d="M260 125h-42l-54 66H90"/>
+<path data-lead="arms" d="M399 193h26l34 45h63"/>
+<path data-lead="legs" d="M261 326h-40l-53 40H93"/>
+<path data-lead="boots" d="M351 513h35l51-52h75"/>
+<circle data-lead="head" cx="314" cy="49" r="5"/><circle data-lead="body" cx="150" cy="70" r="5"/>
+<circle data-lead="torso" cx="260" cy="125" r="5"/><circle data-lead="arms" cx="399" cy="193" r="5"/>
+<circle data-lead="legs" cx="261" cy="326" r="5"/><circle data-lead="boots" cx="351" cy="513" r="5"/>
+</g>
+</svg>
+<button type="button" class="zone" data-zone="body" aria-controls="readout"><span>Größe</span><small></small></button>
+<button type="button" class="zone" data-zone="head" aria-controls="readout"><span>Kopf</span><small></small></button>
+<button type="button" class="zone" data-zone="torso" aria-controls="readout"><span>Torso</span><small></small></button>
+<button type="button" class="zone" data-zone="arms" aria-controls="readout"><span>Arme</span><small></small></button>
+<button type="button" class="zone" data-zone="legs" aria-controls="readout"><span>Beine</span><small></small></button>
+<button type="button" class="zone" data-zone="boots" aria-controls="readout"><span>Schuhe</span><small></small></button></div>
+      <figcaption>Schematische Ansicht ohne Maßstab. Die Form bleibt bei Änderungen gleich.</figcaption></figure>
+      <div class="detail"><div id="readout"><h2 id="area"></h2><p id="area-state" role="status"></p><ul id="values"></ul><div class="actions"><button type="button" class="accent" id="enter"></button><a id="topic" target="_blank" rel="noopener"></a></div></div>
+      <div class="plan"><h3>Profil im V4-Baukasten</h3><dl><div><dt>Referenz</dt><dd id="ref"></dd></div><div><dt>Material</dt><dd id="material"></dd></div><div><dt>Nutzung</dt><dd id="mode"></dd></div></dl><p id="path-note"></p><a href="#editor">Bauweise ändern</a></div></div></section>
+    </div>
+    <div id="workspace" hidden>
+      <div class="jump"><a href="#measurements-title">Alle Messwerte</a><a href="#manage">Import &amp; Export</a><a href="#planning">Planungsstatus</a><span>Deine Maße bleiben lokal. Keine Passformprüfung.</span></div>
+      <div class="workspace">
+      <aside class="panel profiles" id="manage" aria-label="Profilverwaltung"><h2>Profil verwalten</h2><p class="help">Neue Profile starten leer. Die Demo nutzt ausschließlich erfundene Werte.</p>
         <button id="import" type="button">JSON importieren</button>
         <input id="file" type="file" accept=".json,application/json" hidden>
         <button id="export" type="button" class="accent">Aktives Profil exportieren</button>
         <button id="delete" type="button" class="quiet">Aktives Profil entfernen</button>
         <hr>
         <label class="check"><input id="persist" type="checkbox"> <span>Profile in diesem Browser speichern</span></label>
-        <p id="privacy" class="help">Standard: nur im Arbeitsspeicher. Beim Neuladen gehen Eingaben verloren. Ein JSON-Export sichert das aktive Profil.</p>
-        <p class="help">Koerpermasse werden nicht an einen Server gesendet. Nach Aktivierung kann jede Person mit Zugriff auf dieses Browserprofil die gespeicherten Daten lesen. Deaktivieren entfernt diese Browserkopie.</p>
+        <p id="privacy" class="help">Standardmäßig bleibt alles im Arbeitsspeicher. Beim Neuladen gehen Eingaben verloren. Ein JSON-Export sichert das aktive Profil.</p>
+        <p class="help">Körpermaße werden nicht an einen Server gesendet. Nach Aktivierung kann jede Person mit Zugriff auf dieses Browserprofil die gespeicherten Daten lesen. Deaktivieren entfernt diese Browserkopie.</p>
+        <div id="offline-tools" hidden>
+          <hr>
+          <button type="button" id="offline">Offline vorbereiten</button>
+          <p id="offline-state" class="help" role="status">Speichert die Website und alle Handbuchkapitel ohne deine Messwerte.</p>
+        </div>
       </aside>
       <section id="editor" tabindex="-1">
         <div class="panel">
-          <div class="section-heading"><h2>Profil und Bauweise</h2><span id="kind" class="badge"></span></div>
+          <div class="section-heading"><h2>Profil und Bauweise</h2><a href="#project">Zur Grafik</a></div>
           <label for="name">Profilname</label>
           <input id="name" maxlength="64" autocomplete="off" spellcheck="false" aria-describedby="name-help">
           <p id="name-help" class="help">Zum Beispiel Spartan-01. Keine Namen oder Kontaktangaben erforderlich.</p>
           <div id="build" class="fields"></div>
           <fieldset class="features"><legend>Optionale Ausstattung</legend><div id="features"></div></fieldset>
-          <p class="help">Die Auswahl beschreibt den geplanten Ausbau. Sie stellt keine Kompatibilitaet mit einem Exoskelett oder eine fertige Ruestungsoberflaeche her.</p>
+          <p class="help">Die Auswahl beschreibt den geplanten Ausbau. Sie stellt keine Kompatibilität mit einem Exoskelett oder eine fertige Rüstungsoberfläche her.</p>
         </div>
         <div class="panel">
-          <div class="section-heading"><h2>Messwerte</h2><span id="count" class="badge"></span></div>
-          <p>Alle Werte in Millimetern, links und rechts getrennt. Schuhmasse am tatsaechlich verwendeten Schuh messen. Schuhgroessen werden nicht in Millimeter umgerechnet.</p>
-          <p class="help">Die Zahlenbereiche pruefen Eingaben auf grobe Fehler. Sie belegen keine Passform. Ein leeres Feld bleibt unbekannt.</p>
+          <div class="section-heading"><h2 tabindex="-1" id="measurements-title">Messwerte</h2><span id="count" class="badge"></span></div>
+          <p>Alle Werte in Millimetern, links und rechts getrennt. Schuhmaße am tatsächlich verwendeten Schuh messen. Schuhgrößen werden nicht in Millimeter umgerechnet.</p>
+          <p class="help">Die Zahlenbereiche prüfen Eingaben auf grobe Fehler. Sie belegen keine Passform. Ein leeres Feld bleibt unbekannt.</p>
           <div id="measurements"></div>
           <button id="confirm" type="button">Alle Werte als selbst gemessen kennzeichnen</button>
           <p class="help">Diese Kennzeichnung dokumentiert die Herkunft der Werte. Sie ersetzt keine Passprobe. Demoprofile bleiben auch nach Bearbeitung synthetisch.</p>
         </div>
-        <details class="panel"><summary>Konstruktionszugaben in mm</summary><p class="help">Vorbelegte Entwicklungswerte fuer Polster, Freiraum und Schalen. Material und reale Passproben koennen andere Zugaben erfordern.</p><div id="allowances" class="fields"></div></details>
+        <details class="panel"><summary>Konstruktionszugaben in mm</summary><p class="help">Vorbelegte Entwicklungswerte für Polster, Freiraum und Schalen. Material und reale Passproben koennen andere Zugaben erfordern.</p><div id="allowances" class="fields"></div></details>
       </section>
-      <aside class="panel overview" aria-label="Planungsstatus">
+      <aside id="planning" class="panel overview" aria-label="Planungsstatus">
         <h2>Planungsstatus</h2>
         <p id="status-label" class="status-label"></p>
         <progress id="progress" max="32" value="0" aria-label="Anteil eingetragener Messwerte"></progress>
@@ -72,10 +172,11 @@
         <div id="errors" role="status"></div>
         <details><summary>Offene Messwerte</summary><ul id="missing"></ul></details>
         <hr>
-        <h3>Passende naechste Schritte</h3>
+        <h3>Passende nächste Schritte</h3>
         <ul id="guides" class="guides"></ul>
-        <p class="boundary">Profil vorhanden bedeutet: Planung moeglich. Fertigungsmodelle, Lastnachweise und reale Tragetests bleiben eigenstaendige Entwicklungsschritte.</p>
+        <p class="boundary">Mit dem Profil kannst du planen. Fertigungsmodelle, Lastnachweise und reale Tragetests bleiben eigenständige Entwicklungsschritte.</p>
       </aside>
+    </div>
     </div>
   </main>
   <footer>Lokaler Profilkonfigurator - keine Anmeldung, keine Cloud-Synchronisierung. <a href="README.md">Bedienung und JSON-Schnittstelle</a></footer>

@@ -46,5 +46,5 @@ Temperaturkontakte bleiben offen; es gibt keine fertige Bestellfreigabe.
 Zusaetzlich: vier RGB-Stars mit sechs elektrisch getrennten Pads, vier
 echte Metallkuehlkoerper, passende Optik, kodierte Stecker/Zugentlastung,
 separate Komfortquelle und 5-V-Luefter. Die bestehende
-[Licht-Einkaufsliste](https://github.com/Huskynarr/HaloCosplay/blob/feat/huskynarr-entry-system/Materials/Mjolnir-Licht-Einkauf.md) bleibt die
+[Licht-Einkaufsliste](https://github.com/Huskynarr/HaloCosplay/blob/main/Materials/Mjolnir-Licht-Einkauf.md) bleibt die
 Mengen-/Budgetbasis; vorhandene Teile nicht nochmals addieren.

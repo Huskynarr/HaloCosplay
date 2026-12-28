@@ -1,7 +1,40 @@
 # Ruestungsreferenz und optische Abnahme
 
-Die Ruestungsreferenz wird im [Projektprofil](Mjolnir-Konfiguration.md) bewusst
-gewaehlt. Ein Referenzpaket gehoert zu genau einem Spiel, Ruestungstyp und
+Fuer Master Chief aus der Kampagne von Halo Infinite suche nach
+**Mark VI GEN3**. Der offizielle Cosplay-Guide zeigt **Mark VII**.
+Lege beide Helmansichten nebeneinander und vergleiche den oberen
+Visierrand, die Wangen und den Uebergang zum Kinn, bevor du ein
+Schnittmuster oder eine Druckdatei auswaehlst.
+
+Mit den [CAD-Entwuerfen fuer Chief und Spartans](../../web/modelle/#mjolnir)
+kannst du die beiden Sichtoeffnungen bei 100 % auf Papier vergleichen.
+Mark VI GEN3 hat eine dreiteilige 117, Mark VII ein separates Abzeichen.
+Beide verwenden dieselben Arm- und Beinmodule. Die Entwuerfe sind
+vereinfachte Massproben mit eigenen Konturen.
+
+## Master Chief oder eigener Spartan
+
+Fuer den [Aufbau von Master Chief](Komplett-Walkthrough.md) lege die
+Position der 117 erst fest, wenn du Helm und beide Schulterplatten
+zusammen tragen kannst. Schneide die Ziffern aus Papier und hefte sie
+mit Krepp auf die Brust. Vergleiche ein Foto mit gesenkten Armen und
+eines mit beiden Haenden vor der Brust. Verdeckt eine Schulter die
+Ziffern, pruefe zuerst den Sitz der Platte anhand der Spielansicht.
+
+Fuer einen eigenen Spartan speichere Vorderseite, Ruecken und beide
+Seiten derselben Auswahl aus dem Spiel. Notiere Helm, linke und rechte
+Schulter sowie Knieschutz getrennt. Baue verschiedene Schulterformen
+aus Karton und greife mit beiden Haenden nach vorn. Stoesst nur die
+breitere Seite am Helm an, versetze dort die [Aufhaengung](Unteranzug-Befestigung.md).
+So kannst du die schmalere Seite unveraendert lassen.
+
+Vergleiche [Spartans aus der Community](../References/Instagram.md#gebieter-und-spartans)
+fuer die Farbwirkung. Die Kopf- und Schulterprobe fuer den
+[Gebieter](Gebieter.md) folgt der Sangheili-Silhouette.
+
+## Vorlage im V4-Profil festhalten
+
+Halte deine Wahl im [Projektprofil](Mjolnir-Konfiguration.md) fest. Ein Referenzpaket gehoert zu genau einem Spiel, Ruestungstyp und
 Aussehen. Die mechanische Oeffnung ist eine eigene Interpretation und soll
 die geschlossene Silhouette der gewaehlten Vorlage erhalten.
 
@@ -22,7 +55,7 @@ muessen Quellen und gewollte Abweichungen konsistent bleiben.
   benennt Chiefs Kampagnenruestung als GEN3 Mark VI. Das Multiplayer-Kit laesst
   laut Artikel die 117-Gravur weg und erlaubt andere Farben/Embleme. Daher keine
   beliebige Multiplayer-Konfiguration als exakte Kampagnenvorlage verwenden.
-- [Offizieller Mark-VII-Guide](https://www.halowaypoint.com/news/official-cosplay-guide-mark-vii)
+- [Offizieller Mark-VII-Guide](https://www.halowaypoint.com/en-us/news/official-cosplay-guide-mark-vii)
   behandelt Mark VII GEN3 aus dem Multiplayer. Die vorhandenen PDFs passen zu
   dieser Ruestungsfamilie; sie sind keine Mark-VI-Mass- oder Farbvorlage.
 - [Kolby Jukes: originales Infinite-Modell](https://kolbyjukes.artstation.com/projects/OyBR0w)
@@ -85,7 +118,7 @@ gezaehlt. Die Kapitelzuordnung wurde aus dem PDF-Text gewonnen. Seiten 6, 34 und
 | 97-103 | Schuh | Linker Schuh bezeichnet; normale tragbare Sohle vorsehen |
 
 Die Farbfelder des gezeigten Mark-VII-Aufbaus sind im Katalog hinterlegt.
-Fuer Chief wird daraus weder das Gruen noch eine rote Visiertoennung abgeleitet.
+Fuer Chief wird daraus weder das Gruen noch eine rote Visiertoenung abgeleitet.
 
 ## Anpassung an das jeweilige Koerperprofil
 

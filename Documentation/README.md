@@ -1,6 +1,17 @@
-# Dokumentationshub
+# Halo-Cosplay nach Figur und Projekt
 
-## Eigenes Projekt
+- [Master Chief und andere Spartans](Guides/Authentizitaet-Referenz.md) mit Mark VI GEN3 und Mark VII
+- [Gebieter aus Halo 2 Anniversary](Guides/Gebieter.md) mit einer eigenen Sangheili-Silhouette
+- [Requisiten aus EVA-Foam](Guides/Waffen-Prop.md) vom Energieschwert bis zum Needler
+- [Fahrzeugmodelle](Guides/Fahrzeuge.md) mit Covenant Type-32 Ghost und Warthog
+- [Instagram-Verzeichnis](References/Instagram.md) mit Vorbildern nach Bauteil und Motiv
+- [Schuhabdeckung](../Materials/Shoes.md#magnete-an-der-schuhabdeckung) mit Klett oder Magnet an der Zierlasche
+
+In der [CAD-Werkstatt](../Design/Workshop/README.md) findest du fuer
+jedes Projekt die passende Baugruppe und Hinweise zur Massanpassung.
+Die [Modelle und Schablonen](../web/modelle/) nutzen Beispielmasse.
+
+## MJOLNIR mit V4 planen
 
 [Digitales Baupaket erzeugen](Guides/Mjolnir-Baupaket.md): ein gemeinsamer
 Projektstand mit CAD-Proben, 23 Bauteilen, Modelldateipruefung, Budget,
@@ -18,9 +29,12 @@ Einstieg und die Grenzen des parametrischen Bauraummodells.
 - [Selbstanziehen mit aufklappbaren Arm-/Beinkassetten](Guides/Mjolnir-Selbstanziehen.md)
 - [Highpower-RGB und getrennte Waermewege](Guides/Mjolnir-Lichtmodule.md)
 
-Dieses Verzeichnis sammelt alle Kerninhalte fuer das Halo MJOLNIR Cosplay Projekt. Fokus: tragbares, sicheres, moeglichst authentisches Ergebnis mit klaren Ausbaustufen.
+Die Bauwege V1 bis V4 beziehen sich auf Spartan-Ruestungen. Fuer Gebieter,
+Requisiten und Fahrzeuge findest du oben die passenden Schablonenproben.
 
 ## Einstieg
+
+- [Inspirationen aus der Cosplay-Praxis und Quellen](References/Inspirationen.md)
 
 - **Komplett-Walkthrough (roter Faden, Anfaenger bis Profi):** `Documentation/Guides/Komplett-Walkthrough.md`
 - Phasen-Kurzuebersicht (verweist auf den Walkthrough): `Documentation/Guides/BuildGuide.md`
@@ -104,7 +118,7 @@ Dieses Verzeichnis sammelt alle Kerninhalte fuer das Halo MJOLNIR Cosplay Projek
 
 ## Weitere Guides
 
-- Waffen-Prop: `Documentation/Guides/Waffen-Prop.md`
+- [Griffprobe und Transport von Requisiten](Guides/Waffen-Prop.md)
 - **Pflege und Wartung:** `Documentation/Guides/Pflege-Wartung.md`
 - Exoskelett (Profi): `Documentation/Guides/Exoskelett.md`
 - Eigenbau-Beinantrieb X01 (Entwurf): `Documentation/Guides/Exoskelett-Eigenbau.md`

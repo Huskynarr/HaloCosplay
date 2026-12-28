@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-yhlpZVZMy2vXExwTGihUWVSrOxyhMuvj+Ygg7pyBWek='; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halo-Cosplay zum Nachbauen – CAD, STL und EVA-Schablonen</title>
+<meta name="description" content="Lade STEP-Baugruppen, STL-Dateien und A4-Schablonen für Master Chief, Spartans, den Gebieter und Halo-Requisiten herunter. Mit Ghost, Warthog und PETG-Bedarf.">
+<link rel="canonical" href="https://huskynarr.is-a.dev/HaloCosplay/web/modelle/">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="viewer.js"></script>
+</head>
+<body>
+<a href="#inhalt" class="skip-link">Zu den Modellen</a>
+<header class="mast"><div class="mast-inner">
+<a class="brand" href="../"><img width="38" height="38" src="../favicon.svg" alt="">HALO <span>COSPLAY</span></a>
+<nav aria-label="Handbuch"><a href="../anleitungen/">Anleitungen</a><a href="../configurator/">Profil &amp; Maße</a><a href="../werkstatt/">Werkstatt</a></nav>
+</div></header>
+<main id="inhalt">
+<header>
+<p class="label">CAD-Werkstatt · 20 Bausätze · 264 Einzelteile</p>
+<h1>Halo-Modelle für den 3D&#8209;Druck und EVA-Foam</h1>
+<p>Wähle ein Projekt für die erste Papierprobe oder lade die Baugruppe als STEP mit allen STL-Dateien und der PETG-Kalkulation herunter.</p>
+<nav class="jump" aria-label="Modelle nach Projekt"><a href="#gebieter"><img width="360" height="240" alt="" src="dateien/gebieter-helm.webp">Gebieter</a><a href="#fahrzeuge"><img width="360" height="240" alt="" src="dateien/ghost.webp">Fahrzeuge</a><a href="#requisiten"><img width="360" height="240" alt="" src="dateien/schwert.webp">Requisiten</a><a href="#schuhe-und-proben"><img width="360" height="240" alt="" src="dateien/schuhe.webp">Schuhe &amp; Laschen</a><a href="#mjolnir"><img width="360" height="240" alt="" src="dateien/chief-helm.webp">Chief &amp; Spartans</a></nav>
+</header>
+<aside aria-label="Vor dem Druck">
+<strong>Erst anprobieren.</strong> Das Beispiel geht von 1,80 m Körpergröße und 290 × 110 mm großen Schuhen aus. Prüfe jede Öffnung und Bewegungsfuge an einem Papiermuster. Die Entwürfe wurden digital geprüft. Druck- und Tragetests stehen aus.
+<details><summary>Maße, Druckeinstellungen und Montage</summary>
+<p>Die Körpermaße im <a href="../../Design/Workshop/Demo.json">Beispielprofil</a> sind erfunden. Miss Breite und Tiefe getrennt über der Kleidung. Ein Skalierungsfaktor nach Körpergröße kann die Kopföffnung oder den Handdurchlass zu eng machen. Mit dem <a href="https://github.com/Huskynarr/HaloCosplay/tree/main/Design/Workshop">CAD-Generator</a> kannst du die Teile mit eigenen Maßen neu erstellen.</p>
+<p>Bambu Lab H2C, 0,4-mm-Düse, Generic PETG, 0,20 mm Standard, strukturierte PEI-Platte, automatische Baumstützen. Die Schätzung addiert alle Einzelplatten mit Stützen einschließlich optionaler Teile. Weitere Materialien wie Gurtband, Polster, Kleber und Lack kommen hinzu.</p>
+<p>Drucke die A4-Blätter bei 100 % auf Papier. Miss die Kontrollstrecke von 100 mm. Überlappe die Blätter innerhalb des Rahmens um 10 mm. Eine Ansicht von vorn zeigt den Umriss und ersetzt kein abgewickeltes Schnittmuster für eine gewölbte Fläche.</p>
+</details>
+<details><summary>PETG und Druckzeit für eine ganze Rüstung</summary>
+<p>Diese Summen enthalten Helm, Torso, beide Arme, beide Beine und ein Paar Schuhabdeckungen einschließlich der Zierlaschen. Die gemeinsame Arm- und Beinserie zählt pro Spartan einmal. Requisiten und Gurtprobe sind separat kalkuliert.</p>
+<ul><li>Master Chief &middot; 78 Teile &middot; ca. 6,69 kg PETG und 220 h</li><li>Spartan Mark VII &middot; 76 Teile &middot; ca. 6,68 kg PETG und 219 h</li><li>Gebieter &middot; 77 Teile &middot; ca. 6,80 kg PETG und 225 h</li></ul>
+<p>Das ist der Verbrauch mit Stützmaterial. Das tatsächliche Tragegewicht ergibt sich erst nach dem Entfernen der Stützen und der Montage. Für weniger starre Teile kannst du Schulter- oder Beinplatten zuerst aus EVA bauen.</p>
+<a href="dateien/Material.csv" download>Material und Druckzeit je Bausatz als CSV</a>
+</details>
+</aside>
+<section id="gebieter" aria-labelledby="titel-gebieter">
+<h2 id="titel-gebieter">Der Gebieter</h2>
+<p>Vier einzelne Kiefer, ein hoher Scheitel und nach hinten versetzte Waden bestimmen die Silhouette. Halte die Sichtprobe aus Papier zuerst vor dein Gesicht. Für Auftritte bleiben die Kiefer weich und abnehmbar.</p>
+<a href="../anleitungen/gebieter/">Bauanleitung &middot; Der Gebieter</a>
+<div class="grid"><article id="gebieter-helm">
+<div class="frame"><img src="dateien/gebieter-helm.png" width="1050" height="700" loading="lazy" alt="Sangheili-Kopf mit vier Kiefern in Montagelage"></div>
+<h3>Sangheili-Kopf mit vier Kiefern</h3>
+<p>Richte die Stirn an der Augenlinie aus. Setze zuerst nur die oberen Kiefer aus Papier an. Der hintere Kamm muss beim Aufblicken frei bleiben.</p>
+<p class="stats">13 Teile &middot; ca. 906 g PETG &middot; 34 h 18 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>helm_vorne</b> 277,77 g<br>196,4 &times; 258,2 &times; 118,2 mm</li><li><b>helm_hinten</b> 327,64 g<br>196,4 &times; 258,2 &times; 118,2 mm</li><li><b>kamm</b> 45,59 g<br>67,0 &times; 148,6 &times; 30,0 mm</li><li><b>kiefer_oben_r</b> 23,51 g<br>70,2 &times; 41,8 &times; 108,0 mm</li><li><b>kiefer_unten_r</b> 21,86 g<br>55,6 &times; 44,4 &times; 109,0 mm</li><li><b>kiefer_oben_l</b> 23,51 g<br>70,2 &times; 41,8 &times; 108,0 mm</li><li><b>kiefer_unten_l</b> 21,86 g<br>55,6 &times; 44,4 &times; 109,0 mm</li><li><b>stirn</b> 16,51 g<br>123,7 &times; 41,3 &times; 12,0 mm</li><li><b>schlaefe_r</b> 20,43 g<br>74,9 &times; 54,4 &times; 17,0 mm</li><li><b>schlaefe_l</b> 20,43 g<br>74,9 &times; 54,4 &times; 17,0 mm</li><li><b>stirnkamm</b> 59,91 g<br>85,2 &times; 126,1 &times; 62,8 mm</li><li><b>schwinge_l</b> 23,55 g<br>105,9 &times; 154,8 &times; 11,0 mm</li><li><b>schwinge_r</b> 23,56 g<br>105,9 &times; 154,8 &times; 11,0 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/gebieter-helm.zip" download aria-label="ZIP f&uuml;r Sangheili-Kopf mit vier Kiefern, 231 KiB">ZIP &middot; 231 KiB</a>
+<a href="dateien/gebieter-helm.pdf" aria-label="A4-Vorlage f&uuml;r Sangheili-Kopf mit vier Kiefern">A4-Vorlage</a>
+<a href="dateien/gebieter-helm.glb" download aria-label="3D-Datei f&uuml;r Sangheili-Kopf mit vier Kiefern">GLB</a>
+</div></article>
+<article id="gebieter-torso">
+<div class="frame"><img src="dateien/gebieter-torso.png" width="1050" height="700" loading="lazy" alt="Brust, Rücken und Hüfte in Montagelage"></div>
+<h3>Brust, Rücken und Hüfte</h3>
+<p>Beginne mit der oberen Brust. Kontrolliere beim Vorbeugen die Fugen zu den beiden unteren Segmenten. Die Platten hängen getrennt am Textilträger.</p>
+<p class="stats">18 Teile &middot; ca. 1666 g PETG &middot; 51 h 37 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>chest_v_1</b> 223,87 g<br>208,2 &times; 156,2 &times; 249,1 mm</li><li><b>chest_v_2</b> 223,87 g<br>208,2 &times; 156,2 &times; 249,1 mm</li><li><b>chest_h_1</b> 223,72 g<br>208,2 &times; 156,2 &times; 249,1 mm</li><li><b>chest_h_2</b> 224,33 g<br>208,2 &times; 156,2 &times; 249,1 mm</li><li><b>waist_v_1</b> 88,49 g<br>203,2 &times; 161,2 &times; 96,3 mm</li><li><b>waist_v_2</b> 88,49 g<br>203,2 &times; 161,2 &times; 96,3 mm</li><li><b>waist_h_1</b> 88,45 g<br>203,2 &times; 161,2 &times; 96,3 mm</li><li><b>waist_h_2</b> 88,5 g<br>203,2 &times; 161,2 &times; 96,3 mm</li><li><b>belt_v_1</b> 83,93 g<br>213,2 &times; 171,2 &times; 84,6 mm</li><li><b>belt_v_2</b> 83,87 g<br>213,2 &times; 171,2 &times; 84,6 mm</li><li><b>belt_h_1</b> 83,86 g<br>213,2 &times; 171,2 &times; 84,6 mm</li><li><b>belt_h_2</b> 83,98 g<br>213,2 &times; 171,2 &times; 84,6 mm</li><li><b>brust_l</b> 20,5 g<br>113,5 &times; 104,6 &times; 9,0 mm</li><li><b>rippe_l</b> 14,06 g<br>93,7 &times; 92,2 &times; 9,0 mm</li><li><b>brust_r</b> 20,51 g<br>113,5 &times; 104,6 &times; 9,0 mm</li><li><b>rippe_r</b> 14,06 g<br>93,7 &times; 92,2 &times; 9,0 mm</li><li><b>ornament_l</b> 5,57 g<br>60,8 &times; 166,9 &times; 2,9 mm</li><li><b>ornament_r</b> 5,57 g<br>60,8 &times; 166,9 &times; 2,9 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/gebieter-torso.zip" download aria-label="ZIP f&uuml;r Brust, Rücken und Hüfte, 393 KiB">ZIP &middot; 393 KiB</a>
+<a href="dateien/gebieter-torso.pdf" aria-label="A4-Vorlage f&uuml;r Brust, Rücken und Hüfte">A4-Vorlage</a>
+<a href="dateien/gebieter-torso.glb" download aria-label="3D-Datei f&uuml;r Brust, Rücken und Hüfte">GLB</a>
+</div></article>
+<article id="gebieter-arme">
+<div class="frame"><img src="dateien/gebieter-arme.png" width="1050" height="700" loading="lazy" alt="Schultern, Arme und Hände in Montagelage"></div>
+<h3>Schultern, Arme und Hände</h3>
+<p>Hefte die Schulter an einen Probegurt. Greife zur anderen Schulter und markiere den ersten Kontakt mit dem Kiefer.</p>
+<p class="stats">14 Teile &middot; ca. 1398 g PETG &middot; 51 h 30 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>hand_l_v</b> 36,2 g<br>105,4 &times; 50,1 &times; 84,0 mm</li><li><b>arm_l_v</b> 119,81 g<br>125,5 &times; 65,8 &times; 218,7 mm</li><li><b>arm_l_h</b> 119,82 g<br>125,5 &times; 65,8 &times; 218,7 mm</li><li><b>oberarm_l_v</b> 101,9 g<br>138,3 &times; 72,1 &times; 167,4 mm</li><li><b>oberarm_l_h</b> 101,9 g<br>138,3 &times; 72,1 &times; 167,4 mm</li><li><b>shoulder_l_v</b> 109,83 g<br>206,5 &times; 94,9 &times; 124,0 mm</li><li><b>shoulder_l_h</b> 109,75 g<br>206,5 &times; 94,9 &times; 124,0 mm</li><li><b>hand_r_v</b> 36,2 g<br>105,4 &times; 50,1 &times; 84,0 mm</li><li><b>arm_r_v</b> 119,81 g<br>125,5 &times; 65,8 &times; 218,7 mm</li><li><b>arm_r_h</b> 119,82 g<br>125,5 &times; 65,8 &times; 218,7 mm</li><li><b>oberarm_r_v</b> 101,9 g<br>138,3 &times; 72,1 &times; 167,4 mm</li><li><b>oberarm_r_h</b> 101,9 g<br>138,3 &times; 72,1 &times; 167,4 mm</li><li><b>shoulder_r_v</b> 109,84 g<br>206,5 &times; 94,9 &times; 124,0 mm</li><li><b>shoulder_r_h</b> 109,7 g<br>206,5 &times; 94,9 &times; 124,0 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/gebieter-arme.zip" download aria-label="ZIP f&uuml;r Schultern, Arme und Hände, 680 KiB">ZIP &middot; 680 KiB</a>
+<a href="dateien/gebieter-arme.pdf" aria-label="A4-Vorlage f&uuml;r Schultern, Arme und Hände">A4-Vorlage</a>
+<a href="dateien/gebieter-arme.glb" download aria-label="3D-Datei f&uuml;r Schultern, Arme und Hände">GLB</a>
+</div></article>
+<article id="gebieter-beine">
+<div class="frame"><img src="dateien/gebieter-beine.png" width="1050" height="700" loading="lazy" alt="Beine mit Wadenblenden in Montagelage"></div>
+<h3>Beine mit Wadenblenden</h3>
+<p>Teste den nach hinten gesetzten Knick an einer Pappschablone beim Hinsetzen. Die Ferse bleibt im eigenen Schuh.</p>
+<p class="stats">18 Teile &middot; ca. 2594 g PETG &middot; 78 h 55 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>shin_l_v_1</b> 145,24 g<br>153,6 &times; 80,1 &times; 171,2 mm</li><li><b>shin_l_v_2</b> 91,2 g<br>154,2 &times; 80,1 &times; 134,5 mm</li><li><b>shin_l_h_1</b> 191,75 g<br>153,6 &times; 144,1 &times; 171,2 mm</li><li><b>shin_l_h_2</b> 120,54 g<br>154,2 &times; 131,0 &times; 134,5 mm</li><li><b>knee_l_v</b> 93,36 g<br>164,9 &times; 100,3 &times; 113,4 mm</li><li><b>thigh_l_v_1</b> 184,24 g<br>210,7 &times; 108,7 &times; 192,9 mm</li><li><b>thigh_l_v_2</b> 143,1 g<br>211,5 &times; 108,7 &times; 151,5 mm</li><li><b>thigh_l_h_1</b> 184,25 g<br>210,7 &times; 108,7 &times; 192,9 mm</li><li><b>thigh_l_h_2</b> 143,1 g<br>211,5 &times; 108,7 &times; 151,5 mm</li><li><b>shin_r_v_1</b> 145,2 g<br>153,6 &times; 80,1 &times; 171,2 mm</li><li><b>shin_r_v_2</b> 91,21 g<br>154,2 &times; 80,1 &times; 134,5 mm</li><li><b>shin_r_h_1</b> 191,76 g<br>153,6 &times; 144,1 &times; 171,2 mm</li><li><b>shin_r_h_2</b> 120,53 g<br>154,2 &times; 131,0 &times; 134,5 mm</li><li><b>knee_r_v</b> 93,36 g<br>164,9 &times; 100,3 &times; 113,4 mm</li><li><b>thigh_r_v_1</b> 184,24 g<br>210,7 &times; 108,7 &times; 192,9 mm</li><li><b>thigh_r_v_2</b> 143,1 g<br>211,5 &times; 108,7 &times; 151,5 mm</li><li><b>thigh_r_h_1</b> 184,24 g<br>210,7 &times; 108,7 &times; 192,9 mm</li><li><b>thigh_r_h_2</b> 143,1 g<br>211,5 &times; 108,7 &times; 151,5 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/gebieter-beine.zip" download aria-label="ZIP f&uuml;r Beine mit Wadenblenden, 682 KiB">ZIP &middot; 682 KiB</a>
+<a href="dateien/gebieter-beine.pdf" aria-label="A4-Vorlage f&uuml;r Beine mit Wadenblenden">A4-Vorlage</a>
+<a href="dateien/gebieter-beine.glb" download aria-label="3D-Datei f&uuml;r Beine mit Wadenblenden">GLB</a>
+</div></article></div>
+</section>
+<section id="fahrzeuge" aria-labelledby="titel-fahrzeuge">
+<h2 id="titel-fahrzeuge">Fahrzeuge als Standmodelle</h2>
+<p>Beide Modelle passen auf einen Tisch. Die Teile werden auf ebenen Kontaktflächen fest verbunden. Räder und Aufbauten sind statisch. Die Maßangaben beziehen sich auf das Modell.</p>
+<a href="../anleitungen/fahrzeuge/">Bauanleitung &middot; Fahrzeuge als Standmodelle</a>
+<div class="grid"><article id="ghost">
+<div class="frame"><img src="dateien/ghost.png" width="1050" height="700" loading="lazy" alt="Covenant Type-32 Ghost in Montagelage"></div>
+<h3>Covenant Type-32 Ghost</h3>
+<p>Setze Rumpf und Sattel auf den Sockel. Halte die Holme mit den beiden Kufen zunächst lose an. Zwei gleich hohe Abstandhalter halten die Spitzen beim Verkleben auf gleicher Höhe.</p>
+<p class="stats">16 Teile &middot; ca. 334 g PETG &middot; 10 h 04 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>sockel</b> 40,63 g<br>114,0 &times; 106,0 &times; 21,0 mm</li><li><b>rumpf</b> 45,61 g<br>182,2 &times; 52,0 &times; 24,0 mm</li><li><b>sattel</b> 5,64 g<br>55,0 &times; 24,0 &times; 20,0 mm</li><li><b>haube</b> 15,15 g<br>66,0 &times; 36,0 &times; 27,0 mm</li><li><b>holm_a</b> 14,03 g<br>88,0 &times; 42,0 &times; 13,0 mm</li><li><b>kufe_a</b> 54,98 g<br>189,8 &times; 57,0 &times; 21,0 mm</li><li><b>fluegel_a</b> 35,88 g<br>151,0 &times; 51,0 &times; 24,0 mm</li><li><b>licht_a</b> 2,38 g<br>94,0 &times; 15,0 &times; 3,0 mm</li><li><b>lenker_a</b> 1,74 g<br>44,6 &times; 21,0 &times; 6,0 mm</li><li><b>bug_a</b> 4,38 g<br>16,0 &times; 16,0 &times; 60,0 mm</li><li><b>holm_b</b> 14,03 g<br>88,0 &times; 42,0 &times; 13,0 mm</li><li><b>kufe_b</b> 54,98 g<br>189,8 &times; 57,0 &times; 21,0 mm</li><li><b>fluegel_b</b> 35,89 g<br>151,0 &times; 51,0 &times; 24,0 mm</li><li><b>licht_b</b> 2,38 g<br>94,0 &times; 15,0 &times; 3,0 mm</li><li><b>lenker_b</b> 1,74 g<br>44,6 &times; 21,0 &times; 6,0 mm</li><li><b>bug_b</b> 4,38 g<br>16,0 &times; 16,0 &times; 60,0 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/ghost.zip" download aria-label="ZIP f&uuml;r Covenant Type-32 Ghost, 221 KiB">ZIP &middot; 221 KiB</a>
+
+<a href="dateien/ghost.glb" download aria-label="3D-Datei f&uuml;r Covenant Type-32 Ghost">GLB</a>
+</div></article>
+<article id="warthog">
+<div class="frame"><img src="dateien/warthog.png" width="1050" height="700" loading="lazy" alt="UNSC Warthog in Montagelage"></div>
+<h3>UNSC Warthog</h3>
+<p>Lege die Wanne mit den vier Radgruppen auf eine ebene Platte. Prüfe den Abstand zu den Kotflügeln, bevor du den Aufbau auf der Pritsche befestigst.</p>
+<p class="stats">27 Teile &middot; ca. 484 g PETG &middot; 18 h 29 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>rahmen</b> 94,46 g<br>222,0 &times; 88,0 &times; 19,0 mm</li><li><b>rad_va</b> 31,31 g<br>66,0 &times; 66,0 &times; 27,0 mm</li><li><b>felge_va</b> 3,45 g<br>37,2 &times; 37,2 &times; 7,0 mm</li><li><b>rad_vb</b> 31,3 g<br>66,0 &times; 66,0 &times; 27,0 mm</li><li><b>felge_vb</b> 3,45 g<br>37,2 &times; 37,2 &times; 7,0 mm</li><li><b>rad_ha</b> 31,3 g<br>66,0 &times; 66,0 &times; 27,0 mm</li><li><b>felge_ha</b> 3,45 g<br>37,2 &times; 37,2 &times; 7,0 mm</li><li><b>rad_hb</b> 31,31 g<br>66,0 &times; 66,0 &times; 27,0 mm</li><li><b>felge_hb</b> 3,45 g<br>37,2 &times; 37,2 &times; 7,0 mm</li><li><b>wanne</b> 68,12 g<br>218,0 &times; 107,0 &times; 12,0 mm</li><li><b>haube</b> 43,2 g<br>77,0 &times; 78,0 &times; 24,0 mm</li><li><b>stossfaenger</b> 8,6 g<br>16,0 &times; 84,0 &times; 18,0 mm</li><li><b>pritsche</b> 30,98 g<br>86,0 &times; 78,0 &times; 20,0 mm</li><li><b>kotfluegel_v_a</b> 9,85 g<br>77,0 &times; 21,0 &times; 33,0 mm</li><li><b>kotfluegel_h_a</b> 9,85 g<br>77,0 &times; 21,0 &times; 33,0 mm</li><li><b>sitz_a</b> 7,17 g<br>48,0 &times; 35,0 &times; 25,0 mm</li><li><b>licht_a</b> 0,39 g<br>6,0 &times; 18,0 &times; 3,0 mm</li><li><b>buegel_a</b> 3,69 g<br>105,0 &times; 39,0 &times; 6,0 mm</li><li><b>kotfluegel_v_b</b> 9,85 g<br>77,0 &times; 21,0 &times; 33,0 mm</li><li><b>kotfluegel_h_b</b> 9,85 g<br>77,0 &times; 21,0 &times; 33,0 mm</li><li><b>sitz_b</b> 7,17 g<br>48,0 &times; 35,0 &times; 25,0 mm</li><li><b>licht_b</b> 0,39 g<br>6,0 &times; 18,0 &times; 3,0 mm</li><li><b>buegel_b</b> 3,69 g<br>105,0 &times; 39,0 &times; 6,0 mm</li><li><b>scheibe</b> 7,37 g<br>35,0 &times; 28,0 &times; 62,0 mm</li><li><b>steg</b> 6,33 g<br>28,0 &times; 62,0 &times; 7,0 mm</li><li><b>sockel</b> 15,29 g<br>46,0 &times; 46,0 &times; 48,0 mm</li><li><b>aufbau</b> 8,91 g<br>82,0 &times; 22,0 &times; 20,0 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/warthog.zip" download aria-label="ZIP f&uuml;r UNSC Warthog, 678 KiB">ZIP &middot; 678 KiB</a>
+
+<a href="dateien/warthog.glb" download aria-label="3D-Datei f&uuml;r UNSC Warthog">GLB</a>
+</div></article></div>
+</section>
+<section id="requisiten" aria-labelledby="titel-requisiten">
+<h2 id="titel-requisiten">Requisiten und Foam-Schablonen</h2>
+<p>Die PETG-Modelle sind starre Ausstellungsstücke. Für den Auftritt druckst du nur die A4-Schablonen bei 100 % und schneidest die Umrisse aus weichem EVA aus. Die Anzeige ist ein Relief, alle Aufsätze sind funktionslos.</p>
+<a href="../anleitungen/requisiten/">Bauanleitung &middot; Requisiten und Foam-Schablonen</a>
+<div class="grid"><article id="schwert">
+<div class="frame"><img src="dateien/schwert.png" width="1050" height="700" loading="lazy" alt="Energieschwert in Montagelage"></div>
+<h3>Energieschwert</h3>
+<p>Teste die Grifföffnung mit Handschuh. Die vier Abschnitte jeder Seite haben versetzte Fugen. Lege vor dem Verkleben die beiden Arme auf der Papiervorlage aus.</p>
+<p class="stats">16 Teile &middot; ca. 1223 g PETG &middot; 29 h 02 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>seite_a_1</b> 205,56 g<br>257,8 &times; 283,7 &times; 18,0 mm</li><li><b>seite_a_2u</b> 94,26 g<br>220,0 &times; 96,5 &times; 18,0 mm</li><li><b>seite_a_2o</b> 94,29 g<br>220,0 &times; 96,5 &times; 18,0 mm</li><li><b>seite_a_3u</b> 71,42 g<br>225,0 &times; 97,7 &times; 18,0 mm</li><li><b>seite_a_3o</b> 71,42 g<br>225,0 &times; 97,7 &times; 18,0 mm</li><li><b>seite_a_4u</b> 35,45 g<br>204,1 &times; 78,1 &times; 12,0 mm</li><li><b>seite_a_4o</b> 35,45 g<br>204,1 &times; 78,1 &times; 12,0 mm</li><li><b>seite_b_1</b> 161,59 g<br>212,8 &times; 276,9 &times; 18,0 mm</li><li><b>seite_b_2u</b> 99,86 g<br>222,0 &times; 119,0 &times; 18,0 mm</li><li><b>seite_b_2o</b> 99,9 g<br>222,0 &times; 119,0 &times; 18,0 mm</li><li><b>seite_b_3u</b> 80,64 g<br>237,0 &times; 101,3 &times; 18,0 mm</li><li><b>seite_b_3o</b> 80,64 g<br>237,0 &times; 101,3 &times; 18,0 mm</li><li><b>seite_b_4u</b> 42,6 g<br>235,1 &times; 85,0 &times; 12,0 mm</li><li><b>seite_b_4o</b> 42,6 g<br>235,1 &times; 85,0 &times; 12,0 mm</li><li><b>joch_l</b> 3,65 g<br>43,4 &times; 27,4 &times; 8,0 mm</li><li><b>joch_r</b> 3,65 g<br>43,4 &times; 27,4 &times; 8,0 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/schwert.zip" download aria-label="ZIP f&uuml;r Energieschwert, 323 KiB">ZIP &middot; 323 KiB</a>
+<a href="dateien/schwert.pdf" aria-label="A4-Vorlage f&uuml;r Energieschwert">A4-Vorlage</a>
+<a href="dateien/schwert.glb" download aria-label="3D-Datei f&uuml;r Energieschwert">GLB</a>
+</div></article>
+<article id="needler">
+<div class="frame"><img src="dateien/needler.png" width="1050" height="700" loading="lazy" alt="Needler in Montagelage"></div>
+<h3>Needler</h3>
+<p>Setze die Reihe aus sieben Kristallen auf den flachen Rücken. Für die Anprobe mit Armschale schneidest du nur die hinterste Lasche aus weichem EVA.</p>
+<p class="stats">5 Teile &middot; ca. 1114 g PETG &middot; 25 h 44 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>seite_a_1</b> 258,84 g<br>254,7 &times; 220,0 &times; 39,8 mm</li><li><b>seite_a_2</b> 236,77 g<br>235,3 &times; 220,0 &times; 37,0 mm</li><li><b>seite_b_1</b> 213,67 g<br>213,7 &times; 220,0 &times; 39,8 mm</li><li><b>seite_b_2</b> 281,87 g<br>276,3 &times; 220,0 &times; 37,0 mm</li><li><b>kristallreihe</b> 123,13 g<br>223,2 &times; 32,0 &times; 128,0 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/needler.zip" download aria-label="ZIP f&uuml;r Needler, 168 KiB">ZIP &middot; 168 KiB</a>
+<a href="dateien/needler.pdf" aria-label="A4-Vorlage f&uuml;r Needler">A4-Vorlage</a>
+<a href="dateien/needler.glb" download aria-label="3D-Datei f&uuml;r Needler">GLB</a>
+</div></article>
+<article id="ma5">
+<div class="frame"><img src="dateien/ma5.png" width="1050" height="700" loading="lazy" alt="MA5 in Montagelage"></div>
+<h3>MA5</h3>
+<p>Prüfe am Papierumriss, ob du die vordere Hand anheben kannst, ohne dass die Schulterplatte gegen den Helm stößt.</p>
+<p class="stats">9 Teile &middot; ca. 1711 g PETG &middot; 37 h 30 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>seite_a_1</b> 219,16 g<br>196,8 &times; 191,8 &times; 33,0 mm</li><li><b>seite_a_2</b> 265,74 g<br>210,0 &times; 264,0 &times; 35,0 mm</li><li><b>seite_a_3</b> 259,29 g<br>225,0 &times; 169,8 &times; 38,8 mm</li><li><b>seite_a_4</b> 109,99 g<br>187,0 &times; 128,0 &times; 35,0 mm</li><li><b>seite_b_1</b> 211,85 g<br>188,8 &times; 191,8 &times; 33,0 mm</li><li><b>seite_b_2</b> 320,92 g<br>263,0 &times; 264,0 &times; 35,0 mm</li><li><b>seite_b_3</b> 244,08 g<br>217,0 &times; 153,4 &times; 38,8 mm</li><li><b>seite_b_4</b> 75,16 g<br>150,0 &times; 115,0 &times; 35,0 mm</li><li><b>anzeige</b> 4,85 g<br>52,0 &times; 30,0 &times; 6,0 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/ma5.zip" download aria-label="ZIP f&uuml;r MA5, 288 KiB">ZIP &middot; 288 KiB</a>
+<a href="dateien/ma5.pdf" aria-label="A4-Vorlage f&uuml;r MA5">A4-Vorlage</a>
+<a href="dateien/ma5.glb" download aria-label="3D-Datei f&uuml;r MA5">GLB</a>
+</div></article>
+<article id="ma40">
+<div class="frame"><img src="dateien/ma40.png" width="1050" height="700" loading="lazy" alt="MA40 in Montagelage"></div>
+<h3>MA40</h3>
+<p>Vergleiche die höhere Oberkante mit der MA5. Prüfe die Position der aufgesetzten Zahl aus der geplanten Kamerarichtung.</p>
+<p class="stats">9 Teile &middot; ca. 1739 g PETG &middot; 38 h 02 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>seite_a_1</b> 219,16 g<br>196,8 &times; 191,8 &times; 33,0 mm</li><li><b>seite_a_2</b> 265,74 g<br>210,0 &times; 264,0 &times; 35,0 mm</li><li><b>seite_a_3</b> 268,99 g<br>225,0 &times; 169,8 &times; 38,8 mm</li><li><b>seite_a_4</b> 114,46 g<br>187,0 &times; 140,0 &times; 35,0 mm</li><li><b>seite_b_1</b> 211,85 g<br>188,8 &times; 191,8 &times; 33,0 mm</li><li><b>seite_b_2</b> 320,94 g<br>263,0 &times; 264,0 &times; 35,0 mm</li><li><b>seite_b_3</b> 256,56 g<br>217,0 &times; 153,9 &times; 38,8 mm</li><li><b>seite_b_4</b> 76,38 g<br>150,0 &times; 120,5 &times; 35,0 mm</li><li><b>anzeige</b> 4,81 g<br>52,0 &times; 30,0 &times; 6,0 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/ma40.zip" download aria-label="ZIP f&uuml;r MA40, 287 KiB">ZIP &middot; 287 KiB</a>
+<a href="dateien/ma40.pdf" aria-label="A4-Vorlage f&uuml;r MA40">A4-Vorlage</a>
+<a href="dateien/ma40.glb" download aria-label="3D-Datei f&uuml;r MA40">GLB</a>
+</div></article>
+<article id="smg">
+<div class="frame"><img src="dateien/smg.png" width="1050" height="700" loading="lazy" alt="SMG in Montagelage"></div>
+<h3>SMG</h3>
+<p>Lege zuerst die kurze Schablone an die Hüfte. Kontrolliere beim Hinsetzen, wo die hintere Kante anliegt.</p>
+<p class="stats">5 Teile &middot; ca. 641 g PETG &middot; 14 h 39 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>seite_a_1</b> 162,27 g<br>257,7 &times; 213,0 &times; 27,0 mm</li><li><b>seite_a_2</b> 155,73 g<br>257,0 &times; 172,8 &times; 30,8 mm</li><li><b>seite_b_1</b> 173,61 g<br>273,7 &times; 213,0 &times; 30,8 mm</li><li><b>seite_b_2</b> 144,29 g<br>241,0 &times; 172,8 &times; 30,8 mm</li><li><b>anzeige</b> 4,8 g<br>52,0 &times; 30,0 &times; 6,0 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/smg.zip" download aria-label="ZIP f&uuml;r SMG, 224 KiB">ZIP &middot; 224 KiB</a>
+<a href="dateien/smg.pdf" aria-label="A4-Vorlage f&uuml;r SMG">A4-Vorlage</a>
+<a href="dateien/smg.glb" download aria-label="3D-Datei f&uuml;r SMG">GLB</a>
+</div></article>
+<article id="greifmodul">
+<div class="frame"><img src="dateien/greifmodul.png" width="1050" height="700" loading="lazy" alt="Grappleshot am Unterarm in Montagelage"></div>
+<h3>Grappleshot am Unterarm</h3>
+<p>Fädle zwei 20-mm-Bänder durch die Grundplatte. Prüfe das Handgelenk vor dem Aufsetzen der dekorativen Spule.</p>
+<p class="stats">3 Teile &middot; ca. 83 g PETG &middot; 2 h 05 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>traeger</b> 39,6 g<br>187,0 &times; 76,0 &times; 7,0 mm</li><li><b>schale</b> 39,74 g<br>161,5 &times; 53,0 &times; 19,0 mm</li><li><b>spule</b> 3,72 g<br>36,0 &times; 36,0 &times; 10,0 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/greifmodul.zip" download aria-label="ZIP f&uuml;r Grappleshot am Unterarm, 54 KiB">ZIP &middot; 54 KiB</a>
+<a href="dateien/greifmodul.pdf" aria-label="A4-Vorlage f&uuml;r Grappleshot am Unterarm">A4-Vorlage</a>
+<a href="dateien/greifmodul.glb" download aria-label="3D-Datei f&uuml;r Grappleshot am Unterarm">GLB</a>
+</div></article></div>
+</section>
+<section id="schuhe-und-proben" aria-labelledby="titel-schuhe-und-proben">
+<h2 id="titel-schuhe-und-proben">Schuhe und Verschlüsse</h2>
+<p>Schuh, Schnürung und Laufsohle bleiben unverändert. Eine Magnettasche darf ausschließlich die leichte Zierlasche ausrichten. Prüfe zuerst Klett. Bei magnetempfindlichen Implantaten bleibst du bei Klett.</p>
+<a href="../anleitungen/schuhabdeckung/">Bauanleitung &middot; Schuhe und Verschlüsse</a>
+<div class="grid"><article id="probe">
+<div class="frame"><img src="dateien/probe.png" width="1050" height="700" loading="lazy" alt="Magnettasche und Gurtprobe in Montagelage"></div>
+<h3>Magnettasche und Gurtprobe</h3>
+<p>Mit diesem kleinen Satz prüfst du eine 10 × 3 mm große Scheibe und die Durchlässe für 15, 20 und 25 mm breite Bänder. Die Magnettasche bleibt bis zur vollständigen Sicherung eine Tischprobe.</p>
+<p class="stats">3 Teile &middot; ca. 10 g PETG &middot; 0 h 22 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>probe_tasche</b> 2,11 g<br>30,0 &times; 21,0 &times; 4,6 mm</li><li><b>probe_deckel</b> 1,27 g<br>30,0 &times; 21,0 &times; 1,6 mm</li><li><b>probe_gurt</b> 6,27 g<br>90,0 &times; 30,0 &times; 3,0 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/probe.zip" download aria-label="ZIP f&uuml;r Magnettasche und Gurtprobe, 65 KiB">ZIP &middot; 65 KiB</a>
+
+<a href="dateien/probe.glb" download aria-label="3D-Datei f&uuml;r Magnettasche und Gurtprobe">GLB</a>
+</div></article>
+<article id="schuhe">
+<div class="frame"><img src="dateien/schuhe.png" width="1050" height="700" loading="lazy" alt="Zehenkappen, Fersen und Laschen in Montagelage"></div>
+<h3>Zehenkappen, Fersen und Laschen</h3>
+<p>Prüfe den freien Bereich an der Ballenfalte. Das Cover muss bei offener Lasche halten. Für die Klettversion entfallen alle Taschen und Deckel.</p>
+<p class="stats">14 Teile &middot; ca. 237 g PETG &middot; 8 h 25 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>kappe_l</b> 57,25 g<br>132,0 &times; 68,0 &times; 71,0 mm</li><li><b>ferse_l</b> 46,73 g<br>132,0 &times; 66,0 &times; 68,0 mm</li><li><b>tasche_l0</b> 2,09 g<br>30,0 &times; 21,0 &times; 4,6 mm</li><li><b>tasche_l1</b> 2,09 g<br>30,0 &times; 21,0 &times; 4,6 mm</li><li><b>deckel_l0</b> 1,27 g<br>30,0 &times; 21,0 &times; 1,6 mm</li><li><b>deckel_l1</b> 1,27 g<br>30,0 &times; 21,0 &times; 1,6 mm</li><li><b>lasche_l</b> 7,87 g<br>83,2 &times; 34,0 &times; 7,0 mm</li><li><b>kappe_r</b> 57,26 g<br>132,0 &times; 68,0 &times; 71,0 mm</li><li><b>ferse_r</b> 46,74 g<br>132,0 &times; 66,0 &times; 68,0 mm</li><li><b>tasche_r0</b> 2,09 g<br>30,0 &times; 21,0 &times; 4,6 mm</li><li><b>tasche_r1</b> 2,09 g<br>30,0 &times; 21,0 &times; 4,6 mm</li><li><b>deckel_r0</b> 1,27 g<br>30,0 &times; 21,0 &times; 1,6 mm</li><li><b>deckel_r1</b> 1,27 g<br>30,0 &times; 21,0 &times; 1,6 mm</li><li><b>lasche_r</b> 7,87 g<br>83,2 &times; 34,0 &times; 7,0 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/schuhe.zip" download aria-label="ZIP f&uuml;r Zehenkappen, Fersen und Laschen, 250 KiB">ZIP &middot; 250 KiB</a>
+<a href="dateien/schuhe.pdf" aria-label="A4-Vorlage f&uuml;r Zehenkappen, Fersen und Laschen">A4-Vorlage</a>
+<a href="dateien/schuhe.glb" download aria-label="3D-Datei f&uuml;r Zehenkappen, Fersen und Laschen">GLB</a>
+</div></article></div>
+</section>
+<section id="mjolnir" aria-labelledby="titel-mjolnir">
+<h2 id="titel-mjolnir">Master Chief und andere Spartans</h2>
+<p>Wähle Kopf und Torso passend zu deiner Vorlage. Arme, Beine und Schuhe sind gemeinsame Module. Die digitalen Maßproben sind eigene Entwürfe. Der V4-Konfigurator liefert die 32 Eingabemaße für die menschlichen Rüstungen.</p>
+<a href="../anleitungen/mark-vi-mark-vii/">Bauanleitung &middot; Master Chief und andere Spartans</a>
+<div class="grid"><article id="chief-helm">
+<div class="frame"><img src="dateien/chief-helm.png" width="1050" height="700" loading="lazy" alt="Mark VI GEN3 mit offenem Visier in Montagelage"></div>
+<h3>Mark VI GEN3 mit offenem Visier</h3>
+<p>Setze Schirm und Kinn zuerst mit Krepp an. Prüfe Augenlinie, Blick zu den Füßen und Absetzen mit Handschuhen. Die Front bleibt offen.</p>
+<p class="stats">13 Teile &middot; ca. 756 g PETG &middot; 26 h 36 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>helm_vorne</b> 280,91 g<br>196,4 &times; 258,2 &times; 118,2 mm</li><li><b>helm_hinten</b> 327,64 g<br>196,4 &times; 258,2 &times; 118,2 mm</li><li><b>schirm</b> 14,23 g<br>147,5 &times; 27,0 &times; 9,0 mm</li><li><b>kinn</b> 27,93 g<br>84,5 &times; 54,2 &times; 20,0 mm</li><li><b>wange_r</b> 5,8 g<br>36,3 &times; 67,1 &times; 10,0 mm</li><li><b>wange_l</b> 5,8 g<br>36,3 &times; 67,1 &times; 10,0 mm</li><li><b>schlaefe_r</b> 20,43 g<br>74,9 &times; 54,4 &times; 17,0 mm</li><li><b>schlaefe_l</b> 20,43 g<br>74,9 &times; 54,4 &times; 17,0 mm</li><li><b>rahmen_l</b> 1,32 g<br>22,6 &times; 25,8 &times; 4,0 mm</li><li><b>linse_l</b> 1,15 g<br>21,5 &times; 21,5 &times; 4,0 mm</li><li><b>rahmen_r</b> 1,32 g<br>22,6 &times; 25,8 &times; 4,0 mm</li><li><b>linse_r</b> 1,15 g<br>21,5 &times; 21,5 &times; 4,0 mm</li><li><b>scheitel</b> 47,53 g<br>60,9 &times; 126,1 &times; 68,7 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/chief-helm.zip" download aria-label="ZIP f&uuml;r Mark VI GEN3 mit offenem Visier, 197 KiB">ZIP &middot; 197 KiB</a>
+<a href="dateien/chief-helm.pdf" aria-label="A4-Vorlage f&uuml;r Mark VI GEN3 mit offenem Visier">A4-Vorlage</a>
+<a href="dateien/chief-helm.glb" download aria-label="3D-Datei f&uuml;r Mark VI GEN3 mit offenem Visier">GLB</a>
+</div></article>
+<article id="chief-torso">
+<div class="frame"><img src="dateien/chief-torso.png" width="1050" height="700" loading="lazy" alt="Mark VI GEN3 mit der 117 in Montagelage"></div>
+<h3>Mark VI GEN3 mit der 117</h3>
+<p>Hefte die drei Ziffern einzeln an. Kontrolliere bei vorgestreckten Armen, ob die linke Schulter die Nummer verdeckt.</p>
+<p class="stats">19 Teile &middot; ca. 1724 g PETG &middot; 54 h 10 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>chest_v_1</b> 225,47 g<br>208,2 &times; 155,2 &times; 249,1 mm</li><li><b>chest_v_2</b> 225,95 g<br>208,2 &times; 155,2 &times; 249,1 mm</li><li><b>chest_h_1</b> 234,97 g<br>208,2 &times; 155,2 &times; 249,1 mm</li><li><b>chest_h_2</b> 234,88 g<br>208,2 &times; 155,2 &times; 249,1 mm</li><li><b>waist_v_1</b> 92,7 g<br>203,2 &times; 160,2 &times; 96,3 mm</li><li><b>waist_v_2</b> 92,66 g<br>203,2 &times; 160,2 &times; 96,3 mm</li><li><b>waist_h_1</b> 92,74 g<br>203,2 &times; 160,2 &times; 96,3 mm</li><li><b>waist_h_2</b> 92,68 g<br>203,2 &times; 160,2 &times; 96,3 mm</li><li><b>belt_v_1</b> 86,96 g<br>213,2 &times; 170,2 &times; 84,6 mm</li><li><b>belt_v_2</b> 87,37 g<br>213,2 &times; 170,2 &times; 84,6 mm</li><li><b>belt_h_1</b> 87,31 g<br>213,2 &times; 170,2 &times; 84,6 mm</li><li><b>belt_h_2</b> 86,93 g<br>213,2 &times; 170,2 &times; 84,6 mm</li><li><b>kennung_1</b> 0,87 g<br>10,7 &times; 54,0 &times; 2,0 mm</li><li><b>kennung_2</b> 0,87 g<br>10,7 &times; 54,0 &times; 2,0 mm</li><li><b>kennung_3</b> 0,99 g<br>13,7 &times; 54,0 &times; 2,0 mm</li><li><b>brust_l</b> 25,6 g<br>101,0 &times; 99,6 &times; 9,0 mm</li><li><b>rippe_l</b> 14,62 g<br>83,3 &times; 77,2 &times; 9,0 mm</li><li><b>brust_r</b> 25,55 g<br>101,0 &times; 99,6 &times; 9,0 mm</li><li><b>rippe_r</b> 14,62 g<br>83,3 &times; 77,2 &times; 9,0 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/chief-torso.zip" download aria-label="ZIP f&uuml;r Mark VI GEN3 mit der 117, 428 KiB">ZIP &middot; 428 KiB</a>
+<a href="dateien/chief-torso.pdf" aria-label="A4-Vorlage f&uuml;r Mark VI GEN3 mit der 117">A4-Vorlage</a>
+<a href="dateien/chief-torso.glb" download aria-label="3D-Datei f&uuml;r Mark VI GEN3 mit der 117">GLB</a>
+</div></article>
+<article id="spartan-helm">
+<div class="frame"><img src="dateien/spartan-helm.png" width="1050" height="700" loading="lazy" alt="Spartan mit Mark-VII-Sichtöffnung in Montagelage"></div>
+<h3>Spartan mit Mark-VII-Sichtöffnung</h3>
+<p>Vergleiche die untere Visierkante mit dem Mark-VI-Umriss. Das Druckteil enthält kein durchsichtiges Visier.</p>
+<p class="stats">13 Teile &middot; ca. 750 g PETG &middot; 26 h 22 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>helm_vorne</b> 287,09 g<br>196,4 &times; 258,2 &times; 118,2 mm</li><li><b>helm_hinten</b> 327,64 g<br>196,4 &times; 258,2 &times; 118,2 mm</li><li><b>schirm</b> 14,23 g<br>147,5 &times; 27,0 &times; 9,0 mm</li><li><b>kinn</b> 27,93 g<br>84,5 &times; 54,2 &times; 20,0 mm</li><li><b>wange_r</b> 5,8 g<br>36,3 &times; 67,1 &times; 10,0 mm</li><li><b>wange_l</b> 5,8 g<br>36,3 &times; 67,1 &times; 10,0 mm</li><li><b>schlaefe_r</b> 20,43 g<br>74,9 &times; 54,4 &times; 17,0 mm</li><li><b>schlaefe_l</b> 20,43 g<br>74,9 &times; 54,4 &times; 17,0 mm</li><li><b>rahmen_l</b> 1,32 g<br>22,6 &times; 25,8 &times; 4,0 mm</li><li><b>linse_l</b> 1,15 g<br>21,5 &times; 21,5 &times; 4,0 mm</li><li><b>rahmen_r</b> 1,32 g<br>22,6 &times; 25,8 &times; 4,0 mm</li><li><b>linse_r</b> 1,15 g<br>21,5 &times; 21,5 &times; 4,0 mm</li><li><b>scheitel</b> 35,93 g<br>60,9 &times; 126,1 &times; 51,1 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/spartan-helm.zip" download aria-label="ZIP f&uuml;r Spartan mit Mark-VII-Sichtöffnung, 197 KiB">ZIP &middot; 197 KiB</a>
+<a href="dateien/spartan-helm.pdf" aria-label="A4-Vorlage f&uuml;r Spartan mit Mark-VII-Sichtöffnung">A4-Vorlage</a>
+<a href="dateien/spartan-helm.glb" download aria-label="3D-Datei f&uuml;r Spartan mit Mark-VII-Sichtöffnung">GLB</a>
+</div></article>
+<article id="spartan-torso">
+<div class="frame"><img src="dateien/spartan-torso.png" width="1050" height="700" loading="lazy" alt="Spartan mit eigenem Abzeichen in Montagelage"></div>
+<h3>Spartan mit eigenem Abzeichen</h3>
+<p>Lege das dreieckige Abzeichen auf die Brusthälfte und prüfe vor dem Lackieren den Kontrast zum Schulterpanzer.</p>
+<p class="stats">17 Teile &middot; ca. 1723 g PETG &middot; 54 h 05 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>chest_v_1</b> 225,47 g<br>208,2 &times; 155,2 &times; 249,1 mm</li><li><b>chest_v_2</b> 225,95 g<br>208,2 &times; 155,2 &times; 249,1 mm</li><li><b>chest_h_1</b> 234,97 g<br>208,2 &times; 155,2 &times; 249,1 mm</li><li><b>chest_h_2</b> 234,88 g<br>208,2 &times; 155,2 &times; 249,1 mm</li><li><b>waist_v_1</b> 92,7 g<br>203,2 &times; 160,2 &times; 96,3 mm</li><li><b>waist_v_2</b> 92,66 g<br>203,2 &times; 160,2 &times; 96,3 mm</li><li><b>waist_h_1</b> 92,74 g<br>203,2 &times; 160,2 &times; 96,3 mm</li><li><b>waist_h_2</b> 92,68 g<br>203,2 &times; 160,2 &times; 96,3 mm</li><li><b>belt_v_1</b> 86,96 g<br>213,2 &times; 170,2 &times; 84,6 mm</li><li><b>belt_v_2</b> 87,37 g<br>213,2 &times; 170,2 &times; 84,6 mm</li><li><b>belt_h_1</b> 87,31 g<br>213,2 &times; 170,2 &times; 84,6 mm</li><li><b>belt_h_2</b> 86,93 g<br>213,2 &times; 170,2 &times; 84,6 mm</li><li><b>abzeichen</b> 2,33 g<br>40,8 &times; 43,2 &times; 3,0 mm</li><li><b>brust_l</b> 25,6 g<br>101,0 &times; 99,6 &times; 9,0 mm</li><li><b>rippe_l</b> 14,62 g<br>83,3 &times; 77,2 &times; 9,0 mm</li><li><b>brust_r</b> 25,55 g<br>101,0 &times; 99,6 &times; 9,0 mm</li><li><b>rippe_r</b> 14,62 g<br>83,3 &times; 77,2 &times; 9,0 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/spartan-torso.zip" download aria-label="ZIP f&uuml;r Spartan mit eigenem Abzeichen, 422 KiB">ZIP &middot; 422 KiB</a>
+<a href="dateien/spartan-torso.pdf" aria-label="A4-Vorlage f&uuml;r Spartan mit eigenem Abzeichen">A4-Vorlage</a>
+<a href="dateien/spartan-torso.glb" download aria-label="3D-Datei f&uuml;r Spartan mit eigenem Abzeichen">GLB</a>
+</div></article>
+<article id="chief-arme">
+<div class="frame"><img src="dateien/chief-arme.png" width="1050" height="700" loading="lazy" alt="MJOLNIR-Arme und Schulterplatten in Montagelage"></div>
+<h3>MJOLNIR-Arme und Schulterplatten</h3>
+<p>Beginne mit einer Unterarmhälfte. Prüfe Platz für den Handschuh und die Beweglichkeit des Handgelenks.</p>
+<p class="stats">14 Teile &middot; ca. 1465 g PETG &middot; 53 h 38 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>hand_l_v</b> 37,48 g<br>105,4 &times; 49,1 &times; 84,0 mm</li><li><b>arm_l_v</b> 126,77 g<br>125,5 &times; 64,8 &times; 218,7 mm</li><li><b>arm_l_h</b> 126,93 g<br>125,5 &times; 64,8 &times; 218,7 mm</li><li><b>oberarm_l_v</b> 106,16 g<br>138,3 &times; 71,1 &times; 167,4 mm</li><li><b>oberarm_l_h</b> 106,17 g<br>138,3 &times; 71,1 &times; 167,4 mm</li><li><b>shoulder_l_v</b> 114,51 g<br>206,5 &times; 93,9 &times; 124,0 mm</li><li><b>shoulder_l_h</b> 114,3 g<br>206,5 &times; 93,9 &times; 124,0 mm</li><li><b>hand_r_v</b> 37,48 g<br>105,4 &times; 49,1 &times; 84,0 mm</li><li><b>arm_r_v</b> 126,76 g<br>125,5 &times; 64,8 &times; 218,7 mm</li><li><b>arm_r_h</b> 126,94 g<br>125,5 &times; 64,8 &times; 218,7 mm</li><li><b>oberarm_r_v</b> 106,15 g<br>138,3 &times; 71,1 &times; 167,4 mm</li><li><b>oberarm_r_h</b> 106,16 g<br>138,3 &times; 71,1 &times; 167,4 mm</li><li><b>shoulder_r_v</b> 114,57 g<br>206,5 &times; 93,9 &times; 124,0 mm</li><li><b>shoulder_r_h</b> 114,25 g<br>206,5 &times; 93,9 &times; 124,0 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/chief-arme.zip" download aria-label="ZIP f&uuml;r MJOLNIR-Arme und Schulterplatten, 676 KiB">ZIP &middot; 676 KiB</a>
+<a href="dateien/chief-arme.pdf" aria-label="A4-Vorlage f&uuml;r MJOLNIR-Arme und Schulterplatten">A4-Vorlage</a>
+<a href="dateien/chief-arme.glb" download aria-label="3D-Datei f&uuml;r MJOLNIR-Arme und Schulterplatten">GLB</a>
+</div></article>
+<article id="chief-beine">
+<div class="frame"><img src="dateien/chief-beine.png" width="1050" height="700" loading="lazy" alt="MJOLNIR-Beine und Knieplatten in Montagelage"></div>
+<h3>MJOLNIR-Beine und Knieplatten</h3>
+<p>Verbinde nur die Querfugen fest. Die seitlichen Öffnungen brauchst du für den Einstieg und zum Ablegen.</p>
+<p class="stats">18 Teile &middot; ca. 2506 g PETG &middot; 76 h 58 min</p>
+<details><summary>STL-Ma&szlig;e und PETG je Teil</summary><ul><li><b>shin_l_v_1</b> 148,93 g<br>153,6 &times; 79,1 &times; 171,2 mm</li><li><b>shin_l_v_2</b> 91,57 g<br>154,2 &times; 79,1 &times; 134,5 mm</li><li><b>shin_l_h_1</b> 149,34 g<br>153,6 &times; 79,1 &times; 171,2 mm</li><li><b>shin_l_h_2</b> 91,56 g<br>154,2 &times; 79,1 &times; 134,5 mm</li><li><b>knee_l_v</b> 96,77 g<br>164,9 &times; 99,3 &times; 113,4 mm</li><li><b>thigh_l_v_1</b> 193,43 g<br>210,7 &times; 107,7 &times; 192,9 mm</li><li><b>thigh_l_v_2</b> 144,04 g<br>211,5 &times; 107,7 &times; 151,5 mm</li><li><b>thigh_l_h_1</b> 193,48 g<br>210,7 &times; 107,7 &times; 192,9 mm</li><li><b>thigh_l_h_2</b> 143,97 g<br>211,5 &times; 107,7 &times; 151,5 mm</li><li><b>shin_r_v_1</b> 148,86 g<br>153,6 &times; 79,1 &times; 171,2 mm</li><li><b>shin_r_v_2</b> 91,56 g<br>154,2 &times; 79,1 &times; 134,5 mm</li><li><b>shin_r_h_1</b> 149,25 g<br>153,6 &times; 79,1 &times; 171,2 mm</li><li><b>shin_r_h_2</b> 91,56 g<br>154,2 &times; 79,1 &times; 134,5 mm</li><li><b>knee_r_v</b> 96,5 g<br>164,9 &times; 99,3 &times; 113,4 mm</li><li><b>thigh_r_v_1</b> 193,44 g<br>210,7 &times; 107,7 &times; 192,9 mm</li><li><b>thigh_r_v_2</b> 144,04 g<br>211,5 &times; 107,7 &times; 151,5 mm</li><li><b>thigh_r_h_1</b> 193,47 g<br>210,7 &times; 107,7 &times; 192,9 mm</li><li><b>thigh_r_h_2</b> 143,97 g<br>211,5 &times; 107,7 &times; 151,5 mm</li></ul></details>
+<div class="actions">
+<a class="btn btn-accent" href="dateien/chief-beine.zip" download aria-label="ZIP f&uuml;r MJOLNIR-Beine und Knieplatten, 607 KiB">ZIP &middot; 607 KiB</a>
+<a href="dateien/chief-beine.pdf" aria-label="A4-Vorlage f&uuml;r MJOLNIR-Beine und Knieplatten">A4-Vorlage</a>
+<a href="dateien/chief-beine.glb" download aria-label="3D-Datei f&uuml;r MJOLNIR-Beine und Knieplatten">GLB</a>
+</div></article></div>
+</section>
+</main>
+<footer><a href="#inhalt">Zu den Projekten</a> · <a href="../anleitungen/inspirationen/">Inspirationen und Quellen</a> · Eigene Fanentwürfe ohne Schutzfunktion</footer>
+</body>
+</html>

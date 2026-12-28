@@ -15,6 +15,18 @@ test('existing concept BOM has expected totals and round-trips', () => {
   assert.equal(totals.planned_worn_g, 11460);
   assert.deepEqual(parse(serialize(data)), data);
 });
+test('hybrid example matches the guide and leaves the finished suit unweighed', () => {
+  const data = parse(fs.readFileSync(path.join(__dirname, '../../Materials/Hybrid-Beispiel.json'), 'utf8'));
+  const totals = calculate(data);
+  assert.equal(data.items.length, 18);
+  assert.deepEqual(totals.base_eur, [390.2,390.2]);
+  assert.deepEqual(totals.with_reserve_eur, [429.22,429.22]);
+  assert.deepEqual(totals.unknown_worn_mass_ids, ['B18']);
+  assert.equal(totals.mass_target_met_in_plan, false);
+  assert.deepEqual(parse(serialize(data)), data);
+  data.items.find(item => item.id === 'B01').qty = 4;
+  assert.deepEqual(calculate(data).with_reserve_eur, [402.82,402.82]);
+});
 test('costs include unworn items and reserve does not increase mass', () => {
   const data = fixture();
   data.items.push(item({id:'P002',qty:1,unit_mass_target_g:8000,worn:false}));

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Validate the product source and generate the website data and shopping guide."""
 import argparse
+import csv
 import datetime
+import io
 import json
 from pathlib import Path
 import re
@@ -10,6 +12,123 @@ from urllib.parse import urlsplit, parse_qs
 ROOT = Path(__file__).resolve().parents[1]
 PARTS = set('helm visier hud brust schulter arm hand bein stiefel akku exo'.split())
 STATUS = {'candidate': 'Kandidat', 'alternative': 'Option / Alternative', 'specification': 'Produktspezifikation offen'}
+
+
+def validate_electronics(plan, products, root):
+    starter_ids = set()
+    for entry in plan['starter']:
+        key = entry['product']
+        if key in starter_ids or key not in products:
+            raise ValueError('Missing or duplicate starter item')
+        if type(entry['qty']) is not int or not 1 <= entry['qty'] <= 999:
+            raise ValueError('Invalid starter quantity')
+        if type(entry['selected']) is not bool or not entry['note'].strip():
+            raise ValueError('Missing starter choice or note')
+        if not any(link['affiliate'] for link in products[key]['links']):
+            raise ValueError('Starter part needs a supported Amazon.de search')
+        starter_ids.add(key)
+    if not starter_ids:
+        raise ValueError('Missing starter parts')
+    netlist = json.loads((root / 'Design/Electrical/Netlist.json').read_text())
+    if plan['revision'] != netlist['revision']:
+        raise ValueError('Electronics plan and schematic revisions differ')
+    components = {item['ref']: item for item in netlist['components']}
+    seen, codes, linked = set(), set(), set()
+    for group in plan['groups']:
+        refs = group['refs']
+        unit = group.get('refs_per_unit', 1)
+        if not refs or not group['check'].strip() or not group['label'].strip():
+            raise ValueError('Missing electrical review information')
+        if type(unit) is not int or unit < 1 or len(refs) % unit:
+            raise ValueError('Invalid electrical component count')
+        for ref in refs:
+            if ref in seen or ref not in components:
+                raise ValueError('Duplicate or missing electrical reference: ' + ref)
+            seen.add(ref)
+        kinds = {components[ref]['kind'] for ref in refs}
+        if len(kinds) != 1 or (kinds == {'led'}) != (unit == 3) or unit not in (1, 3):
+            raise ValueError('Only three LED channels form one RGB module')
+        if 'product' in group:
+            key = group['product']
+            if key not in products or key in linked:
+                raise ValueError('Unknown or duplicate catalog reference: ' + key)
+            linked.add(key)
+        if 'order_code' in group or 'url' in group:
+            code = group.get('order_code', '')
+            if not all(group['label'] in components[ref]['value'] for ref in refs):
+                raise ValueError('Distributor part does not match the schematic: ' + group['label'])
+            if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9/-]+', code) or code in codes:
+                raise ValueError('Invalid or duplicate distributor code')
+            codes.add(code)
+            if not re.fullmatch(r'https://www\.digikey\.de/en/products/detail/[a-z0-9-]+/[A-Za-z0-9-]+/[0-9]+', group.get('url', '')):
+                raise ValueError('Expected an untagged DigiKey product page')
+            if not group.get('manufacturer', '').strip():
+                raise ValueError('Missing component manufacturer')
+    if starter_ids & linked:
+        raise ValueError('Electrical review parts cannot be starter items')
+    if seen != set(components):
+        raise ValueError('Missing electrical references: ' + ', '.join(sorted(set(components) - seen)))
+
+
+def csv_text(rows):
+    output = io.StringIO()
+    csv.writer(output, delimiter=';', lineterminator='\n').writerows(rows)
+    return '\ufeff' + output.getvalue()
+
+
+# Repository Markdown is ASCII. Leave the web catalog and CSV downloads in UTF-8.
+MARKDOWN_ASCII = str.maketrans({
+    '\xe4': 'ae', '\xf6': 'oe', '\xfc': 'ue', '\xdf': 'ss', '\xc4': 'Ae',
+    '\xd6': 'Oe', '\xdc': 'Ue', '\xd7': 'x', '\u03a9': 'Ohm', '\xb5': 'u',
+})
+
+
+def electronics_outputs(data):
+    plan = data['electronics']
+    groups = plan['groups']
+    rows = [['Status', 'Bezugsquelle', 'Herstellercode oder Funktion', 'Hersteller', 'Artikelnummer',
+             'Anzahl im Plan', 'Referenzen', 'Pr\xfcfpunkt', 'Produktseite']]
+    for group in groups:
+        rows.append(['Nur pr\xfcfen', 'DigiKey' if 'url' in group else 'Offen', group['label'],
+                     group.get('manufacturer', ''), group.get('order_code', ''),
+                     len(group['refs']) // group.get('refs_per_unit', 1), ', '.join(group['refs']),
+                     group['check'], group.get('url', '')])
+    distributor = [['DigiKey-Artikelnummer', 'Menge', 'Hersteller', 'Bauteil', 'Status', 'Pr\xfcfpunkt', 'Produktseite']]
+    for group in groups:
+        if 'order_code' in group:
+            distributor.append([group['order_code'], len(group['refs']), group['manufacturer'],
+                                group['label'], 'Nur pr\xfcfen', group['check'], group['url']])
+    products = {p['id']: p for p in data['products']}
+    lines = [
+        '## Elektronik mit wenigen Bestellungen', '',
+        '**Erste Tischprobe** - Ein [Noctua NF-A4x10 5V PWM](https://www.noctua.at/en/products/nf-a4x10-5v-pwm/specifications) '
+        'bringt den USB-A-Adapter mit. Zuerst eine vorhandene 5-V-USB-A-Quelle testen. '
+        'Einen zweiten Luefter erst nach dem Luftwegtest einplanen. [Startliste anpassen und exportieren](../web/products/#elektronik).', '',
+        '| Bedarf | Teil | Vorhandenes nutzen | Amazon.de |', '| --- | --- | --- | --- |']
+    for entry in plan['starter']:
+        product = products[entry['product']]
+        link = next(link for link in product['links'] if link['affiliate'])
+        label = 'Vorauswahl' if entry['selected'] else 'Bei Bedarf'
+        lines.append(f"| {label} | {entry['qty']} x {product['name']} | {entry['note']} | [Suche / Affiliate]({link['url']}) |")
+    lines += ['', '## Effektlicht fuer spaeter', '',
+        '**Effektlicht zurueckstellen.** Beim LDD-350L bedeutet ein offener DIM-Eingang EIN. '
+        'Die Abschaltung beim Ausfall der 5-V-Steuerung ist ungeklaert. '
+        '[Fehlerfall und Pruefschritte](../Design/Electrical/README.md) / '
+        '[DigiKey-Abgleich](DigiKey-Pruefliste.csv) / [Gesamte Pruefliste](Elektronik-Pruefliste.csv)', '',
+        'Die Tabelle fasst Bauteile aus `' + plan['revision'] + '` fuer eine gemeinsame Anfrage zusammen. '
+        'Mengen gelten fuer den gesamten Schaltplan. Vorhandene Teile abziehen. '
+        'Die beiden Lichtpaare sind enthalten. Preise, Bestand, Versand und Eignung bleiben zu pruefen.', '',
+        '| Bauteil | Anzahl | Referenzen | DigiKey ohne Partnercode | Vor Bestellung klaeren |',
+        '| --- | ---: | --- | --- | --- |']
+    for group in groups:
+        if 'order_code' in group:
+            lines.append(f"| {group['label']} | {len(group['refs'])} | {', '.join(group['refs'])} | "
+                         f"[{group['order_code']}]({group['url']}) | {group['check']} |")
+    lines += ['', 'Zu den offenen Positionen gehoeren Sicherungen, Schalter, Temperaturabschaltung, '
+              'Steckverbinder, Kuehlung und Controller. Die CSV zaehlt auch Schaltplananschluesse. '
+              'Vier Luefteranschluesse bedeuten zum Beispiel keine Bestellung von vier Lueftern.', '']
+    return lines, csv_text(rows), csv_text(distributor)
+
 
 def validate(data, root=ROOT):
     if data.get('schema_version') != 1:
@@ -59,6 +178,7 @@ def validate(data, root=ROOT):
                     raise ValueError('Search is not a verified offer')
                 if datetime.date.fromisoformat(link['checked_on']) > datetime.date.fromisoformat(data['updated_on']):
                     raise ValueError('Source check cannot be in the future')
+    validate_electronics(data['electronics'], {p['id']: p for p in data['products']}, root)
     return data
 
 def outputs(data):
@@ -71,6 +191,8 @@ def outputs(data):
              '**Keine aktuellen Preisangebote:** Preise, Versand, Einfuhrkosten und Verfuegbarkeit im Shop pruefen. Bestehende Budgetbereiche sind Planungswerte. Eine Amazon-Suche bestaetigt weder Artikelidentitaet noch Kompatibilitaet.', '',
              '**Werbung / Affiliate:** ' + data['affiliate']['disclosure'], '',
              'Ein Quelldatum bezeichnet einen geprueften Seiteninhalt, keine Hardwarefreigabe. Ohne Datum steht die erneute Quellenpruefung aus.', '']
+    electronics, checklist, distributor = electronics_outputs(data)
+    lines.extend(electronics)
     for category in data['categories']:
         lines += ['## ' + category['label'], '', '| Produkt und Status | Auswahl / Menge | Quellen |', '| --- | --- | --- |']
         for p in data['products']:
@@ -81,7 +203,9 @@ def outputs(data):
             lines += [f"| **{p['name']}** - {STATUS[p['status']]} | {p['compatibility']} Menge: {p['quantity_note']}. | {links}<br>{guides} |"]
         lines += ['']
     lines += ['## Pflege', '', 'Die zentrale Quelle ist [ProductCatalog.json](ProductCatalog.json). Nach Aenderungen `python tools/suit_catalog.py` im Repository ausfuehren. `--check` erkennt veraltete Ausgaben. Suchlinks bleiben Suchlinks; ungepruefte ASINs und Schaetzpreise werden nicht als Angebote veroeffentlicht.', '', 'Die Merkliste des Webkatalogs ist eine eigene Datei mit unbekannten Preisen (`null`). Sie ist kein Import fuer den Budgetplaner. Verifizierte Angebotspreise separat im Budgetplaner eintragen.', '']
-    return {ROOT / 'web/products/catalog.js': js, ROOT / 'Materials/Einkaufsliste-Links.md': '\n'.join(lines)}
+    return {ROOT / 'web/products/catalog.js': js, ROOT / 'Materials/Elektronik-Pruefliste.csv': checklist,
+            ROOT / 'Materials/DigiKey-Pruefliste.csv': distributor,
+            ROOT / 'Materials/Einkaufsliste-Links.md': '\n'.join(lines).translate(MARKDOWN_ASCII)}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

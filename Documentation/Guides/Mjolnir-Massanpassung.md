@@ -1,4 +1,15 @@
-# Massanpassung fuer ein eigenes Projektprofil
+# Koerpermasse fuer deine MJOLNIR-Ruestung nehmen
+
+Fuer eine einzelne Schale misst du zuerst die Koerperregion, an der sie
+sitzen soll. Fuer die komplette Berechnung im [V4-Profil](Mjolnir-Konfiguration.md)
+brauchst du alle 32 Werte. Drucke das [leere Messblatt](../../Design/Parametric/Profiles/Messprotokoll.csv)
+aus oder springe zur [Messfolge in sechs Schritten](#messblatt-aufnahme-in-sechs-schritten).
+
+**Beispiel am Unterarm.** Markiere auf dem Aermel die Stelle mit dem groessten
+Umfang. Miss dort mit dem Band rundherum und halte dann zwei parallele Pappen
+seitlich an den Arm. Notiere ihren geraden Innenabstand. Wiederhole das von
+oben und unten. In das Umfangsfeld kommt nur der Bandwert. Die beiden
+geraden Abstaende brauchst du spaeter fuer den Vergleich mit der Schale.
 
 ## Messzustand und Herkunft
 
@@ -6,7 +17,7 @@ Alle Eingaben sind **Millimeter**. Ein [neues Profil](Mjolnir-Konfiguration.md)
 beginnt ohne Koerpermasse. Koerpergroesse barfuss messen; Schalenmasse im
 spaeteren Unteranzug aufnehmen. Ein bereits
 montiertes Innenpolster darf nicht erneut als Zuschlag addiert werden. Schuhe
-separat in ihrem tatsaechlichen Aussenmass erfassen. Alle Masse links und rechts
+separat in ihrem tatsaechlichen Aussenmass erfassen. Alle Messwerte links und rechts
 einzeln notieren. Jeder Messdurchgang benoetigt eine zweite Person, Datum,
 Kleidung und eine Beschreibung der Endpunkte.
 
@@ -41,7 +52,7 @@ nicht mit ueber die Haut gefuehrtem Massband. Umfang, anatomische Laenge und
 freie Schalenlaenge sind verschiedene Groessen. Groessere Differenzen zwischen
 Wiederholungen zuerst durch erneutes Messen klaeren, nicht einfach mitteln.
 
-## Zusaetzliche Masse vor der Fertigung
+## Zusaetzliche Messwerte vor der Fertigung
 
 Der Generator erstellt grobe Huellen. Fuer das eigentliche Schalenmodell fehlen
 darueber hinaus: Kopf-/Halsumfang, Ohrenfreiheit, Hals-Schulter-Abstand,
@@ -75,6 +86,11 @@ Aus Umfang wird im Modell ein kreisgleicher Durchmesser berechnet:
 `D = Umfang/pi + 2*(Polster + Freiraum + Wand)`. Das ist nur fuer eine Testlehre
 geeignet. Ein menschlicher Unterarm ist nicht kreisfoermig; Breite/Tiefe und
 Querschnittsveraenderung muessen danach separat an die Schale angepasst werden.
+
+Bei einer vorhandenen STL kannst du die [Innenmasse und die Laenge der
+Armschiene vergleichen](../../web/skalierung/). Miss am Papiermuster
+die geraden Abstaende zwischen den Innenkanten. Wenn du das Muster
+bereits mit Polstern angepasst hast, rechne sie nur einmal ein.
 
 Schalenlaengen erhalten einen einstellbaren Randabstand von anfangs 20 mm je
 Ende. Diese rechnerische Verkuerzung ersetzt keine Gelenkbewegungsprobe.
@@ -118,7 +134,7 @@ offen, bis echte Messungen und Versuche dokumentiert sind.
 5. Seiten getrennt messen; starke Unterschiede zwischen Wiederholungen durch
    erneute Messung der Endpunkte klaeren, nicht blind mitteln.
 6. Bereits enthaltene Polster nicht erneut addieren. Nach Aenderungen an
-   Unteranzug, Polsterung, Schuhen oder Traeger betroffene Masse erneut aufnehmen.
+   Unteranzug, Polsterung, Schuhen oder Traeger betroffene Messwerte erneut aufnehmen.
 
 | Bereich | Generatorwerte |
 | --- | --- |

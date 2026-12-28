@@ -1,153 +1,76 @@
-# Elektronik: Verdrahtung und Power-Verteilung
+# Kabel und Steckverbindungen im Kostuem planen
 
-> **Level:** [F] Fortgeschritten | [P] Profi  |  **Varianten:** V2/V3
-> **Voraussetzungen:** Strombudget und Batterie gewaehlt (`Documentation/Guides/Elektronik-Strombudget.md`), Loetkolben und Multimeter, Grundlagen Steckverbinder (XT60/XT30/JST).
-
-Ziel: sichere, modulare Verkabelung mit sauberer Trennung von Logik und Leistung.
-
-## Diagramm (SVG)
-
-![Wiring diagram](Elektronik-Verdrahtung.svg)
-
-## Systemarchitektur
-
-```
-[Powerbank 1 (10Ah)]                    [PiSugar 3 Plus (5Ah)]
-       |                                         |
-       | USB 5V/2A                          Pogo-Pins 5V/3A
-       |                                         |
-  [XT60 Verteiler]                    [Raspberry Pi Zero 2 W]
-       |                                    |          |
-       +-- XT30 --> [LED Strip +5V]    I2C/SDA     I2C/SCL
-       |                (Pin 3)        (Pin 5)
-       +-- XT30 --> [Luefter 1+2]          |
-       |                              [Arduino Nano]
-       +-- JST  --> [Audio Amp]        (I2C Slave 0x08)
-                                           |
-                                      Pin 5/6 --> LEDs
-                                      Pin 9   --> Luefter PWM
-                                      Pin 2   --> Taster
-```
-
-## Helm-Modul (Detail)
-
-![Helmet module](Elektronik-Helm-Modul.svg)
-
-```
-Im Helm:
-+--------------------------------------------------+
-|                                                  |
-|  [OLED Display]                                  |
-|     |  SDA (GPIO 2)                              |
-|     |  SCL (GPIO 3)                              |
-|     |  3.3V + GND                                |
-|     |                                            |
-|  [Pi Zero 2 W] ---- I2C ----> [Arduino Nano]    |
-|     |                              |             |
-|  [PiSugar 3+]               Pin 6 -> [Visor LEDs (10x WS2812B)]
-|  (unter Pi)                  Pin 9 -> [Luefter 1 PWM]
-|                              Pin 2 -> [Taster]   |
-|                                                  |
-|  [Luefter 2] <-- 5V direkt von Stromschiene      |
-|                                                  |
-+------ Quick-Disconnect (Nacken) ----------------+
-        JST-XH 4-Pin: VCC, GND, SDA, SCL
-        XT30: +5V, GND
-```
-
-## LED-Verkabelung (WS2812B)
-
-![LED strip module](Elektronik-LED-Strip.svg)
-
-### Schaltplan pro LED-Sektion
-
-```
-+5V (Stromschiene) ----+---- [1000uF Elko] ---- GND
-                        |
-                   +5V  |
-                    |   |
-[Arduino Pin 5] ---[330R]--- DATA IN --> [WS2812B Strip] --> DATA OUT --> naechste Sektion
-                                              |
-                                         +5V  GND
-                                         (von Stromschiene)
-```
-
-### Wichtige Regeln
-
-- **330-470 Ohm Widerstand** auf der Datenleitung (direkt am Arduino-Pin, VOR dem ersten LED)
-- **1000 uF Elektrolyt-Kondensator** zwischen +5V und GND am LED-Strip-Eingang
-- **Level-Shifter** (74AHCT125) wenn Pi direkt LEDs steuert (3.3V -> 5V Logik)
-- Bei ueber 30 LEDs: **Power Injection** am Ende des Strips (+5V/GND nochmal einspeisen)
-- Datenleitung so kurz wie moeglich halten (max 50 cm zwischen Sektionen)
-
-## Stecker-Uebersicht
-
-| Verbindung | Stecker | Belastbarkeit | Pin-Belegung |
-| --- | --- | --- | --- |
-| Hauptbatterie | XT60 | 60 A | +5V (rot), GND (schwarz) |
-| Modul-Power | XT30 | 30 A | +5V (rot), GND (schwarz) |
-| Helm Quick-Disconnect (Power) | XT30 | 30 A | +5V, GND |
-| Helm Quick-Disconnect (Signal) | JST-XH 4-Pin | 3 A | Pin1=VCC, Pin2=GND, Pin3=SDA, Pin4=SCL |
-| Luefter | JST-XH 2-Pin | 3 A | +5V (rot), GND (schwarz) |
-| LED-Sektion (Data + Power) | JST-XH 3-Pin | 3 A | Pin1=+5V, Pin2=GND, Pin3=DATA |
-| Audio | JST-XH 2-Pin | 3 A | Signal, GND |
-| I2C (Pi <-> Arduino) | JST-XH 4-Pin | 3 A | VCC, GND, SDA, SCL |
-
-## Kabel-Querschnitt
-
-| Leitung | AWG | mm2 | Einsatz |
-| --- | --- | --- | --- |
-| LED-Power, Hauptversorgung | 18-20 | 0.75-1.0 | Alles was >0.5 A traegt |
-| Luefter, Audio, moderate Last | 22-24 | 0.34-0.50 | Einzelkomponenten |
-| Signal/Data (I2C, LED-Data) | 26 | 0.14 | NUR Signalleitungen |
+Probiere den Weg vom Torso zum Helm mit einer Schnur und zwei
+Steckerattrappen. Du brauchst Klebeband fuer die Markierungen, deinen
+Unteranzug, die fertigen Polster, Handschuhe und eine zweite Person fuer
+die Beobachtung am Ruecken. Lass die Elektronik bei der Passprobe ausgebaut.
 
 ## Kabelwege im Suit
 
-```
-                    [Helm]
-                      |
-            Quick-Disconnect (Nacken)
-                      |
-            +--- Spiralschlauch 6mm ---+
-            |                          |
-    [Schulter L]            [Schulter R]
-         |                       |
-    [Oberarm L]            [Oberarm R]
-         |                       |
-    [Unterarm L]           [Unterarm R]
-            |                          |
-            +--- Spiralschlauch 6mm ---+
-                      |
-              [Brust / Ruecken]
-                      |
-               [Backpack / Guertel]
-                (Powerbanks hier)
-                      |
-            +--- Spiralschlauch 6mm ---+
-            |                          |
-    [Oberschenkel L]      [Oberschenkel R]
-         |                       |
-    [Schienbein L]         [Schienbein R]
-```
+1. Markiere am Torso den Ausgang aus der Modultasche und am Helm den
+   Eingang neben der Polsterkante. Markiere eine mit Handschuhen
+   erreichbare Trennstelle. Sie soll beim Ausziehen frei bleiben.
+2. Lege die Schnur entlang der vorgesehenen Fuehrung. Halte sie von
+   Hals, Scharnieren und Schliesskanten fern. Halte die Steckerattrappen
+   an ihren spaeteren Positionen fest. Plane auch Platz fuer die Finger ein.
+3. Drehe den Kopf langsam in beide Richtungen. Schaue nach unten und
+   hebe beide Arme. Die zweite Person beobachtet, wo die Schnur straff
+   wird oder sich beim Zurueckdrehen in eine Fuge legt.
+4. Miss den laengsten benoetigten Weg zwischen den Markierungen. Probiere
+   ihn mit einer Leitung vergleichbarer Steifigkeit aus. Sichere
+   ueberschuessige Laenge am Torso, ohne eine lose Schlinge zu bilden.
+5. Trenne das Muster mit Handschuhen, setze den Helm ab und lege den
+   Torso ab. Wenn ein Kabel die Bewegung blockiert, verlege den Ausgang
+   oder die Trennstelle und beginne wieder bei Schritt 2.
 
-**Alle Kabel in 6 mm Spiralschlauch buendeln und mit Klett-Kabelbindern am Unteranzug fixieren.**
+## Trennstellen dokumentieren
 
-## Sicherheits-Checkliste
+Kennzeichne beide Haelften eines Steckpaares mit derselben Kennung.
+Verwende fuer unterschiedlich versorgte Anschluesse mechanisch nicht
+verwechselbare Stecker. Farben allein helfen in einer dunklen Umkleide kaum.
+Halte zu jeder Kennung ein Foto mit Blickrichtung auf die Kontaktseite fest.
 
-- [ ] Sicherungen nahe der Batterie (2-3 A Logik, 3 A LEDs an Powerbank; nie groesser als Stecker/Kabel des Pfads)
-- [ ] Keine blanken Kontakte (Schrumpfschlauch, Isolierband)
-- [ ] Kabel gegen Zug gesichert (Strain-Relief an jedem Stecker)
-- [ ] GND aller Systeme verbunden (gemeinsame Masse!)
-- [ ] Not-Aus erreichbar (Hauptschalter oder XT60 Trennstecker)
-- [ ] Alle Loetstellen auf Kurzschluss geprueft (Multimeter)
-- [ ] Quick-Disconnect am Helm-Nacken funktioniert
+| Beispiel | Anschlussweg | Pruefung beim Ablegen |
+| --- | --- | --- |
+| H1 | Torso zum Helmluefter | Trennstelle von vorne mit Handschuhen erreichen. Helm ohne Zug abheben. |
+| S1 links | Ruecken zur linken Schulterbeleuchtung | Arm heben, Schulter einzeln abnehmen, freies Ende sichern. |
+| T1 | Modultasche zum Schalter am Torso | Tasche herausnehmen, ohne dass der Schalter aus der Blende gezogen wird. |
 
-## Testreihenfolge
+Das sind Ortskennungen fuer die Probe. Halte separat fuer jedes reale
+Paar Hersteller, Artikelnummer, Pinbelegung, Spannung, Strom, Leitung
+und die zugehoerige Sicherung fest. Entscheidend sind die Angaben zum
+kompletten Stecksystem samt Kontakten und Kabeln.
 
-1. **Nur Pi + OLED** - HUD funktioniert?
-2. **Pi + OLED + Luefter** - Luftstrom ok?
-3. **Arduino + LEDs (auf dem Tisch)** - alle Sektionen?
-4. **Audio (falls vorhanden)** - kein Brummen?
-5. **Alles zusammen (Tisch)** - Kurzschluss-Check mit Multimeter
-6. **Alles in der Ruestung** - Kabel lang genug? Stecker erreichbar?
-7. **Bewegungstest** - bleibt alles bei Bewegung verbunden?
+## Versorgung und Signale trennen
+
+Im [Einbauplan](Mjolnir-Einbauplan.md) haben Komfort und Show unterschiedliche
+Aufgaben. Pruefe am Tisch, ob der Luefter beim Abschalten der Show weiterlaeuft.
+Ein Ausfall der gemeinsamen Quelle kann trotzdem alle Verbraucher betreffen.
+Plane die Abnahme des Helms ohne aktive Anzeige oder Steuerung.
+
+- **Versorgung** Lege die Zahl der gleichzeitig aktiven Verbraucher mit dem
+  [Strombudget](Elektronik-Strombudget.md) fest. Pruefe Leitung, Kontakte
+  und den Schutz jedes Abzweigs. Eine Steckerbezeichnung liefert keinen
+  Sicherungswert fuer die fertige Verkabelung.
+- **Anzeige** Vergleiche am realen Modul Busmodus, Logikpegel und Reset
+  mit der [HUD-Software](Elektronik-HUD.md). Plane den Test mit der
+  tatsaechlichen Kabellaenge und allen Zwischensteckern.
+- **Licht** Identifiziere den Eingang des konkreten LED-Moduls. Beachte
+  Datenrichtung, Pegel und Herstellervorgaben fuer die Versorgung.
+  Fuer NeoPixel beschreibt [Adafruit](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices)
+  die Beschaltung am Eingang. Halte den Test zunaechst auf einen einzelnen
+  Abschnitt begrenzt.
+
+## Abnahme vor dem Einbau
+
+Pruefe unbestromt die Zuordnung aller Kontakte gegen den eigenen Plan.
+Lass die elektrische Auslegung bei Unsicherheit fachkundig pruefen.
+Die [Referenzschaltplaene](Mjolnir-CAD-Schaltplaene.md) dokumentieren
+Entwuerfe. Gleiche sie mit deinen realen Kaufteilen ab.
+
+Teste jede Baugruppe separat und dann zusammen auf der Werkbank.
+Pruefe auch die laengste Leitung und die kleinste Last. Beende den
+Versuch bei Geruch, unerwarteter Waerme oder Aussetzern. Bei der
+abschliessenden mechanischen Probe muessen alle Zugentlastungen halten
+und die [Verschluesse](Mjolnir-Einstieg.md) frei bleiben. Notiere, welches
+Kabel beim Oeffnen zuerst getrennt wird und wer es erreichen kann.

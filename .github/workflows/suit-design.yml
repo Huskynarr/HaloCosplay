@@ -3,9 +3,9 @@ name: MJOLNIR design checks
 on:
   push:
     branches: [main]
-    paths: ['Design/Parametric/**', 'Design/Components/**', 'Design/HardwareKit/**', 'Design/Electrical/**', 'Design/Clamshell/**', 'Design/Exo/**', 'Code/ExoControl/**', 'Design/Engineering/**', 'Design/Thermal/**', 'Documentation/References/ArmorReferenceLibrary.json', 'web/configurator/**', 'web/budget/**', 'web/products/**', 'web/app.js', 'web/guide.js', 'web/vendor/**', 'web/fonts/**', 'sw.js', 'tools/tailwind.*', 'web/content.js', 'web/index.html', 'web/monitoring.js', 'web/cortana/**', 'Materials/ProductCatalog.json', 'Materials/Einkaufsliste-Links.md', 'Progress/Mjolnir-*', 'Code/Exhibition/**', 'tools/suit_*.py', 'Materials/Mjolnir*', 'Tests/Automation/**', 'Tests/Browser/**', '.github/workflows/suit-design.yml']
+    paths: ['Design/Armor/**', 'Design/Parametric/**', 'Design/Components/**', 'Design/HardwareKit/**', 'Design/Electrical/**', 'Design/Clamshell/**', 'Design/Exo/**', 'Code/ExoControl/**', 'Design/Engineering/**', 'Design/Thermal/**', 'Documentation/References/ArmorReferenceLibrary.json', 'web/configurator/**', 'web/budget/**', 'web/products/**', 'web/app.js', 'web/guide.js', 'web/vendor/**', 'web/fonts/**', 'sw.js', 'tools/tailwind.*', 'web/content.js', 'web/index.html', 'web/monitoring.js', 'web/cortana/**', 'Materials/ProductCatalog.json', 'Materials/Einkaufsliste-Links.md', 'Progress/Mjolnir-*', 'Code/Exhibition/**', 'tools/suit_*.py', 'Materials/Mjolnir*', 'Tests/Automation/**', 'Tests/Browser/**', '.github/workflows/suit-design.yml']
   pull_request:
-    paths: ['Design/Parametric/**', 'Design/Components/**', 'Design/HardwareKit/**', 'Design/Electrical/**', 'Design/Clamshell/**', 'Design/Exo/**', 'Code/ExoControl/**', 'Design/Engineering/**', 'Design/Thermal/**', 'Documentation/References/ArmorReferenceLibrary.json', 'web/configurator/**', 'web/budget/**', 'web/products/**', 'web/app.js', 'web/guide.js', 'web/vendor/**', 'web/fonts/**', 'sw.js', 'tools/tailwind.*', 'web/content.js', 'web/index.html', 'web/monitoring.js', 'web/cortana/**', 'Materials/ProductCatalog.json', 'Materials/Einkaufsliste-Links.md', 'Progress/Mjolnir-*', 'Code/Exhibition/**', 'tools/suit_*.py', 'Materials/Mjolnir*', 'Tests/Automation/**', 'Tests/Browser/**', '.github/workflows/suit-design.yml']
+    paths: ['Design/Armor/**', 'Design/Parametric/**', 'Design/Components/**', 'Design/HardwareKit/**', 'Design/Electrical/**', 'Design/Clamshell/**', 'Design/Exo/**', 'Code/ExoControl/**', 'Design/Engineering/**', 'Design/Thermal/**', 'Documentation/References/ArmorReferenceLibrary.json', 'web/configurator/**', 'web/budget/**', 'web/products/**', 'web/app.js', 'web/guide.js', 'web/vendor/**', 'web/fonts/**', 'sw.js', 'tools/tailwind.*', 'web/content.js', 'web/index.html', 'web/monitoring.js', 'web/cortana/**', 'Materials/ProductCatalog.json', 'Materials/Einkaufsliste-Links.md', 'Progress/Mjolnir-*', 'Code/Exhibition/**', 'tools/suit_*.py', 'Materials/Mjolnir*', 'Tests/Automation/**', 'Tests/Browser/**', '.github/workflows/suit-design.yml']
 
 permissions:
   contents: read
@@ -124,7 +124,7 @@ jobs:
         run: |
           mkdir -p build/X01
           for pose in "hip_flex_deg=0" "hip_flex_deg=-36" "hip_flex_deg=112" "abduction_deg=20"; do
-            openscad --hardwarnings -D "$pose" -o "build/X01/assembly_${pose%%=*}_${pose##*=}.stl" Design/Exo/X01Frame.scad
+            openscad --hardwarnings --export-format binstl -D "$pose" -o "build/X01/assembly_${pose%%=*}_${pose##*=}.stl" Design/Exo/X01Frame.scad
             test -s "build/X01/assembly_${pose%%=*}_${pose##*=}.stl"
           done
           for part in assembly bracket lever limiter; do
@@ -136,7 +136,7 @@ jobs:
             test -s "build/X01/box_${part}.stl"
           done
           for pose in "knee_flex_deg=0" "knee_flex_deg=-5" "knee_flex_deg=118"; do
-            openscad --hardwarnings -D show_stage_k=true -D "$pose" -o "build/X01/stage_k_${pose##*=}.stl" Design/Exo/X01Frame.scad
+            openscad --hardwarnings --export-format binstl -D show_stage_k=true -D "$pose" -o "build/X01/stage_k_${pose##*=}.stl" Design/Exo/X01Frame.scad
             test -s "build/X01/stage_k_${pose##*=}.stl"
           done
           for part in motor_plate output_arm strut cuff pelvis_frame pelvis_side rear_tube tube_insert belt_loop knee_plate shank_strut shank_cuff; do
@@ -159,7 +159,7 @@ jobs:
             done
           done
           cd build/WorkshopDemo/Clamshell
-          render() { out="$1"; shift; openscad --hardwarnings "$@" -o "$out"; test -s "$out"; }
+          render() { out="$1"; shift; openscad --hardwarnings --export-format binstl "$@" -o "$out"; test -s "$out"; }
           for side in l r; do
             for pose in 0 1; do
               render "arm_module_${side}_${pose}.stl" -D "side=\"${side}\"" -D "open_fraction=${pose}" -D "elbow_flex_deg=$((pose * 60))" ArmModule.scad
@@ -193,11 +193,10 @@ jobs:
             render "holes_${file}.stl" -D "latch_hole_d_mm=3.3" -D "latch_holes_mm=[[5,0],[14,0]]" -D "keeper_holes_mm=[[8,-3],[8,3]]" "${file}.scad"
           done
           render "suit_assembly.stl" SuitAssembly.scad
-          # Lap-joint split of the pieces the demo print plan marks as too long.
-          for keep in lower upper; do
-            render "split_thigh_${keep}.stl" -D 'segment="thigh"' -D 'piece="front"' -D "split_z_mm=215" -D "split_keep=\"${keep}\"" LegModule.scad
-            render "split_door_${keep}.stl" -D 'piece="door"' -D "split_z_mm=240" -D "split_keep=\"${keep}\"" TorsoModule.scad
-          done
+      - name: Check H2C sample meshes and compare armor volumes with the full references
+        run: |
+          python3 tools/suit_h2c.py --out build/H2C/Armor --check-references Design/Armor/STL
+          python3 tools/suit_h2c.py --out build/H2C/Clamshell --clamshell build/WorkshopDemo/Clamshell
       - uses: actions/upload-artifact@v7
         with:
           name: concept-only-not-fabrication-approved

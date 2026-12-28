@@ -141,7 +141,12 @@ class ClamshellTests(unittest.TestCase):
         self.assertEqual(rows["door_l"]["parts_if_cut_across_longest_edge"], 2)
         # The proposed lap joint clears the latch land in the middle and both pieces fit.
         cut = rows["thigh_l_front"]["suggested_split_z_mm"]
-        self.assertEqual(cut, thigh[1] / 2 + 25)
+        low = values["knee_relief_mm"]
+        span = thigh[1] - low
+        step = span / int(span / values["hinge_knuckle_mm"])
+        self.assertAlmostEqual((cut - low) / step, 6, places=4)
+        self.assertEqual(rows["door_l"]["suggested_split_z_mm"], 258)
+        self.assertEqual(rows["rear_wing_r"]["suggested_split_z_mm"], 258)
         self.assertLessEqual(max(cut + values["split_lap_mm"], thigh[1] - cut), 325)
         self.assertGreater(cut - values["latch_pad_mm"][0] / 2, thigh[1] / 2)
         self.assertIsNone(rows["forearm_l_front"]["suggested_split_z_mm"])

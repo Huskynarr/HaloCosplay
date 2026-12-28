@@ -8,6 +8,22 @@ Stand: 2026-09-08. Umfang: Helm-Belueftung, Elektronikpruefstand und manuell
 aufklappbarer Torso als Muster. Noch keine komplette Ruestung und kein fertiges
 Exoskelett. Vorhandene Powerbanks, Rechner und Werkzeuge zuerst verwenden.
 
+## Erst den Luftweg pruefen
+
+Fuer einen Tischversuch nur **ein Exemplar von E12** vormerken. Der
+[Noctua NF-A4x10 5V PWM](https://www.noctua.at/en/products/nf-a4x10-5v-pwm/specifications)
+hat einen USB-A-Adapter im Lieferumfang. Eine bereits vorhandene, passende
+5-V-Quelle genuegt fuer den Versuch. Kein Kabel auftrennen.
+
+1. Am Kartonmodell mit einem festen Halter die Luft entlang der Visierinnenseite fuehren. Rotor gegen Beruehrung schuetzen. Haare und lose Teile fernhalten.
+2. Pruefe den Luftstrom am Auslass und das Geraeusch bei aufgesetzter Blende. Vergleiche zwei Positionen mit demselben Luefter.
+3. Lass den Test beaufsichtigt ueber die geplante Einsatzzeit laufen. Schaltet die Quelle ab, klaere die Ursache vor dem Einbau. Ueber einen zweiten Luefter erst nach dem Vergleich entscheiden.
+
+Der Luefter zieht laut Hersteller maximal 0,07 A. Die Rechnung mit zwei
+Exemplaren ergibt 0,14 A fuer die Luefter allein. Daraus folgt kein
+Sicherungswert fuer einen eigenen Kabelbaum. Die [Elektronik-Pruefliste](Elektronik-Pruefliste.csv)
+trennt die offenen Entscheidungen von den konkret benannten Bauteilen.
+
 ## Preisgrundlage
 
 Nur E11 ist ein abgelesener Shoppreis (inkl. MwSt., ohne Versand). Die uebrigen
@@ -16,12 +32,11 @@ verifizierten Angebote. Verfuegbarkeit und konkretes Modell vor Bestellung pruef
 
 - [ESP32 NMCU-ESP32-U bei BerryBase](https://www.berrybase.de/berrybase-nodemcu-esp32-dev-board-wroom32-240-mhz-dual-core-cp2102-34-gpio-5v-ungeloetet):
   6,80 EUR je Board, beim Abruf als verfuegbar gelistet. Ungeloetete Ausfuehrung.
-- [Noctua NF-A4x10 5V](https://www.noctua.at/en/products/nf-a4x10-5v):
-  Hersteller bestaetigt 40 x 10 mm und 5 V. Preis hier nur budgetiert.
+- E12 bezieht sich auf die vierpolige 5-V-PWM-Variante. Das Budget ist eine Schaetzung.
 - Die andere, bereits bestueckte BerryBase-Ausfuehrung NMCU-ESP32 war beim
   Abruf als nicht lieferbar gelistet; nicht mit NMCU-ESP32-U verwechseln.
 
-## Auswahl fuer die erste Bestellung
+## Ausbau des Pruefstands nach der ersten Probe
 
 Die Liste beschreibt einen Helm-/Torso-Pruefstand. Mengen sind Ausgangswerte,
 keine Vorgabe fuer alle Koerperprofile oder Materialwege. Fuer einen rein
@@ -35,8 +50,8 @@ als Bezugswege. Belastbare Datenblaetter haben Vorrang vor Verkaufsversprechen.
 
 | ID | Menge | Konkrete Auswahl / Suchbezeichnung | Budget gesamt EUR | Verwendung |
 | --- | --- | --- | ---: | --- |
-| E11 | 2 | ESP32 NodeMCU WROOM32, BerryBase NMCU-ESP32-U, ungeloetet | 13.60 | Ein Controller und ein Ersatz; Stiftleisten/USB-Kabel pruefen. Kein Raspberry Pi erforderlich. |
-| E12 | 2 | Noctua NF-A4x10 5V, 40 x 40 x 10 mm | 40-50 | Erste Wahl fuer leise Helm-Belueftungsversuche; 5-V-Version, nicht 12 V. Luftfuehrung separat testen. |
+| E11 | 2 | ESP32 NodeMCU WROOM32, BerryBase NMCU-ESP32-U, ungeloetet | 13.60 | Historischer Ansatz mit Ersatzboard. Erst Pinbelegung und Bootverhalten pruefen. Fuer E12 entfaellt E11. |
+| E12 | 2 | Noctua NF-A4x10 5V PWM, mit Auflagen 40 x 40 x 12 mm | 40-50 | Gesamtmenge fuer zwei Helmplaetze inklusive der ersten Probe. Keine 12-V-Variante. |
 | E13 | 2 | 40-mm-Lueftergitter und passende Abstandshalter | 6-12 | Haar-/Fingerkontakt vermeiden, Luftweg freihalten. |
 | E14 | 1 Satz | 5-V-Kabelbaum: Kupferlitze, passende Steckverbinder, Schrumpfschlauch, Sicherungshalter und Schalter | 25-45 | Sensor-/Leistungszweige trennen; Querschnitt und Sicherungswert nach gemessenem Strom festlegen. |
 | E15 | 1 Satz | Lochraster, Stiftleisten, Widerstaende, kleines Gehaeuse | 10-18 | Geloeteter Aufbau fuer den Anzug; Steckbrett nur auf dem Tisch. |

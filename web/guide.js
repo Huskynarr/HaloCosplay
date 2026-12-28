@@ -7,6 +7,8 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
+  var topDirs = ["Documentation/", "Code/", "Materials/", "Resources/", "Design/", "BuildGuides/", "Tests/", "Progress/"];
+
   /* A guide path is repo-relative, stays inside the repo and ends in .md.
    * Returns the cleaned path or null. */
   function safeDocPath(raw) {
@@ -38,6 +40,7 @@
   /* GitHub-style heading slug, ASCII docs only. */
   function slug(text) {
     return String(text || '').trim().toLowerCase()
+      .replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
       .replace(/[^a-z0-9 _-]/g, '').replace(/ /g, '-').slice(0, 120);
   }
 
@@ -81,7 +84,7 @@
       if (!safeDocPath(resolved)) return {kind: 'blocked'};
       return {kind: 'doc', file: resolved, anchor: anchor, href: '#' + resolved + (anchor ? '#' + anchor : '')};
     }
-    return {kind: 'asset', path: resolved};
+    return {kind: 'asset', path: resolved + (path.endsWith('/') ? '/' : '') + (anchor ? '#' + anchor : '')};
   }
   function decode(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }
 
@@ -109,6 +112,6 @@
     return purify.sanitize(String(html), purifyConfig);
   }
 
-  return {safeDocPath: safeDocPath, parseRoute: parseRoute, slug: slug, headingIds: headingIds,
+  return {topDirs: topDirs, safeDocPath: safeDocPath, parseRoute: parseRoute, slug: slug, headingIds: headingIds,
           resolveHref: resolveHref, rewriteLink: rewriteLink, purifyConfig: purifyConfig, sanitize: sanitize};
 });

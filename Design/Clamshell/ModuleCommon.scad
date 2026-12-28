@@ -54,11 +54,10 @@ module knuckle(dims, front, z0, z1) {
     difference() {
         hull() {
             translate([hinge_x, 0, z0]) cylinder(h = z1 - z0, r = knuckle_r, $fn = 32);
-            translate([handedness > 0 ? radius - 1 : -radius - 1, front ? -seam_gap_mm / 2 - 5 : seam_gap_mm / 2, z0])
-                cube([2, 5, z1 - z0]);
+            translate([handedness * (radius + 0.75) - 0.5, front ? -seam_gap_mm / 2 - 5.5 : seam_gap_mm / 2 + 0.5, z0])
+                cube([1, 5, z1 - z0]);
         }
         translate([hinge_x, 0, z0 - 1]) cylinder(h = z1 - z0 + 2, d = hinge_pin_d_mm + 0.4, $fn = 24);
-        translate([0, 0, z0 - 1]) cylinder(h = z1 - z0 + 2, r = radius - 0.5);
     }
 }
 
@@ -66,6 +65,11 @@ module knuckle(dims, front, z0, z1) {
 module knuckles(dims, front, low, high) {
     count = max(3, floor((high - low) / hinge_knuckle_mm));
     step = (high - low) / count;
+    // A continuous flat land keeps the barrel roots off the faceted cylinder.
+    // Repeated intersections on one facet otherwise collapse to zero-area STL faces.
+    radius = dims[0] / 2;
+    translate([handedness * radius - 1, front ? -seam_gap_mm / 2 - 6 : seam_gap_mm / 2, low])
+        cube([2, 6, high - low]);
     for (i = [0 : count - 1])
         if ((i % 2 == 1) == front)
             knuckle(dims, front, low + i * step + hinge_clearance_mm / 2, low + (i + 1) * step - hinge_clearance_mm / 2);

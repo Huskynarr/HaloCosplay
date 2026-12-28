@@ -1,0 +1,31 @@
+main{max-width:70rem;margin:0 auto;padding:clamp(1rem,4vw,3rem) clamp(.8rem,3vw,2rem) 4rem}
+h1{margin:1rem 0;max-width:30ch}
+.intro,.explanation{max-width:76ch;font-size:1.1rem;line-height:1.6}
+#calculator{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:1.8rem 0}
+form,#comparison{background:var(--panel);border:1px solid var(--line);border-radius:.7rem;padding:clamp(.8rem,2vw,1.5rem);min-width:0}
+form p,.note{color:var(--dim)}
+table{border-collapse:collapse;table-layout:fixed;width:100%;margin-block:1.2rem .65rem}
+th{text-align:left;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+th,td{padding:.45rem .22rem;border-bottom:1px solid var(--line)}
+input{padding:.5rem;width:100%;font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem}
+#factor{font:700 2.45rem/1.1 var(--title);color:var(--olive);margin:0 0 .25rem}
+#chart{font-variant-numeric:tabular-nums}
+#chart div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .6rem}
+#chart svg{display:block;width:100%;height:1.1rem;margin:.1rem 0 .65rem}
+#chart rect{fill:var(--hud)}
+#chart line{stroke:currentColor;stroke-width:2px;vector-effect:non-scaling-stroke}
+#chart .over rect{fill:var(--gold)}
+.note{font-size:.96rem}
+#decision{border-top:1px solid var(--line);padding-top:.85rem;font-weight:600;margin-bottom:0}
+#error{color:var(--warn)}
+#decision.over{color:var(--gold)}
+.explanation h2{margin-top:1.8rem}
+@media(max-width:50rem){#calculator{grid-template-columns:1fr}}
+@media(max-width:25rem){th{font-size:.92rem}th,td{padding-inline:.12rem}input{padding-inline:.3rem}}
+@media print{
+  :root{color-scheme:light;--text:#111;--dim:#333;--accent:#133751;--bg:white;--olive:#254730;--gold:#602a11;--hud:#467594;--panel:white;--field:white;background:white;color:black}
+  .mast,.actions,main>a{display:none}
+  main{padding:0}
+  #calculator{grid-template-columns:1fr 1fr;break-inside:avoid}
+}

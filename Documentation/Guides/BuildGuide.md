@@ -1,43 +1,21 @@
-# Build Guide (Uebersicht)
+# Bauanleitungen nach Ruestungsteil
 
-> **Level:** [A][F][P]  |  **Varianten:** alle (Kurzuebersicht der Bauphasen)
+Wenn du gerade ein Teil auf dem Tisch hast, waehle hier die naechste
+Arbeit daran. Fuer die Reihenfolge der gemeinsamen Anproben gibt es den
+[Aufbau der ganzen Master-Chief-Ruestung](Komplett-Walkthrough.md).
 
-**Der vollstaendige, durchnummerierte rote Faden** (Phase 0-10, mit Skill-Level und
-Variante pro Schritt) steht in `Documentation/Guides/Komplett-Walkthrough.md`. Diese
-Seite ist nur eine knappe Phasen-Uebersicht; folge im Zweifel dem Walkthrough.
+| Bauteil | Muster und Groesse | Montage und Kontrolle |
+| --- | --- | --- |
+| Helm und Visier | [Kopfoeffnung und Augenlinie](../../BuildGuides/Helmet/Step1.md) | [Polster, Visier und Einbauten](../../BuildGuides/Helmet/Step2.md) |
+| Brust und Ruecken | [Torso aus Karton anpassen](../../BuildGuides/Armor/Step1.md) | [Traeger und Verschluesse](Unteranzug-Befestigung.md) |
+| Schultern | [Vorbild aus mehreren Ansichten](Authentizitaet-Referenz.md) | [Aufhaengung markieren und spiegeln](Best-Practices.md) |
+| Unterarm und Handschuh | [Papierprobe mit zwei Ringen](Start-Hier.md) | [Oeffnung und Handdurchlass](Anfaengerfehler.md) |
+| Huefte, Knie und Schienbein | [Gelenke getrennt vermessen](Mjolnir-Massanpassung.md) | [Beinschalen am Koerper abstimmen](../../BuildGuides/Armor/Step2.md) |
+| Schuhabdeckung | [Schuhe und Aussenmasse](../../Materials/Shoes.md) | [Freiraum beim Gehen und Sitzen](Checklisten.md) |
 
-## Empfohlene Reihenfolge
+## Was du vor dem Zusammenbau ausprobieren kannst
 
-### Phase 1: Planung
-
-- Variante waehlen: `Documentation/Guides/Varianten.md`
-- Kosten und Zeit abschaetzen: `Documentation/Guides/Kosten.md` und `Zeitplan.md`
-- TODO-Liste nutzen: `Documentation/TODO.md`
-
-### Phase 2: Helm (Prioritaet)
-
-- Shell, Visor, Innenraum: `BuildGuides/Helmet/Step1.md`
-- Elektronik und Finish: `BuildGuides/Helmet/Step2.md`
-
-### Phase 3: Ruestung
-
-- Planung und Skalierung: `BuildGuides/Armor/Step1.md`
-- Druck, Finish, Montage: `BuildGuides/Armor/Step2.md`
-
-### Phase 4: Elektronik
-
-- Systemplanung: `BuildGuides/Electronics/Step1.md`
-- Software und Integration: `BuildGuides/Electronics/Step2.md`
-
-### Phase 5: Convention-Vorbereitung
-
-- Checklisten: `Documentation/Guides/Checklisten.md`
-- Convention-Regeln: `Documentation/Guides/Convention-Regeln.md`
-- Convention-Alltag: `Documentation/Guides/Convention-Alltag.md`
-
-## Ergaenzende Guides
-
-- 3D-Druck (H2C): `Documentation/Guides/3D-Druck.md`
-- Lackierung/Finishing: `Documentation/Guides/Lackierung-Finishing.md`
-- Anfaengerfehler: `Documentation/Guides/Anfaengerfehler.md`
-- Fehlerbehebung: `Documentation/Guides/Fehlerbehebung.md`
+- Vergleiche [Foam und Druck](Varianten.md) und plane [Material und Werkzeuge](Materialien.md).
+- Teste am Reststueck die [Verbindung](Klebetechniken.md) und den [Lackaufbau](Lackierung-Finishing.md).
+- Pruefe bei [optionalen Effekten](Mjolnir-Elektronik.md), ob du das Teil
+  mit montierter Technik noch einzeln abnehmen kannst.

@@ -1,155 +1,93 @@
-# Komplett-Walkthrough (Anfaenger bis Profi)
+# Master-Chief-Ruestung bauen und die Teile aufeinander abstimmen
 
-## Aktuell: konfigurierbarer Projektpfad
+Eine Brustplatte kann im Stehen passen und beim Hinsetzen den Helm
+hochschieben. Plane deshalb gemeinsame Anproben fuer benachbarte Teile.
+Fuer diesen Ablauf brauchst du zuerst die Kleidung und die Schuhe, die
+du spaeter im Kostuem tragen willst. Halte die Schalen bis zur letzten
+gemeinsamen Probe veraenderbar.
 
-Mit [Konfiguration und eigenem Profil](Mjolnir-Konfiguration.md) beginnen.
-Fuer den aufklappbaren Aufbau gilt die [Prototypenfolge](../../BuildGuides/Armor/Mjolnir-Prototypen.md).
-Die folgenden Varianten sind Material-/Technikreferenzen. Koerperregionen
-separat vermessen; pauschale Hoehen-/Stelzenskalierungen sind keine Passformauslegung.
+## 1. Die Silhouette von vorne und von der Seite festlegen
 
-Der **rote Faden** durch das ganze Projekt: ein durchgehender, geordneter Weg von der
-ersten Entscheidung bis zum Auftritt auf der Convention. Jeder Schritt verlinkt den
-passenden Detail-Guide und ist markiert nach Schwierigkeit und Variante.
+Waehle [eine Ruestung aus dem Spiel](Authentizitaet-Referenz.md). Achte
+beim Chief besonders auf Helm, Visierausschnitt, die obere Brustkante
+und den Abstand zwischen Brust und Schulterplatten. Zeichne diese
+Umrisse auf Karton. Haenge die Brustform probeweise vor den Unteranzug
+und halte die Schulterformen daneben. Lass dich mit entspannten Armen
+von vorne und von der Seite fotografieren.
 
-Wenn du nur EINE Datei liest, lies diese - und springe von hier aus in die Tiefe.
+Ist der Oberkoerper auf dem Foto zu breit, nimm die Schulterformen ab.
+Stimmt die Breite jetzt, aendere zuerst deren Ausladung oder Aufhaengung.
+Die Brust schmaler zu machen wuerde dir innen Platz wegnehmen.
 
-## Legende
+## 2. Muster und Material festlegen
 
-- **Level:** [A] Anfaenger | [F] Fortgeschritten | [P] Profi
-- **Variante:** (V1) Foam/guenstig | (V2) 3D-Druck/H2C + HUD | (V3) Profi/Exoskelett/AR
-- (alle) = gilt fuer jede Variante
+- Miss [Breite, Tiefe und Laenge](Mjolnir-Massanpassung.md) fuer jedes
+  Segment. Zeichne auf dem Unteranzug mit abloesbaren Markierungen ein,
+  wo Ellbogen, Knie, Guertel und Verschluesse liegen.
+- Vergleiche die [Bauweisen](Varianten.md) an einem kleinen Teil.
+  Beim [Foam-Bau](Foam-Bau.md) ist eine gebogene Naht aufschlussreich,
+  beim [3D-Druck](3D-Druck.md) der engste Querschnitt mit der geplanten Wand.
+- Notiere den Verbrauch und die Arbeitszeit der Probe. Plane damit
+  [Materialkosten](Kosten.md) und [die naechsten Werkstatttermine](Zeitplan.md).
+  Klaere vor Kleben, Schleifen und Lackieren die [Arbeitsbedingungen](Sicherheit.md).
 
-Variantenvergleich und Auswahl: `Documentation/Guides/Varianten.md`.
-Begriffe unklar? `Documentation/Guides/Glossar.md`.
+Wenn du den V4-Baukasten verwendest, uebernimm die Messung ins
+[Projektprofil](Mjolnir-Konfiguration.md). Vergleiche die Innenkontur aus
+dem [Baupaket](Mjolnir-Baupaket.md) mit deinem Muster. Fuer die sichtbaren
+Halo-Details brauchst du weiterhin eigene Formen oder ein passendes Modell.
 
-## Phase 0 - Entscheidung und Planung (alle, [A])
+## 3. Brust, Ruecken und Helm gemeinsam anprobieren
 
-1. [A] Variante waehlen: `Documentation/Guides/Varianten.md`
-2. [A] Ziel setzen (Con-Datum oder Foto-Shoot) und realistisch gegen den Zeitplan pruefen:
-   `Documentation/Guides/Zeitplan.md`
-3. [A] Budget abstecken: `Documentation/Guides/Kosten.md`
-4. [A] Die 15 haeufigsten Anfaengerfehler lesen (spart Wochen): `Documentation/Guides/Anfaengerfehler.md`
-5. [A] Authentischen Look festlegen (Halo Infinite): `Documentation/Guides/Authentizitaet-Referenz.md`
-6. [A] Werkzeug- und Materialueberblick: `Documentation/Guides/Materialien.md`
-7. [F]/[P] Optionale Erweiterungsideen sichten (Sensorik, Sound, AR-Features):
-   `Design/Designs/IdeasReferences.md`
+Befestige zuerst [Brust und Ruecken am Traeger](../../BuildGuides/Armor/Step1.md).
+Markiere die Gurtlaengen. Setz dich auf einen stabilen Stuhl und steh wieder
+auf. Wandert die Brust Richtung Hals, pruefe an der Seite, ob die Unterkante
+auf Guertel oder Bauchplatte aufsetzt. Wiederhole die Probe ohne Bauchplatte,
+bevor du die Halskontur aenderst.
 
-## Phase 1 - Vermessung und Skalierung (alle, [A])
+Pruefe den [Helmrohling](../../BuildGuides/Helmet/Step1.md) zuerst einzeln.
+Nimm dann den Torso hinzu. Dreh den Kopf, nicke und schau nach unten.
+Beruehrt das Kinn den Kragen erst mit dem Torso, markiere die Kontaktstelle
+an beiden Teilen. Pruefe auch, ob du den Helm zwischen den spaeteren
+Schultern noch abnehmen kannst.
 
-1. [A] Koerpermasse nehmen (mit Unteranzug, zweite Person): `Documentation/Guides/Mjolnir-Massanpassung.md`
-2. [A]/(V2,V3) STL-Set waehlen und auf die Masse skalieren: `Resources/STL-Quellen.md`,
-   `BuildGuides/Armor/Step1.md`
-3. [A]/(V1) Foam-Templates (Pepakura/Patterns) auf die Masse skalieren:
-   `Documentation/Guides/Foam-Bau.md`
-4. [A] Tragesystem grob planen (Last auf die Huefte): `BuildGuides/Armor/Step1.md`,
-   `Documentation/Guides/Unteranzug-Befestigung.md`
+## 4. Arme und Beine paarweise abstimmen
 
-## Phase 2 - Beschaffung (alle, [A])
+| Anprobe | Bewegung | Achte besonders auf |
+| --- | --- | --- |
+| Schulter und Oberarm | Nach vorn greifen | Wandert die Schulter mit oder hebelt sie die Brust hoch? |
+| Oberarm, Unterarm und Handschuh | Zur anderen Schulter greifen, Hand oeffnen | Bleibt die Armbeuge frei? Schiebt die Stulpe die Schiene hoch? |
+| Huefte und Oberschenkel | Hinsetzen und aufstehen | Kann die Bauchplatte ueber die obere Beinkante gleiten? |
+| Oberschenkel, Knie und Schienbein | Im Sitzen das Knie beugen und strecken | Bleibt die Kappe vor dem Knie oder haengt sie an der naechsten Schale? |
+| Schienbein und Schuh | Im Sitzen die Fussspitze anheben | Bleiben Schuhbeuge und Sohle frei? |
 
-1. [A] Detaillierte Einkaufsliste durchgehen und bestellen: `Materials/ShoppingList.md`
-2. [A] Elektronik mit Vorlauf bestellen (Lieferzeit!): `Documentation/Guides/ElectronicsGuide.md`
-3. [A]/(V2,V3) Filament bestellen; Druck-Setup vorbereiten: `Documentation/Guides/3D-Druck.md`
-4. [A]/(V1) Foam, Kontaktkleber, Versiegelung, Klingen: `Documentation/Guides/Foam-Bau.md`
+Aendere pro Durchgang nur eine Aufhaengung oder Kante. Markiere rechts
+und links getrennt. Die [Montage der Schalen](../../BuildGuides/Armor/Step2.md)
+und die [Gurtfuehrung](Unteranzug-Befestigung.md) zeigen, wie du die
+Position wiederfindest. Bei einer Kollision hilft die
+[Fehlersuche an der Passform](Anfaengerfehler.md).
 
-## Phase 3 - Korpus bauen
+## 5. Verschluesse und optionale Einbauten
 
-Hier trennen sich die Wege je nach Variante - das Ergebnis (Rohteile am Koerper) ist gleich.
+Lege den Anzug in der Reihenfolge aus, in der du ihn anziehst.
+Probiere den Rueckweg mit den Teilen, die dann noch am Koerper sind.
+Wenn die Handplatte die Oeffnung des anderen Unterarms verdeckt,
+muss sie vorher abnehmbar sein oder der Verschluss umziehen.
 
-### (V1) Foam-Weg [A]
+Fuer [optionale Elektronik](Mjolnir-Elektronik.md) genuegt zur Platzprobe
+eine leere Schachtel in Geraetegroesse. Plane auch den Stecker und den
+Weg beim Herausnehmen ein. Pruefe den [fertigen Helminnenraum](../../BuildGuides/Helmet/Step2.md)
+erneut mit Polstern und Visier.
 
-1. [A] Lernteil bauen (Unterarm/Schienbein): `Documentation/Guides/Foam-Bau.md`
-2. [A] Kleber richtig waehlen: `Documentation/Guides/Klebetechniken.md`
-3. [A] Restliche Teile schneiden, formen (Heat-Forming), kleben, versiegeln:
-   `Documentation/Guides/Foam-Bau.md`
+## 6. Farbe, Montage und Generalprobe
 
-### (V2,V3) 3D-Druck-Weg [F]
+Fotografiere die Innenseiten vor dem Zerlegen. Beschrifte Gurte und
+Gegenstuecke paarweise. Decke Klebeflaechen, Passsitze und Verschluesse ab.
+Probiere [Grundierung, Lack und Gebrauchsspuren](Lackierung-Finishing.md)
+auf demselben Material aus. Vergleiche zwei fertige Muster von Helm und
+Brust nebeneinander im selben Licht.
 
-1. [F] Druckeinstellungen, Splitting, Orientierung (Bambu Lab H2C): `Documentation/Guides/3D-Druck.md`
-2. [F] Druck-Reihenfolge und Skalierung: `BuildGuides/Armor/Step1.md`
-3. [F] Drucken, zusammenkleben (CA/Epoxy), Passform-Test: `BuildGuides/Armor/Step2.md`,
-   `Documentation/Guides/Klebetechniken.md`
-
-## Phase 4 - Helm und Visor (alle)
-
-1. [A]/(V1) Foam-Helm (Pepakura-Schalen) oder Fertighelm + einfache getoente Visor-Folie:
-   `Documentation/Guides/Foam-Bau.md` (Abschnitt 11 "Helm aus Foam")
-2. [F]/(V2,V3) Helm-Shell und Innenraum: `BuildGuides/Helmet/Step1.md`
-3. [F]/(V2,V3) Visor herstellen (Vakuumformen, faerben, verspiegeln):
-   `Documentation/Guides/Lackierung-Finishing.md` (Abschnitt Visor) +
-   `BuildGuides/Helmet/Step1.md`
-4. [F] Visor-Probleme loesen (Beschlag, Kratzer, Toenung): `Documentation/Guides/Lackierung-Finishing.md`
-   (Visor-Troubleshooting), `Documentation/Guides/Praxis-Tipps-Fortgeschritten.md`
-5. [F]/(V2,V3) Helm-Elektronik/-Finish vorbereiten: `BuildGuides/Helmet/Step2.md`
-
-## Phase 5 - Finishing und Lackierung (alle, [F])
-
-1. [F]/(V2,V3) Schleifen, spachteln, grundieren (Layer Lines weg):
-   `Documentation/Guides/Lackierung-Finishing.md`
-2. [A]/(V1) Foam **flexibel** versiegeln und grundieren (kein harter Primer!):
-   `Documentation/Guides/Lackierung-Finishing.md` (Abschnitt Foam-Finishing)
-3. [F] Master-Chief-Gruen lackieren (Halo Infinite): `Documentation/Guides/Lackierung-Finishing.md`
-4. [F] Weathering (Wash, Dry Brushing, Battle Damage) - Logik nach `Authentizitaet-Referenz.md`
-5. [F] Matter Klarlack als Schutz: `Documentation/Guides/Lackierung-Finishing.md`
-
-## Phase 6 - Elektronik (Modul fuer Modul)
-
-Reihenfolge strikt einhalten: erst Strom, dann Module einzeln. Uebersicht und
-Modulmatrix (was pro Variante sinnvoll ist): `Documentation/Guides/ElectronicsGuide.md`.
-
-1. [F] Strombudget rechnen: `Documentation/Guides/Elektronik-Strombudget.md`
-2. [F] Batterie/Stromverteilung waehlen: `Documentation/Guides/Elektronik-Strombudget.md` (Abschnitt Batterie-Strategien)
-3. [F] Verdrahtung und Power-Verteilung (Sicherung, Stecker): `Documentation/Guides/Elektronik-Verdrahtung.md`
-4. [A]/(V1) Einfache LEDs; [F]/(V2,V3) adressierbare LED-Effekte: `Documentation/Guides/LED-Effekte.md`,
-   `Code/` (Arduino-Sketches)
-5. [F] Helm-Belueftung (Luefter gegen Beschlag/Hitze): `Documentation/Guides/Elektronik-Luefter.md`
-6. [F]/(V2,V3) Transparentes OLED-HUD + Pi-Software: `Documentation/Guides/Elektronik-HUD.md`,
-   `Code/HelmetControl/hud_display.py`
-7. [F] Autostart einrichten (systemd): `Documentation/Guides/Elektronik-Autostart.md`
-8. [F] Audio/Voice-Changer (optional): `Documentation/Guides/Elektronik-Audio.md`
-9. [F] Visor-LED-Diffusion/Foto-Tauglichkeit verstehen: `Documentation/Guides/LED-Visor-Forschung.md`
-10. [F] Schubduesen-Effekte & Nebler (optional): [Elektronik-Schubduesen.md](Elektronik-Schubduesen.md)
-
-## Phase 7 - Unteranzug und Befestigung (alle, [F])
-
-1. [F] Unteranzug, Magnete, Klett, Harness: `Documentation/Guides/Unteranzug-Befestigung.md`
-2. [F] Teile am Tragesystem befestigen, Polsterung einkleben: `BuildGuides/Armor/Step2.md`
-
-## Phase 8 - Profi-Ausbau (nur V3, [P])
-
-1. [P] Gesamtsystem planen (Module, Stromschienen, Ausfall-Verhalten):
-   `Documentation/Guides/V3-Systemarchitektur.md`
-2. [P] Tragstruktur nur als Entwicklungsprojekt: Es gibt keine fertige, getestete
-   Konstruktion. Architektur und Prueffolge: `Documentation/Guides/Exoskelett.md`
-3. [P] AR-Display planen (Stufen A/B/C, Sicherheit): `Documentation/Guides/Elektronik-AR-Display.md`
-4. [P] AR-Passthrough-Code aufsetzen und testen: `Code/HelmetControl/AR/README.md`
-5. [P] Schubduesen + Nebler, Audio, optionale POV-Kamera Modul fuer Modul in
-   Betrieb nehmen (Reihenfolge im Architektur-Guide, Abschnitt 6)
-
-## Phase 9 - Integration und Tests (alle, [F])
-
-1. [F] Software/Hardware integrieren, Dauertest: `BuildGuides/Electronics/Step2.md`
-2. [F] Komplettanzug anziehen (mit Handler), Sicht-/Beweglichkeitstest: `Documentation/TODO.md` (Phase 8)
-3. [F] **Sicherheit**: Hitze, Sichtfeld, Notausstieg, LiPo: `Documentation/Guides/Sicherheit.md`
-4. [F] Fehler systematisch beheben: `Documentation/Guides/Fehlerbehebung.md`
-
-## Phase 10 - Convention (alle, [A])
-
-1. [A] Pack- und Reparatur-Checklisten: `Documentation/Guides/Checklisten.md`
-2. [A] Con-Regeln und Waffengesetz (Props!): `Documentation/Guides/Convention-Regeln.md`
-3. [A] Transport der Ruestung: `Documentation/Guides/Transport.md`
-4. [A] Con-Alltag (Essen, Trinken, Pausen, Hitze): `Documentation/Guides/Convention-Alltag.md`
-5. [A] Fotoshooting: `Documentation/Guides/Fotoshooting.md`
-
-## Nach der Con
-
-- [A] Pflege, Wartung, Reparatur, Lagerung: `Documentation/Guides/Pflege-Wartung.md`
-- [F] Upgrade-Pfad V1 -> V2 -> V3: `Documentation/Guides/Varianten.md`
-- [A] Best Practices verinnerlichen: `Documentation/Guides/Best-Practices.md`
-- [A] Austausch in der Community: `Resources/Community.md`
-
-## Wenn du nicht weiterkommst
-
-- Begriffe: `Documentation/Guides/Glossar.md`
-- Haeufige Fragen: `Support/FAQ.md`
-- Fehlerbehebung: `Documentation/Guides/Fehlerbehebung.md`
-- Anfaengerfehler vermeiden: `Documentation/Guides/Anfaengerfehler.md`
+Nach dem Zusammenbau wiederholst du die Bewegungen aus der Tabelle.
+Uebe mit Begleitung das Ablegen, einen Griff zur Trinkflasche und den
+Weg zur Sitzgelegenheit. Probiere das Einpacken und den Wiederaufbau aus
+der Kiste. Fuer den Termin helfen die [Pack- und Anprobeliste](Checklisten.md)
+und die [Regeln der jeweiligen Veranstaltung](Convention-Regeln.md).

@@ -1,0 +1,11 @@
+{
+  "ghost_width": 250,
+  "warthog_length": 250,
+  "magnet_d": 10,
+  "magnet_h": 3,
+  "shoe_gap": 8,
+  "toe_height_l": 81,
+  "toe_height_r": 81,
+  "wall": 3.2,
+  "padding": 15
+}

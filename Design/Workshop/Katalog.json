@@ -1,0 +1,52 @@
+[
+  {
+    "id": "gebieter", "label": "Gebieter", "thumb": "gebieter-helm", "title": "Der Gebieter", "guide": "gebieter",
+    "intro": "Vier einzelne Kiefer, ein hoher Scheitel und nach hinten versetzte Waden bestimmen die Silhouette. Halte die Sichtprobe aus Papier zuerst vor dein Gesicht. Für Auftritte bleiben die Kiefer weich und abnehmbar.",
+    "items": [
+      ["gebieter-helm","Sangheili-Kopf mit vier Kiefern","Richte die Stirn an der Augenlinie aus. Setze zuerst nur die oberen Kiefer aus Papier an. Der hintere Kamm muss beim Aufblicken frei bleiben."],
+      ["gebieter-torso","Brust, Rücken und Hüfte","Beginne mit der oberen Brust. Kontrolliere beim Vorbeugen die Fugen zu den beiden unteren Segmenten. Die Platten hängen getrennt am Textilträger."],
+      ["gebieter-arme","Schultern, Arme und Hände","Hefte die Schulter an einen Probegurt. Greife zur anderen Schulter und markiere den ersten Kontakt mit dem Kiefer."],
+      ["gebieter-beine","Beine mit Wadenblenden","Teste den nach hinten gesetzten Knick an einer Pappschablone beim Hinsetzen. Die Ferse bleibt im eigenen Schuh."]
+    ]
+  },
+  {
+    "id": "fahrzeuge", "label": "Fahrzeuge", "thumb": "ghost","title":"Fahrzeuge als Standmodelle","guide":"fahrzeuge",
+    "intro":"Beide Modelle passen auf einen Tisch. Die Teile werden auf ebenen Kontaktflächen fest verbunden. Räder und Aufbauten sind statisch. Die Maßangaben beziehen sich auf das Modell.",
+    "items":[
+      ["ghost","Covenant Type-32 Ghost","Setze Rumpf und Sattel auf den Sockel. Halte die Holme mit den beiden Kufen zunächst lose an. Zwei gleich hohe Abstandhalter halten die Spitzen beim Verkleben auf gleicher Höhe."],
+      ["warthog","UNSC Warthog","Lege die Wanne mit den vier Radgruppen auf eine ebene Platte. Prüfe den Abstand zu den Kotflügeln, bevor du den Aufbau auf der Pritsche befestigst."]
+    ]
+  },
+  {
+    "id": "requisiten", "label": "Requisiten", "thumb": "schwert","title":"Requisiten und Foam-Schablonen","guide":"requisiten",
+    "intro":"Die PETG-Modelle sind starre Ausstellungsstücke. Für den Auftritt druckst du nur die A4-Schablonen bei 100 % und schneidest die Umrisse aus weichem EVA aus. Die Anzeige ist ein Relief, alle Aufsätze sind funktionslos.",
+    "items":[
+      ["schwert","Energieschwert","Teste die Grifföffnung mit Handschuh. Die vier Abschnitte jeder Seite haben versetzte Fugen. Lege vor dem Verkleben die beiden Arme auf der Papiervorlage aus."],
+      ["needler","Needler","Setze die Reihe aus sieben Kristallen auf den flachen Rücken. Für die Anprobe mit Armschale schneidest du nur die hinterste Lasche aus weichem EVA."],
+      ["ma5","MA5","Prüfe am Papierumriss, ob du die vordere Hand anheben kannst, ohne dass die Schulterplatte gegen den Helm stößt."],
+      ["ma40","MA40","Vergleiche die höhere Oberkante mit der MA5. Prüfe die Position der aufgesetzten Zahl aus der geplanten Kamerarichtung."],
+      ["smg","SMG","Lege zuerst die kurze Schablone an die Hüfte. Kontrolliere beim Hinsetzen, wo die hintere Kante anliegt."],
+      ["greifmodul","Grappleshot am Unterarm","Fädle zwei 20-mm-Bänder durch die Grundplatte. Prüfe das Handgelenk vor dem Aufsetzen der dekorativen Spule."]
+    ]
+  },
+  {
+    "id": "schuhe-und-proben", "label": "Schuhe & Laschen", "thumb": "schuhe","title":"Schuhe und Verschlüsse","guide":"schuhabdeckung",
+    "intro":"Schuh, Schnürung und Laufsohle bleiben unverändert. Eine Magnettasche darf ausschließlich die leichte Zierlasche ausrichten. Prüfe zuerst Klett. Bei magnetempfindlichen Implantaten bleibst du bei Klett.",
+    "items":[
+      ["probe","Magnettasche und Gurtprobe","Mit diesem kleinen Satz prüfst du eine 10 × 3 mm große Scheibe und die Durchlässe für 15, 20 und 25 mm breite Bänder. Die Magnettasche bleibt bis zur vollständigen Sicherung eine Tischprobe."],
+      ["schuhe","Zehenkappen, Fersen und Laschen","Prüfe den freien Bereich an der Ballenfalte. Das Cover muss bei offener Lasche halten. Für die Klettversion entfallen alle Taschen und Deckel."]
+    ]
+  },
+  {
+    "id": "mjolnir", "label": "Chief & Spartans", "thumb": "chief-helm","title":"Master Chief und andere Spartans","guide":"mark-vi-mark-vii",
+    "intro":"Wähle Kopf und Torso passend zu deiner Vorlage. Arme, Beine und Schuhe sind gemeinsame Module. Die digitalen Maßproben sind eigene Entwürfe. Der V4-Konfigurator liefert die 32 Eingabemaße für die menschlichen Rüstungen.",
+    "items":[
+      ["chief-helm","Mark VI GEN3 mit offenem Visier","Setze Schirm und Kinn zuerst mit Krepp an. Prüfe Augenlinie, Blick zu den Füßen und Absetzen mit Handschuhen. Die Front bleibt offen."],
+      ["chief-torso","Mark VI GEN3 mit der 117","Hefte die drei Ziffern einzeln an. Kontrolliere bei vorgestreckten Armen, ob die linke Schulter die Nummer verdeckt."],
+      ["spartan-helm","Spartan mit Mark-VII-Sichtöffnung","Vergleiche die untere Visierkante mit dem Mark-VI-Umriss. Das Druckteil enthält kein durchsichtiges Visier."],
+      ["spartan-torso","Spartan mit eigenem Abzeichen","Lege das dreieckige Abzeichen auf die Brusthälfte und prüfe vor dem Lackieren den Kontrast zum Schulterpanzer."],
+      ["chief-arme","MJOLNIR-Arme und Schulterplatten","Beginne mit einer Unterarmhälfte. Prüfe Platz für den Handschuh und die Beweglichkeit des Handgelenks."],
+      ["chief-beine","MJOLNIR-Beine und Knieplatten","Verbinde nur die Querfugen fest. Die seitlichen Öffnungen brauchst du für den Einstieg und zum Ablegen."]
+    ]
+  }
+]

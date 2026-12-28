@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STL-Skalierungsrechner für Cosplay-Rüstungen | Halo Cosplay</title>
+<meta name="description" content="Berechne die Skalierung einer Armschiene im Slicer. Vergleiche Innenbreite, Tiefe und Schalenlänge mit deiner Papierprobe und erkenne zu lange Druckteile.">
+<link rel="canonical" href="https://huskynarr.is-a.dev/HaloCosplay/web/skalierung/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wie groß muss ich die Armschiene drucken?">
+<meta property="og:description" content="Vergleiche Innenmaße und Länge vor dem ersten Probedruck. Mit einem Rechenbeispiel für deine Halo-Rüstung.">
+<meta property="og:url" content="https://huskynarr.is-a.dev/HaloCosplay/web/skalierung/">
+<meta property="og:image" content="https://huskynarr.is-a.dev/HaloCosplay/web/og-image.svg">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="scale.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Zum Rechner springen</a>
+<header class="mast"><div class="mast-inner">
+<a class="brand" href="../"><img width="38" height="38" src="../favicon.svg" alt="">HALO <span>COSPLAY</span></a>
+<nav aria-label="Handbuch"><a href="../anleitungen/">Anleitungen</a><a href="../configurator/">Profil &amp; Maße</a><a href="../budget/">Budget</a></nav>
+</div></header>
+<main id="main">
+<a href="../anleitungen/3d-druck/">← 3D-Druck und Skalierung</a>
+<h1>Wie groß muss ich die Armschiene drucken?</h1>
+<p class="intro">Miss im Modell die freie Breite und Tiefe am selben Querschnitt wie an deiner <a href="../anleitungen/unterarmschale/">Papierprobe</a>. Die Länge misst du an der Innenseite des Arms zwischen Handschuh und gebeugtem Ellbogen. Vergleiche diese Strecke mit der entsprechenden Kante am Modell.</p>
+
+<div id="calculator" hidden>
+<form autocomplete="off" aria-labelledby="measurements">
+<h2 id="measurements">Maße in Millimetern</h2>
+<p id="hint">Die Startwerte stammen aus dem Beispiel. Trage am Muster den Platz für Ärmel und Polster mit ein.</p>
+<table>
+<thead><tr><th scope="col">Maß</th><th scope="col" id="model">STL bei 100 %</th><th scope="col" id="target">Papierprobe</th></tr></thead>
+<tbody>
+<tr><th scope="row" id="width">Innenbreite</th>
+<td><input inputmode="decimal" name="w" value="90" required aria-labelledby="width model"></td>
+<td><input inputmode="decimal" name="tw" value="99" required aria-labelledby="width target minimum"></td></tr>
+<tr><th scope="row" id="depth">Innentiefe</th>
+<td><input inputmode="decimal" name="d" value="75" required aria-labelledby="depth model"></td>
+<td><input inputmode="decimal" name="td" value="78" required aria-labelledby="depth target minimum"></td></tr>
+<tr><th scope="row" id="length">Länge</th>
+<td><input inputmode="decimal" name="l" value="200" required aria-labelledby="length model"></td>
+<td><input inputmode="decimal" name="tl" value="210" required aria-labelledby="length target maximum"></td></tr>
+</tbody>
+</table>
+<p class="note">Breite und Tiefe sind <span id="minimum">Mindestwerte</span>. Die Länge ist ein <span id="maximum">Höchstwert</span>.</p>
+<p id="error" hidden>Gib pro Feld 1 bis 9999,99 mm mit höchstens zwei Nachkommastellen ein. Lass die Einheit weg.</p>
+<div class="actions">
+<button type="submit" class="accent">Berechnen</button>
+<button type="reset">Beispiel laden</button>
+</div>
+</form>
+
+<section id="comparison" aria-labelledby="result-title" tabindex="-1">
+<h2 id="result-title">Gleichmäßig skalieren</h2>
+<p id="prompt" hidden>Prüfe alle sechs Werte und wähle „Berechnen“.</p>
+<div id="result">
+<p id="factor"></p>
+<p id="reason"></p>
+<div id="chart"></div>
+<p class="note">Der Balken zeigt das skalierte Modell. Der Strich markiert die Papierprobe. Alle drei Balken haben denselben Maßstab.</p>
+<p id="decision"></p>
+</div>
+</section>
+</div>
+<noscript><p>Für eigene Werte kannst du mit der folgenden Formel rechnen. Der interaktive Vergleich erfordert JavaScript.</p></noscript>
+
+<section class="explanation">
+<h2>Warum kann die Schiene trotz richtiger Breite zu lang sein?</h2>
+<p>Teile für jede Richtung das benötigte Innenmaß durch das Modellmaß. Die Breite braucht im Beispiel 99 ÷ 90 = 1,10 und die Tiefe 78 ÷ 75 = 1,04. Der größere Faktor bestimmt die kleinste gleichmäßige Skalierung. Der Rechner rundet sie für den Slicer auf den nächsten Zehntelprozentpunkt auf.</p>
+<p>Bei <strong>110 %</strong> misst die Öffnung 99 × 82,5 mm. Die 200 mm lange Kante wird dabei 220 mm lang. Wenn an der Armbeuge nur 210 mm frei sind, fehlen 10 mm. Bei 105 % wäre die Länge passend, die Öffnung mit 94,5 mm aber zu schmal.</p>
+<h2>Was prüfe ich vor dem kompletten Druck?</h2>
+<p>Übertrage die Kante auf die Papierprobe und markiere beim Beugen, wo sie anstößt. Passe dort das Modell an. Prüfe danach mit einem <a href="../anleitungen/3d-druck/#beispiel-fuer-die-erste-skalierung">kurzen Probedruck an der Engstelle</a>, ob die Hand durchpasst. Zwei Innenmaße allein beschreiben weder die Form der Öffnung noch den Anziehweg.</p>
+<p>Der Rechner verarbeitet deine Eingaben nur auf diesem Gerät. Die <a href="../../Documentation/Guides/Unterarm-Passprobe.pdf">A4-Vorlage</a> hilft beim Abnehmen der Papierform. Für den Vergleich brauchst du gerade Abstände zwischen den Innenkanten. Der Umfang auf dem Streifen ist dafür ungeeignet.</p>
+</section>
+</main>
+</body>
+</html>

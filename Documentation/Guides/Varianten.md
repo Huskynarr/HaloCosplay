@@ -1,53 +1,48 @@
-# Bauwege: Material, Referenz und Technik getrennt waehlen
+# EVA-Foam oder 3D-Druck fuer die Halo-Ruestung?
 
-Die frueheren Kategorien V1, V2 und V3 bleiben Orientierung fuer die
-vorhandenen Guides. Im [Projektprofil](Mjolnir-Konfiguration.md) werden
-Materialweg, Halo-Referenz, Betriebsumfang und Ausstattung unabhaengig gewaehlt.
-Ein Wechsel kann neue Halter, Innenkonturen, Passproben und Nachweise erfordern.
-Eine automatische Kompatibilitaet aller Module wird nicht zugesagt.
+Am Handschuh muss die Platte beim Greifen Platz lassen, an der Brust soll
+eine scharfe Kante im Foto erkennbar bleiben. Waehle die Bauweise fuer
+jedes Teil danach, wo es sich bewegen muss und welche Formen du nachbilden
+willst. Ein gedruckter Helm und Schaumstoffschultern lassen sich kombinieren.
 
-## Materialvergleich
+## Welche Bauweise passt zu welchem Teil?
 
-| Profilwert | Entsprechende Guides | Staerken | Zu entwickeln |
+| Teil | EVA-Foam | 3D-Druck | Erste Probe |
 | --- | --- | --- | --- |
-| foam | V1 / Foam-Bau | Leichte flexible Schalen, einfache Passmodelle | Schnittmuster, Verstaerkungen, passende Klebung und flexibles Finish |
-| printed | V2 / 3D-Druck | Reproduzierbare Konturen und kleine Details | Teilung, Druckaufbau, Naehte, lokale Halter und Gewicht |
-| hybrid | V2 / kombinierter Bau | Material je Baugruppe waehlbar | Uebergaenge zwischen flexiblen und starren Teilen |
+| Helm | Mehrere Bahnen formen die Kuppel. Die Visierkante braucht eine gleichmaessige Auflage. | Vertiefungen und Wangen lassen sich im Modell festlegen. Innenkanten und Teilungsnaehte brauchen Platz. | Kopfoeffnung, Augenlinie und Kinnabstand mit geplanter Polsterung vergleichen. |
+| Schulter | Eine leichte Haube kann bei Armbewegung ausweichen. | Eine starre Haube braucht einen freien Schwenkweg zwischen Helm und Brust. | Am provisorischen Gurt den Arm nach vorn und zur Seite heben. |
+| Unterarm | Ein offener Schnitt laesst sich am Handgelenk nachtraeglich aendern. | Zwei Schalen koennen eng der Kontur folgen, brauchen aber Platz fuer einen Verschluss. | Mit Handschuh die Gegenseite oeffnen und zur Schulter greifen. |
+| Knie und Schienbein | Weiche Randzonen lassen sich am Schuh kuerzen. | Die Kniekappe laesst sich separat modellieren und austauschen. | Im Sitzen pruefen, ob die Kappe an Oberschenkel oder Schienbein haengt. |
 
-Material allein entscheidet weder Authentizitaet noch Tragbarkeit. Fuer alle
-Wege gelten reale Passproben, eigener Ruestungstraeger und erreichbarer
-mechanischer Ausstieg. Keine generische Wandstaerke ist eine Lastfreigabe.
+Bei **Hybridbau** probiere die Uebergangsstelle an einem Reststueck.
+Biege es so weit wie das spaetere Teil. Hebt sich die starre Zierplatte am
+Rand ab, verschiebe sie auf die ruhigere Flaeche oder teile sie entlang
+einer Fuge der Spielvorlage. Vergleiche die [Verbindungsmethoden](Klebetechniken.md).
 
-## Optionale Technik
+## Was bedeuten V1 bis V4?
 
-HUD, Beleuchtung, Audio und Serien-Exoskelett koennen einzeln geplant werden.
-Die Auswahl im Profil dokumentiert den Umfang. Sie installiert keine Firmware,
-kauft keine Hardware und ersetzt keine Sicht-, Strom- oder Integrationsprobe.
-V3 bezeichnet die erweiterten Technikreferenzen, nicht ein notwendiges Endziel.
+| Lesepfad | Womit du anfaengst | Was du danach entscheiden kannst |
+| --- | --- | --- |
+| V1 - EVA-Foam | [Papierschale](Start-Hier.md) und [Nahtprobe](Foam-Bau.md) | Wo die Naht sitzen darf und ob die Kante beim Beugen nachgibt |
+| V2 - Druck oder Hybrid | [Modell und Massstab](3D-Druck.md) mit einem kurzen Teststueck | Welcher Abschnitt gedruckt wird und wo sich eine Teilung lohnt |
+| V3 - optionale Technik | [Einbauplanung](V3-Systemarchitektur.md) an einer bereits passenden Schale | Welche Funktion du im Kostuem bedienen, abnehmen und separat testen kannst |
+| V4 - Projektprofil | [Messwerte, Referenz und Einsatz dokumentieren](Mjolnir-Konfiguration.md) | Welche Konturen und Einbauorte du am Modell pruefen willst |
 
-Ein Serien-Hueftexoskelett bleibt ein gesondertes Herstellergeraet; es wird nicht
-als selbst gebauter tragender Ganzkoerperrahmen behandelt. Eine pauschale
-Motorenfreigabe oder ein pauschales Verbot fuer alle Veranstaltungen laesst
-sich aus der Kategorie V3 nicht ableiten. Details: [Exoskelett](Exoskelett.md).
+Du kannst V4 mit jedem Materialweg verwenden. Die Auswahl im Profil
+heisst `foam`, `printed` oder `hybrid`. V1 bis V4 sind Bezeichnungen dieses
+Projekts. Mark VI und Mark VII bezeichnen dagegen die
+[Ruestungen in Halo](Authentizitaet-Referenz.md).
 
-## Referenz und Einsatz
+## Was brauchst du fuer den ersten Einkauf?
 
-Chief / Infinite Mark VI GEN3, Mark VII oder eine eigene Referenz bestimmen die
-Optik. Tragebetrieb, Ausstellung oder beides bestimmen den geplanten Einsatz.
-Ein reines Exponat benoetigt gepruefte Aufnahmen und Standfestigkeit; ein
-getragenes Cosplay benoetigt zusaetzlich individuelle Pass- und Bewegungsproben.
-Die Auswahl einer Referenz erzeugt noch kein originales Detailmodell.
+Lege das Papiermuster auf dem geplanten Plattenformat aus oder lass dir im
+Slicer den Materialbedarf inklusive Stuetzen anzeigen. Rechne fuer das
+erste Teil auch die Probe, den Verschluss und die Farbe mit ein. Mit
+[Kostenbeispielen](Kosten.md) und [Budgetplaner](../../web/budget/) kannst
+du Eigenbestand und neue Anschaffungen trennen.
 
-## Budget
-
-Fuer den Aufbau eine eigene [BOM](../../web/budget/) aus dem Planungsbeispiel
-ableiten. Mengen, vorhandene Teile und Angebote bearbeiten. Die alten
-Variantenbudgets in den Material-Guides sind Beispiele mit unterschiedlichem
-Umfang, keine automatisch zum Profil passenden Angebote. Arbeitszeit,
-Fehlversuche, Versand und eventuelle Messekosten separat erfassen.
-
-## Weiter
-
-[Konfiguration](Mjolnir-Konfiguration.md), [Foam-Bau](Foam-Bau.md),
-[3D-Druck](3D-Druck.md), [Fertigung](Mjolnir-Fertigung.md),
-[Elektronik](Mjolnir-Elektronik.md), [Messebetrieb](Mjolnir-Messebetrieb.md).
+Ein Display, Lichteffekte oder ein Exoskelett sind in keinem Pfad
+Voraussetzung. Der [Entwicklungsstand der Mechanik](../../Progress/Mjolnir-Readiness.md)
+ist besonders wichtig, wenn du ein Modell fuer die Ausstellung spaeter
+tragen willst. Das Projekt liefert bisher keine nachgewiesene tragende
+Ganzkoerpermechanik.

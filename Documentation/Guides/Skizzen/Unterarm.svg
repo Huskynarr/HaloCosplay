@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" role="img" aria-labelledby="name description">
+<title id="name">Zwei Ringe am Unterarm</title><desc id="description">Abstand mittig zwischen den Ringen messen und die Öffnung auf der Innenseite freihalten.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#146884"/></marker></defs>
+<style>
+text{font:23px sans-serif;fill:#162f3c}.title{font:bold 28px sans-serif}.part,.ghost,.shell,.band,.join,.warn,.measure,.line{stroke:#243c47;stroke-width:3;stroke-linejoin:round;fill:none}
+.part{fill:#c5d3a6}.shell{fill:#c1dfeb}.ghost{stroke:#566e79;stroke-dasharray:8 7}.band{stroke:#aa531b;stroke-width:12}.join{stroke:#185f82;stroke-width:10}.warn{stroke:#b8461a;stroke-width:5}.measure{stroke:#146884;marker-start:url(#arrow);marker-end:url(#arrow)}
+</style>
+<rect width="800" height="440" rx="14" fill="#f3f6f7"/>
+<text class="title" x="30" y="46">Zwei Ringe am Unterarm</text><path d="M30 66H770" stroke="#adbdc5" stroke-width="2"/>
+
+<path class="part" d="M42 201L98 185L177 191Q300 189 452 140Q517 124 605 143L757 159L763 280L613 288Q543 317 457 303L180 269L98 279L44 263Z"/>
+<path class="shell" d="M35 177L145 171L153 287L37 301Z"/>
+<path class="ghost" d="M612 141Q566 209 613 286"/>
+<path class="join" d="M192 190Q168 221 192 270M510 137Q464 217 510 306"/>
+<path class="ghost" d="M187 172V100M505 126V100"/>
+<path class="measure" d="M187 112H505"/>
+<text x="201" y="101">Abstand der Ringmitten</text>
+<text x="143" y="333">A</text><text x="488" y="351">B</text>
+<path class="line" d="M188 278L160 313M510 313L502 331M625 233H681V336"/>
+<text x="34" y="382">Handgelenk</text><text x="361" y="390">Breite Stelle</text><text x="596" y="373">Armbeuge</text>
+<path class="warn" d="M610 195Q593 221 610 258"/>
+</svg>

@@ -1,0 +1,20 @@
+﻿Status;Bezugsquelle;Herstellercode oder Funktion;Hersteller;Artikelnummer;Anzahl im Plan;Referenzen;Prüfpunkt;Produktseite
+Nur prüfen;DigiKey;DEV-15801 / STUSB4500;SparkFun;1568-15801-ND;1;J20;15-V-Profil und Fehlerverhalten der Quelle prüfen.;https://www.digikey.de/en/products/detail/sparkfun-electronics/15801/11630195
+Nur prüfen;DigiKey;LDD-350L;MEAN WELL;1866-3109-ND;6;U30, U31, U32, U33, U34, U35;Pinbauform. Abschaltung bei Verlust der Steuerung offen.;https://www.digikey.de/en/products/detail/mean-well-usa-inc/LDD-350L/7704754
+Nur prüfen;DigiKey;SN74AHCT1G125DBVR;Texas Instruments;296-4708-1-ND;6;B30, B31, B32, B33, B34, B35;Einzelpuffer, Gurtabschnitt. Abschaltverhalten offen.;https://www.digikey.de/en/products/detail/texas-instruments/SN74AHCT1G125DBVR/376028
+Nur prüfen;DigiKey;G5LE-1A DC5;Omron / Aratas;Z3115-ND;1;K20;Schließer mit 5-V-Spule. Abfallzeit prüfen.;https://www.digikey.de/en/products/detail/aratas-formerly-omron-components/G5LE-1A-DC5/369007
+Nur prüfen;DigiKey;AO3400A;Alpha & Omega Semiconductor;785-1000-1-ND;1;Q20;SOT-23, Gurtabschnitt. Pinbelegung prüfen.;https://www.digikey.de/en/products/detail/alpha-omega-semiconductor-inc/AO3400A/1855772
+Nur prüfen;DigiKey;1N4007;Vishay;1N4007E-E3/54GICT-ND;1;D20;Variante 1N4007E-E3/54 als Kandidat. Bauform und Freilauf prüfen.;https://www.digikey.de/en/products/detail/vishay-general-semiconductor-diodes-division/1N4007E-E3-54/3711751
+Nur prüfen;Offen;100 Ω;;;1;R20;Bauform, Leistung und Toleranz offen.;
+Nur prüfen;Offen;10 kΩ;;;7;R21, R30, R31, R32, R33, R34, R35;Ein Gate-Pulldown und sechs Eingänge. Bauform und Leistung offen.;
+Nur prüfen;Offen;33 µF / 50 V;;;1;C20;Entwurfswert. Eingangsspitzen und Bauform prüfen.;
+Nur prüfen;Offen;100 nF, mindestens 10 V;;;6;C30, C31, C32, C33, C34, C35;Je einer pro Puffer. Bauform und Dielektrikum offen.;
+Nur prüfen;Offen;Pololu D24V10F5 #2831;;;1;U20;Wärme und Last am Steuerzweig prüfen. Beschaffung offen.;
+Nur prüfen;Offen;Sicherungen;;;3;F10, F20, F21;Drei separate Auslegungen nach Leitungen, Steckern und Last. Keine gemeinsame Amperezahl.;
+Nur prüfen;Offen;Schalter;;;2;S10, S20;Komfort und Licht getrennt auslegen. DC-Schaltvermögen offen.;
+Nur prüfen;Offen;Temperaturkontaktkette;;;1;J21;Kontaktart, Abschaltpunkt und Wiedereinschaltsperre offen. Nicht überbrücken.;
+Nur prüfen;Offen;Komfortversorgung;;;1;J10;Stecker, Strom und Polung des 5-V-Eingangs offen. Für die einzelne USB-Probe entfällt dieser Kabelbaum.;
+Nur prüfen;Offen;Lüfteranschlüsse;;;4;J11, J12, J13, J14;Zwei Anschlüsse im Helm und zwei am Torso. Nur belegte Plätze zählen. Die erste Probe braucht einen Lüfter.;
+Nur prüfen;Offen;Controlleranschlüsse;;;2;J22, J30;Zwei Schnittstellen für eine Steuerung. Board, Stecker und Startverhalten offen.;
+Nur prüfen;Offen;RGB-Anschlüsse;;;4;JHL, JHR, JNL, JNR;Je Modul sechs getrennte Pads. Verbinder und Kabelweg vor der Bestellung prüfen.;
+Nur prüfen;Offen;RGB-Stars;;;4;LED_HL_R, LED_HR_R, LED_HL_G, LED_HR_G, LED_HL_B, LED_HR_B, LED_NL_R, LED_NR_R, LED_NL_G, LED_NR_G, LED_NL_B, LED_NR_B;Vier Baugruppen mit je drei Farbchips. Kühlkörper, Optik und Befestigung extra auslegen. Bezugsquelle offen.;

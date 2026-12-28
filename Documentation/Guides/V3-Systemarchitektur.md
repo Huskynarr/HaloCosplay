@@ -2,184 +2,170 @@
 
 ## Einordnung in das konfigurierbare Projekt
 
-Der [Systementwurf](Mjolnir-Systementwurf.md) ergaenzt einen eigenen Traeger und
-mechanischen Einstieg. Die [Elektronikplanung](Mjolnir-Elektronik.md) trennt
-Komfort und Effekte; ein ausgewaehltes Serien-Exoskelett bleibt eigenstaendig.
-Nur die im Projektprofil geplanten Module einbeziehen. Die folgenden
-V3-Schienenwerte sind Beispielwerte, keine Bemessung neuer Hardware.
+V3 beschreibt, wie optionale Technik zusammenarbeiten kann. Fuer ein getragenes
+Cosplay ist ein mechanisch bedienbares Kostuem mit direkter Sicht die
+Ausgangsbasis. Waehle nur Module, die fuer deinen Auftritt etwas beitragen und
+die du im Kostuem bedienen kannst. Lueftung bei Beschlag, ein dezentes Licht
+und verstaendliche Sprache sind oft nuetzlich, selbst wenn du auf ein Display
+verzichtest.
 
-> **Level:** [P] Profi  |  **Varianten:** V3 (einzelne Module auch fuer V2 nutzbar)
-> **Voraussetzungen:** Strombudget verstanden (`Elektronik-Strombudget.md`), Einzelmodule
-> bekannt (HUD, LEDs, Schubduesen, Audio, AR). Dieser Guide verdrahtet nichts neu -
-> er ordnet die vorhandenen Module zu EINEM System.
+Im [Projektprofil](Mjolnir-Konfiguration.md) haeltst du deine Auswahl fest.
+Die [Mjolnir-Elektronik](Mjolnir-Elektronik.md) fuehrt durch Platzprobe und
+Bedienung. Der [Systementwurf](Mjolnir-Systementwurf.md) beschreibt den
+mechanischen Traeger und Einstieg. Ein gewaehltes Serien-Exoskelett bleibt
+mit Herstellerbedienung und eigener Versorgung eigenstaendig.
 
-Ein volles V3-Setup besteht aus sechs Subsystemen: AR-Display mit HUD, Visor-LEDs
-mit Helm-Lueftung, Sensorik, Schubduesen mit Nebler, Voice Changer mit Lautsprecher
-und (optional) einer POV-Kamera. Dieser Guide beschreibt, wie sie zusammenspielen,
-ohne sich gegenseitig zu gefaehrden.
-
-![V3-Systemarchitektur: Datenfluss und Stromschienen](V3-Systemarchitektur.svg)
+Die [historische V3-Grafik](V3-Systemarchitektur.svg) bleibt als Uebersicht
+frueherer Ideen verlinkt. Ihre Akkuposition, Sicherungswerte und
+`FOGGER_PIN`-Verbindung sind kein Verdrahtungsplan fuer das heutige Projekt.
 
 ## 1. Grundprinzip: Entkoppeln statt zentralisieren
 
-**Kein zentrales Hirn.** Jedes Subsystem laeuft autark mit eigenem Controller und
-eigenem Taster. Es gibt bewusst KEINE Funk- oder Busvernetzung aller Module
-(ESP-NOW, zentrale App o.ae.) - das klingt attraktiv, vervielfacht aber die
-Fehlerquellen und macht Fehlersuche auf der Convention unmoeglich.
+Plane Komfort und Show so, dass sich die Show abschalten laesst und die
+Komfortlueftung dabei weiter versorgt wird. Halte den Verschluss und die
+Sicht auch bei ausgeschaltetem Rechner bedienbar. Fuer Licht und Ton sind
+erreichbare lokale Bedienelemente der Ausgangspunkt. Eine gemeinsame
+Powerbank, ein gemeinsamer Controller oder ein gemeinsamer Kabelweg koennen
+trotz getrennten Programmen mehrere Funktionen gleichzeitig ausfallen lassen.
 
-Was das konkret bringt:
+Im Repo gibt es zwei optionale Daten- und Steuerwege fuer den Helm:
 
-- Faellt der AR-Rechner aus, laufen Luefter, Visor-LEDs, Duesen und Audio weiter.
-- Jedes Modul wird einzeln gebaut, getestet und in Betrieb genommen.
-- Ein defektes Modul wird auf der Con einfach abgeschaltet, der Rest laeuft.
+- **USB/Serial.** Der ESP32-SensorFeeder sendet JSON. Das OLED-HUD bekommt
+  Heading und Akkustatus ueber [sensor_bridge.py](../../Code/HelmetControl/sensor_bridge.py)
+  und die Zustandsdateien. Die Passthrough-Demo liest den Port selbst.
+  Betreibe pro Port nur einen Leser. Heading ist eine relative Gyro-Drehung
+  mit Drift. Die Akkuzahl ist eine Spannungsschaetzung fuer die im Sketch
+  hinterlegte 2S-Konfiguration. Der Sketch sendet auch die IMU-Temperatur,
+  die weder die Lufttemperatur im Helm misst noch eine Luefterregelung speist.
+- **I2C.** [helmet_control.py](../../Code/HelmetControl/helmet_control.py) kann
+  am Helm-Nano unter `0x08` Helligkeit, Farbe, Effekt und Luefter-PWM setzen.
+  Der lokale Taster wechselt den LED-Effekt. Bei laufendem Nano fallen Werte
+  unter `FAN_DEFAULT` nach rund zehn Sekunden ohne passende I2C-Kommandos
+  auf den Standardwert zurueck. Das stellt bei Ausfall von Nano, Luefter
+  oder Versorgung keinen Luftstrom wieder her.
 
-Einzige erlaubte Kopplungen: der SensorFeeder speist den AR-Rechner per
-USB/Serial (Heading, Akku, Temperatur), und der Pi darf dem Helm-Arduino per I2C
-Kommandos geben (Helligkeit, Effekt, Farbe). Beide Verbindungen sind so gebaut,
-dass ihr Ausfall nichts lahmlegt.
-
-Optional darf der Pi zusaetzlich die **Taster** anderer Module "druecken": ein
-Optokoppler parallel zum vorhandenen Taster (z.B. Boost der Schubduesen). Das ist
-keine Vernetzung - das Modul bleibt autark, behaelt seine eigene Sicherheitslogik
-und sein eigener Taster funktioniert weiter. So arbeitet die Sprachsteuerung
-(`Elektronik-Sprachsteuerung.md`).
+[Sprachsteuerung](Elektronik-Sprachsteuerung.md) ist eine weitere optionale
+Bedienung. Das Skript kann I2C-Kommandos senden und GPIO-Tasterimpulse fuer
+Effekte ausgeben. Die Impulse belegen keinen angeschlossenen
+Rueckeneffekt-Controller und steuern den vorgesehenen PMI-Nebler nicht.
+Bei Licht oder Ton zuerst den lokalen Bedienweg erproben.
 
 ## 2. Module und Verantwortlichkeiten
 
-| Modul | Ort | Controller | Code/Guide |
-| --- | --- | --- | --- |
-| AR-Passthrough + HUD | Helm | Raspberry Pi 4/5 | `Code/HelmetControl/AR/`, `Elektronik-AR-Display.md` |
-| Visor-LEDs + Helm-Luefter | Helm | Arduino Nano (I2C Slave 0x08) | `Code/HelmetControl/HelmetMultiEffects.ino` |
-| Sensorik (IMU, Akku, Temp) | Helm | ESP32 | `Code/HelmetControl/AR/SensorFeeder/` |
-| POV-Kamera | Helm | autarke Action-Cam | Abschnitt 4 |
-| Schubduesen-LEDs; Nebler separat | Ruecken | LED-Controller / Original-Fernbedienung | `Elektronik-Schubduesen.md` |
-| Voice Changer + Lautsprecher | Brust/Helm | eigenes Modul | `Elektronik-Audio.md` |
-| Sprachsteuerung + Kamera-Erkennung (optional, nicht mit Stufe C) | Helm | Pi 5 | `Elektronik-Sprachsteuerung.md` |
-| Armor-LEDs | Torso/Glieder | Arduino Nano | `Code/ArmorControl/MultiEffects.ino` |
+| Modul | Im Repo vorhanden | Grenze fuer den Einbau |
+| --- | --- | --- |
+| Helmpixel und Luefter | [Helm-Sketch](../../Code/HelmetControl/HelmetMultiEffects.ino) mit Effekt-Taster, I2C und PWM-Rueckfall | Beispiel fuer Pixel und den vorgesehenen Luefterausgang. Die geplanten Vierleiter-Luefter brauchen eine passende PWM-Schnittstelle. |
+| Ruestungspixel | [Ruestungs-Sketch](../../Code/ArmorControl/MultiEffects.ino) mit lokalen Effekten und optionalem [Alarm und Beruehrungseffekt](Elektronik-Show-Praxis-Module.md) | Beispiel fuer adressierbare Pixel. Es gibt damit noch keine fertige Konstantstromsteuerung fuer Helm und Ruecken. |
+| Kleines HUD mit direkter Sicht | [OLED-HUD](Elektronik-HUD.md) mit Bild-Selbsttest und I2C-Backend. Der [SensorFeeder](../../Code/HelmetControl/AR/SensorFeeder/SensorFeeder.ino) ist eine optionale Datenquelle. | Displaymodus und Optik pruefen. Demoanzeigen und echte Messwerte auseinanderhalten. |
+| Kamera-Passthrough | [Kamera-/Overlay-Demo](../../Code/HelmetControl/AR/README.md) mit Softwarewarnungen und hardwarefreiem Logiktest | Stationaerer Versuch. Die Kennzahlen belegen weder Glas-zu-Glas-Latenz noch sichtbare Bildrate. |
+| Rueckenlicht, trockene Effektluft und Nebel | [Auslegung](Elektronik-Schubduesen.md) fuer getrennte Baugruppen und einen manuellen Fotoablauf | Kein getesteter Gesamtaufbau und keine implementierte automatische Synchronisation. Realer Versuch im [Nebelprotokoll](../../Tests/TestReports/Mjolnir-Nebel-Abnahme.md) offen. |
+| Stimme und optionale Befehle | Der [Audio-Guide](Elektronik-Audio.md) beschreibt Direktverstaerkung. [voice_control.py](../../Code/HelmetControl/voice_control.py) bietet Helmfunk-Klang und Push-to-Talk-Befehlslogik. | Mikrofon, Audioausgabe, Bedienung und Verstaendlichkeit muessen am realen Helm erprobt werden. |
 
-```
-        HELM                                RUECKEN / BACKPACK
-+---------------------------+      +------------------------------------+
-| Pi 4/5 (AR + HUD)         |<-USB-| (Akkus sitzen im Backpack)         |
-| ESP32 SensorFeeder      --+      | Arduino: nur Duesen-LEDs          |
-| Nano: Visor-LED + Luefter |      |   [eigener Boost-Taster]           |
-|   [eigener Effekt-Taster] |      |                                    |
-| Action-Cam (autark, POV)  |      | Schiene 1: Powerbank/Step-Down Pi  |
-+---------------------------+      | Schiene 2: LEDs + Luefter         |
-        BRUST                      | Schiene 3: Audio                   |
-+---------------------------+      +------------------------------------+
-| Mikro (innen) -> Voice-   |
-| Changer -> Lautsprecher   |
-+---------------------------+
-```
+Die CI prueft mit `Tests/Firmware/run.py` die Logik der Helm- und
+Ruestungssketches auf dem Host mit Arduino-Nachbildungen. Die
+[Baukasten-Pruefung](../../Tests/TestReports/Mjolnir-Baukasten-Verification.md)
+belegt Softwarefunktionen fuer die Planung. Passform, Sicht, Waerme, Versorgung
+und Ausstieg sind im [Muster-Nachweisregister](../../Progress/Mjolnir-Readiness.md)
+offen.
 
 ## 3. Stromverteilung: drei Schienen
 
-Alle Akkus sitzen im Backpack/Torso (Gewicht, Hot-Swap, Kuehlung). Von dort gehen
-drei getrennt abgesicherte 5V-Schienen ab:
+Die drei Schienen des frueheren Beispiels waren Rechner, Effekte mit Lueftung
+und Audio. Im [aktuellen Einbauplan](Mjolnir-Einbauplan.md#stromkreise-und-kabelbaum)
+sind Komfort und Effekte getrennt. Anzahl und Spannung der Abgaenge ergeben
+sich aus den gewaehlten Verbrauchern.
 
-| Schiene | Verbraucher | Spitzenlast ca. | Sicherung |
-| --- | --- | --- | --- |
-| 1: Rechner | Pi 4/5 + AR-Display + Kamera, SensorFeeder | 1.5-3.0 A | 3 A |
-| 2: Effekte | Visor-/Armor-/Duesen-LEDs und Luefter | 2.0-3.5 A (Boost) | 5 A (Kabel und Stecker dafuer auslegen) |
-| 3: Audio | Voice Changer + Verstaerker + Lautsprecher | 0.3-0.8 A | 2 A |
+| Zweig | Planungsbasis |
+| --- | --- |
+| Komfort | Geregelte 5 V fuer passende Luefter. Auch bei Show-Aus versorgt. |
+| Effekte | Passende Versorgung fuer Pixel oder der geplante 15-V-Zweig mit Konstantstromtreibern fuer Power-RGB. Passende Effektcontroller und trockene Effektluefter erhalten im Power-RGB-Aufbau einen geregelten 5-V-Abgang. |
+| Rechner und Display | Falls vorgesehen, Versorgung nach konkretem Rechner, Display, Kamera und USB-Last. Beim Pi 5 begrenzt eine kompatible 3-A-Versorgung das USB-Strombudget in der Standardeinstellung auf insgesamt 600 mA. Siehe [Raspberry Pi zur Stromversorgung](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#power-supply). |
+| Audio und Nebel | Audio nach gewaehltem Geraet, gegebenenfalls mit eigenem Akku. Der geplante Nebler bleibt bei Originalversorgung und Originalbedienung. |
 
-Warum getrennt: LED-Spitzen und Luefter-Anlauf erzeugen Spannungseinbrueche,
-die einen Pi mitten im Passthrough rebooten wuerden (= ploetzliche Blindheit).
-Der Rechner bekommt deshalb IMMER eine eigene Versorgung. Audio liegt getrennt,
-weil Stoergeraeusche (Brummen/Zirpen) fast immer ueber gemeinsame
-Versorgungsleitungen einstreuen.
-
-- **Stromaufnahme Voll-V3: typisch 4-5 A im Betrieb, bis ~7-8 A in der Spitze**
-  (alle Schienen-Maxima zusammen, z.B. LED-Boost gleichzeitig mit Pi-Last).
-  Die Spitzen treten kurz und selten gleichzeitig auf - die getrennten Schienen
-  fangen genau das ab. Rechne dein konkretes Setup mit `Elektronik-Strombudget.md`
-  durch, plane 20-30% Reserve ein und MISS vor dem Einbau.
-- Akku-Optionen: 2x 20.000 mAh Powerbanks (eine fuer Schiene 1, eine fuer 2+3)
-  oder 3S LiPo mit zwei 5V/5A Step-Downs - siehe `Elektronik-Strombudget.md` (Batterie-Strategien).
-- Stufe-C-AR halbiert die Laufzeit gegenueber Stufe A. Fuer einen vollen Con-Tag
-  Hot-Swap in der Mittagspause einplanen (Wechselakku in der Tasche).
-- Pro Schiene ein eigener, von aussen erreichbarer Hauptschalter. Dickere
-  Leitungen und Steckverbinder nach `Elektronik-Verdrahtung.md`.
+Erfasse Spannung, typische Last, Einschaltspitze und hoechste vorgesehene
+gleichzeitige Last pro Zweig. Miss mit vorgesehenen Akkus, Kabeln und Lasten,
+ob Lichtwechsel oder Zu- und Abstecken einen Neustart ausloesen. Getrennte
+Schalter allein schuetzen nicht vor einem gemeinsamen Versorgungsausfall.
+Fuer die Laufzeit nutzbare Ausgangsenergie in Wh und mittlere Eingangsleistung
+in W erfassen. Das Verhaeltnis ergibt eine Schaetzung in Stunden, die du mit
+deinem Licht-, Luefter- und Rechnerbetrieb ueberpruefst. Absicherung und
+Kabelwege stehen in [Mjolnir-Elektronik](Mjolnir-Elektronik.md#grundausstattung-mechanische-tueren-elektrische-anzeige).
 
 ## 4. POV-Kamera (Aufnahmen aus dem Helm)
 
-**Empfehlung: autarke Mini-Action-Cam** (z.B. Insta360 Go, DJI Action Mini) hinter
-einem kleinen Schlitz im Visor oder Helmrand.
+Fuer Kostuemaufnahmen zuerst eine externe Kamera ausprobieren. Soll der
+Blickwinkel aus dem Helm kommen, ist ein separater Recorder oder eine autarke
+Kamera eine Option. Probe mit abnehmbarem Halter im Stirn- oder Sensorbereich,
+eigenem klarem Fenster und freiem Visierweg. Pruefe mit eingeschaltetem
+Kostuemlicht den Bildausschnitt und Reflexe. Start, Stopp, Aufnahmeanzeige und
+Speicherzugang muessen im geplanten Ablauf erreichbar sein. Die Kamera
+uebernimmt keine Sichtfunktion. Siehe
+[Helmkamera und Einbau](Mjolnir-Helmintegration.md#2-helmkamera-unauffaelliger-einbau-mit-freier-optik)
+und die [Regeln der konkreten Veranstaltung](Convention-Regeln.md).
 
-- Eigener Akku, eigener Speicher, eigener Startknopf - null Software, null Risiko
-  fuer die sicherheitskritische Passthrough-Kette.
-- Position: mittig ueber oder unter dem Visor, Blickrichtung = Sichtachse.
-  Vor dem Verkleben mit Klebeband testen (Bildausschnitt!).
-- Waermequelle beachten: nicht direkt neben den Pi setzen.
-
-**Variante fuer Spaeter: HUD-Mitschnitt ("Killcam").** Der Pi 5 kann den fertigen
-Passthrough-Feed INKLUSIVE HUD-Overlay per Hardware-Encoder (H.264) mitschneiden -
-fuer Analysen und Social Media einzigartig. Aber: Encoding kostet Latenz und
-Waerme am Kopf. Regel: erst wenn der Passthrough stabil laeuft, als zuschaltbares
-Feature einbauen, und der Pflicht-Latenztest (`Code/HelmetControl/AR/README.md`)
-muss AUCH MIT laufender Aufnahme bestehen.
-
-**Rechtlicher Hinweis:** Auf Conventions gelten Foto-/Filmregeln, und gefilmte
-Personen haben Rechte am eigenen Bild. Versteckte Dauer-Aufnahmen in der Menge
-sind tabu - Kamera sichtbar deklarieren (Hinweis am Kostuem oder auf Nachfrage)
-und die Regeln der jeweiligen Con pruefen: `Convention-Regeln.md`.
+Die Passthrough-Demo schreibt keinen HUD-Mitschnitt. Der Pi 5 verwendet laut
+[Raspberry Pi zur Kamerasoftware](https://www.raspberrypi.com/documentation/accessories/camera-software.html)
+Software-Videoencoder. Ein spaeterer Mitschnitt braucht daher eine eigene
+Umsetzung und eine Last- und Waermeprobe. Beim vorhandenen Passthrough wird
+der Zeitstempel nach dem Kameraabruf gesetzt. Das Overlay verwendet das Alter
+dieses Frames vor der Ausgabe. Ein Warnbanner kann bei blockierter Kamera
+erscheinen, solange Programm und Anzeige weiterlaufen. Fuer den stationaeren
+Versuch direkte Sicht mechanisch wiederherstellen koennen. Details im
+[AR-Guide](Elektronik-AR-Display.md#5-kamera-passthrough-bleibt-ein-eigener-demonstrator).
 
 ## 5. Audio-Integration (Kurzfassung)
 
-Details in `Elektronik-Audio.md` - hier nur die Integrationsregeln:
+Wenn der geschlossene Helm die Stimme daempft, zuerst ein passendes
+Mundmikrofon und einen fertigen Sprachverstaerker erproben. Ein nach vorne
+abstrahlender Lautsprecher am Brust- oder Kragengitter haelt Abstand zum
+Mikrofon. Teste bei laufender Lueftung, ob Sprache verstaendlich bleibt,
+und ob du Stummtaste und Lautstaerke mit Handschuhen erreichst. Bei
+Rueckkopplung Position und Pegel pruefen.
 
-- **Nicht auf dem AR-Pi rechnen.** Der ist mit der Kamera ausgelastet; Audio-Latenz
-  ueber 30-50 ms wirkt beim Sprechen sofort unnatuerlich. Dedizierten
-  Arduino-Pitch-Shifter (Option B) oder fertiges Voice-Changer-Modul nutzen.
-- **Rueckkopplung vermeiden:** Lautsprecher an die Brust (nach aussen), Mikro dicht
-  vor den Mund im Helm. Nie Lautsprecher und Mikro zusammen in den Helm.
-- Lautstaerke auf der Con erst moderat testen - Hallen verstaerken anders als die
-  Werkstatt.
+Sounddateien und der Helmfunk-Effekt sind eigene Ausbauschritte. Fuer die
+Passthrough-Demo keinen gleichzeitigen Betrieb mit dem
+[Sprachskript](Elektronik-Sprachsteuerung.md) auf demselben Rechner einplanen.
+Die [Audio-Abnahmefolge](Elektronik-Audio.md#5-konkrete-abnahmefolge) hilft
+beim Vergleich mit und ohne Effekte.
 
 ## 6. Inbetriebnahme: Modul fuer Modul
 
-Grundsatz aus dem ElectronicsGuide gilt verschaerft: **Nie alle Module gleichzeitig
-erstmals einschalten.**
-
-1. Jedes Modul einzeln am Labornetzteil/USB testen (Strom messen, notieren)
-2. Schiene 2 aufbauen: LEDs + Luefter zusammen, Boost-Spitzenstrom messen
-3. Schiene 1 aufbauen: Pi + Display + Kamera, Latenztest, Waermetest 30+ Minuten
-4. Schiene 3 aufbauen: Audio, Rueckkopplungstest im geschlossenen Helm
-5. Alles zusammen aus den finalen Akkus: Gesamtstrom messen, gegen Budget pruefen
-6. Generalprobe in voller Montur 2+ Stunden (Hitze, Laufzeit) - Ergebnis als
-   Testreport dokumentieren (`Tests/README.md`)
+1. **Am Tisch.** Jedes gewaehlte Modul mit seiner vorgesehenen Versorgung
+   starten. Strom, Bedienung und Verhalten nach Abschalten und Neustart
+   notieren. Bei Licht die hellste vorgesehene Einstellung und die
+   Startanimation mitpruefen.
+2. **Im Rohbau.** Mit [Platzprobe und Bediencheck](Mjolnir-Elektronik.md#platzprobe-und-bedienung)
+   Halter, Kabel, Sicht und Griffwege pruefen. Dabei lieber eine Funktion
+   weglassen, wenn ihr Bedien- oder Servicezugang eine Schale blockiert.
+3. **Zusammen am Tisch und danach in Montur.** Komfort zuerst pruefen.
+   Dann Licht, Rechner und Audio einzeln zuschalten. Gemeinsame Last,
+   Stoergeraeusche, Waerme und Ausfaelle beobachten. In Montur die geprobten
+   Bewegungen und den stromlosen Ausstieg wiederholen. Messwerte und
+   Konfiguration in der [Abnahmevorlage](../../Tests/TestReports/Mjolnir-Abnahme.md)
+   festhalten.
 
 ### Einschaltreihenfolge am Con-Morgen
 
-1. Schiene 2 (Effekte) - Boot-Sequenzen pruefen
-2. Schiene 1 (Rechner) - HUD da? Latenz-Anzeige gruen?
-3. Schiene 3 (Audio) - kurzer Sprechtest
-4. POV-Cam zuletzt (Akkulaufzeit sparen)
+Nutze die Reihenfolge aus deiner Probe. Vor dem Schliessen des Helms
+Sicht, Entriegelung und die eingeplante Lueftung kontrollieren. Danach nur
+die fuer den Auftritt benoetigten Effekte einschalten, kurz sprechen und
+Stummtaste sowie Show-Aus pruefen. Aufnahme und Nebel bleiben bis zum
+vereinbarten Einsatz aus. Der [Messebetrieb](Mjolnir-Messebetrieb.md) trennt
+getragene Auftritte, ungetragene Vorfuehrung und Wartung.
 
 ## 7. Ausfall-Matrix (was passiert wenn X stirbt)
 
-| Ausfall | Effekt | Verhalten im Kostuem |
+| Ausfall | Womit du rechnen solltest | Aktion in der Probe |
 | --- | --- | --- |
-| Pi / AR | HUD weg, Warnbanner bzw. schwarz | Visor hochklappen (Notausblick), Rest laeuft weiter |
-| SensorFeeder | HUD ohne Heading/Akku-Anzeige | unkritisch, weiterlaufen |
-| Helm-Arduino | Visor-LEDs + Luefter aus | Luefter-Ausfall ernst nehmen: Pausenraum, Helm ab |
-| Duesen-Arduino | Ruecken-Effekte aus | unkritisch, Schiene 2 sonst unberuehrt |
-| Audio | Stimme nur gedaempft hoerbar | unkritisch, lauter sprechen |
-| Akku Schiene 1 | wie Pi-Ausfall | Hot-Swap oder auf Stufe A zurueckfallen |
-| Akku Schiene 2 | alle Effekte + LUEFTER aus | wie Luefter-Ausfall behandeln |
-
-Die zwei kritischen Faelle sind Passthrough-Ausfall (deshalb mechanischer
-Notausblick, Pflicht-Regeln in `Elektronik-AR-Display.md` Abschnitt 3) und
-Luefter-Ausfall im geschlossenen Helm (Hitzestau - siehe `Sicherheit.md`).
+| HUD oder Kamera-Passthrough | HUD kann dunkel oder eingefroren sein. Beim stationaeren Passthrough kann das Kamerabild samt Warnung fehlen. | Stehen bleiben, Optik wegklappen, Visier oeffnen oder Helm absetzen. Erst mit direkter Sicht weitergehen. |
+| SensorFeeder | Akkudaten koennen fehlen und Heading kann auf einem alten oder voreingestellten Wert stehen. | Anzeige ignorieren, bei Bedarf Versorgung am Geraet pruefen. |
+| Helm-Nano, Luefter oder Komfortversorgung | Je nach Aufbau fallen Luefter und Helmpixel gemeinsam aus. Beschlag kann die Sicht beeintraechtigen. | Bei Beschlag oder fehlender benoetigter Lueftung Helm oeffnen oder absetzen. Erst mit freier Sicht weitergehen. |
+| Licht oder Audio | Effekt fehlt, startet neu oder der geschlossene Helm daempft die Stimme. | Betroffenen Zweig abschalten. Fuer ein Gespraech gegebenenfalls Helm oeffnen. Komfort und Ausstieg separat pruefen. |
+| Nebler | Ausloesung oder Rueckmeldung kann ausbleiben. | Vorfuehrung stoppen, Originalbedienung am Geraet nutzen und den geprobten Ablauf mit Licht allein verwenden. |
 
 ## Verwandte Guides
 
-- AR-Display und Sicherheitsregeln: `Elektronik-AR-Display.md`
-- Schubduesen + Nebler: `Elektronik-Schubduesen.md`
-- Audio/Voice Changer: `Elektronik-Audio.md`
-- Strombudget und Batterien: `Elektronik-Strombudget.md`
-- Verdrahtung: `Elektronik-Verdrahtung.md` | Luefter: `Elektronik-Luefter.md`
-- Exoskelett (mechanischer V3-Teil): `Exoskelett.md`
-
-Das PMI-Nebelmodul nutzt seine eigene Originalversorgung und Originalbedienung. Die historischen 5-V-Schienenwerte enthalten dessen Leistungsbedarf nicht. Aktueller Aufbau: [Schubduesen](Elektronik-Schubduesen.md).
+- [Elektronik fuer den Kostuembau](Mjolnir-Elektronik.md) und [Einbauzonen](Mjolnir-Einbauplan.md)
+- [Strombudget](Elektronik-Strombudget.md), [Verdrahtung](Elektronik-Verdrahtung.md) und [Luftfuehrung](Elektronik-Luefter.md)
+- [Lichtmodule](Mjolnir-Lichtmodule.md), [Rueckeneffekte](Elektronik-Schubduesen.md) und [Audio](Elektronik-Audio.md)
+- [AR-Optik](Elektronik-AR-Display.md), [Autostart](Elektronik-Autostart.md) und [Ruestungstraeger](Exoskelett.md)

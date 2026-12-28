@@ -412,7 +412,7 @@ def bom_table(d):
         rows.append(f"| {c['ref']} | {c['value']} | {link} |")
     rows.extend(["", "Zusaetzlich: vier RGB-Stars mit sechs elektrisch getrennten Pads, vier",
         "echte Metallkuehlkoerper, passende Optik, kodierte Stecker/Zugentlastung,",
-        "separate Komfortquelle und 5-V-Luefter. Die bestehende", "[Licht-Einkaufsliste](https://github.com/Huskynarr/HaloCosplay/blob/feat/huskynarr-entry-system/Materials/Mjolnir-Licht-Einkauf.md) bleibt die",
+        "separate Komfortquelle und 5-V-Luefter. Die bestehende", "[Licht-Einkaufsliste](https://github.com/Huskynarr/HaloCosplay/blob/main/Materials/Mjolnir-Licht-Einkauf.md) bleibt die",
         "Mengen-/Budgetbasis; vorhandene Teile nicht nochmals addieren.", ""])
     return "\n".join(rows)
 

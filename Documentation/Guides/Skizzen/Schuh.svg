@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" role="img" aria-labelledby="name description">
+<title id="name">Schuh beim Abrollen</title><desc id="description">Die Zehenkappe bleibt vom hinteren Teil getrennt, sodass die Ballenfalte frei arbeitet. Kein Band läuft unter der Sohle.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#146884"/></marker></defs>
+<style>
+text{font:23px sans-serif;fill:#162f3c}.title{font:bold 28px sans-serif}.part,.ghost,.shell,.band,.join,.warn,.measure,.line{stroke:#243c47;stroke-width:3;stroke-linejoin:round;fill:none}
+.part{fill:#c5d3a6}.shell{fill:#c1dfeb}.ghost{stroke:#566e79;stroke-dasharray:8 7}.band{stroke:#aa531b;stroke-width:12}.join{stroke:#185f82;stroke-width:10}.warn{stroke:#b8461a;stroke-width:5}.measure{stroke:#146884;marker-start:url(#arrow);marker-end:url(#arrow)}
+</style>
+<rect width="800" height="440" rx="14" fill="#f3f6f7"/>
+<text class="title" x="30" y="46">Schuh beim Abrollen</text><path d="M30 66H770" stroke="#adbdc5" stroke-width="2"/>
+
+<path class="ghost" d="M94 313L101 182L244 162L380 205L493 235L669 240L723 264L731 314Z"/>
+<path class="shell" d="M79 299L246 295L483 305L728 290L731 315L663 337L520 342L255 329L80 332Z"/>
+<path class="part" d="M85 274L78 176L237 151L414 212L436 269L304 255L182 243L171 276Z"/>
+<path class="part" d="M505 282L518 221L657 226L724 251L737 274L669 288Z"/>
+<path class="band" d="M246 230L271 183M392 242L543 257"/>
+<path class="warn" d="M448 221L471 246L491 223"/>
+<path class="line" d="M110 184V131H55M465 217L428 137H349M651 222V139H700M260 205L239 99H153"/>
+<text x="31" y="117">Ferse</text><text x="149" y="92">Spannband</text>
+<text x="331" y="126">Ballenfalte</text><text x="586" y="126">Zehenkappe</text>
+<text x="140" y="395">Die Sohle bleibt über die ganze Länge frei.</text>
+</svg>

@@ -30,21 +30,25 @@
   function recalculate() {
     try {
       const totals = api.calculate(data);
-      const range = values => values.map(value => money.format(value)).join(' - ') + ' EUR';
+      const range = values => [...new Set(values.map(value => money.format(value)))].join(' - ') + ' EUR';
       element('base').textContent = range(totals.base_eur);
       element('reserved').textContent = range(totals.with_reserve_eur);
-      element('mass').textContent = number.format(totals.planned_worn_g / 1000) + ' kg';
+      const incomplete = totals.unknown_worn_mass_ids.length > 0;
+      const hasMass = data.items.some(item => item.worn && item.unit_mass_target_g !== null);
+      element('mass').textContent = incomplete && !hasMass ? 'Unbekannt' : number.format(totals.planned_worn_g / 1000) + ' kg';
       const difference = totals.planned_worn_g - data.wearable_target_g;
-      element('comparison').textContent = data.items.length === 0 ? 'Noch keine Positionen.' : difference === 0 ?
+      element('comparison').textContent = data.items.length === 0 ? 'Noch keine Positionen.' :
+        incomplete ? 'Der Vergleich mit dem Ziel ist erst mit allen getragenen Massen möglich.' :
+        !data.wearable_target_g ? 'Für einen Vergleich ein Massenziel eintragen.' : difference === 0 ?
         'Bekannte Planmasse entspricht dem Plan-Massenziel (' + number.format(data.wearable_target_g) + ' g).' :
-        'Bekannte Planmasse: ' + number.format(Math.abs(difference)) + ' g ' + (difference > 0 ? 'ueber dem' : 'unter dem') + ' Plan-Massenziel (' + number.format(data.wearable_target_g) + ' g).';
+        'Bekannte Planmasse: ' + number.format(Math.abs(difference)) + ' g ' + (difference > 0 ? 'über dem' : 'unter dem') + ' Plan-Massenziel (' + number.format(data.wearable_target_g) + ' g).';
       element('unknown').textContent = totals.unknown_worn_mass_ids.length ?
-        'Getragene Planmasse unvollstaendig. Ohne Masseneintrag: ' + totals.unknown_worn_mass_ids.join(', ') + '. Diese Positionen sind nicht in der Massensumme enthalten.' : '';
+        'Getragene Planmasse unvollständig. Ohne Masseneintrag: ' + totals.unknown_worn_mass_ids.join(', ') + '. Diese Positionen sind nicht in der Massensumme enthalten.' : '';
       element('errors').textContent = '';
       element('export').disabled = false;
     } catch (error) {
       element('errors').textContent = error.message;
-      ['base', 'reserved', 'mass'].forEach(id => {element(id).textContent = 'Eingaben pruefen';});
+      ['base', 'reserved', 'mass'].forEach(id => {element(id).textContent = 'Eingaben prüfen';});
       element('comparison').textContent = '';
       element('unknown').textContent = '';
       element('export').disabled = true;
@@ -109,7 +113,7 @@
   }
 
   function mayReplace() {
-    return !dirty || window.confirm('Nicht exportierte Aenderungen verwerfen und die Liste ersetzen?');
+    return !dirty || window.confirm('Nicht exportierte Änderungen verwerfen und die Liste ersetzen?');
   }
 
   element('reserve').addEventListener('input', event => {data.contingency_fraction = numericInput(event.target) / 100; changed(); recalculate();});
@@ -120,25 +124,29 @@
     changed(); render();
     element('items').lastElementChild.querySelectorAll('input')[1].focus();
   });
-  element('new').addEventListener('click', () => {if (mayReplace()) {replace(api.empty(), 'Neue Stueckliste'); message('Leere Liste angelegt. Plan-Massenziel und Positionen festlegen.');}});
-  element('sample').addEventListener('click', async () => {
+  element('new').addEventListener('click', () => {if (mayReplace()) {replace(api.empty(), 'Neue Stückliste'); message('Leere Liste angelegt. Plan-Massenziel und Positionen festlegen.');}});
+  for (const [id, file, label] of [
+    ['sample', 'Mjolnir-BOM.json', 'KONZEPTBEISPIEL / eigene Budgetansätze'],
+    ['hybrid', 'Hybrid-Beispiel.json', 'Hybrid-Beispiel / EVA und gedruckter Helm']
+  ]) element(id).addEventListener('click', async () => {
     if (!mayReplace()) return;
     const start = revision, token = ++loadToken;
-    element('sample').disabled = true;
+    element(id).disabled = true;
     try {
-      const response = await fetch('../../Materials/Mjolnir-BOM.json');
+      const response = await fetch('../../Materials/' + file);
       if (!response.ok) throw new Error('Beispieldatei nicht erreichbar.');
       const next = api.parse(await response.text());
       if (!stillCurrent(start, token)) return;
-      replace(next, 'KONZEPTBEISPIEL / eigene Budgetansaetze');
-      message('Konzeptbeispiel geladen. Mengen, Planmassen und Budgetansaetze sind unbestaetigte Beispielwerte; sie sind fuer das eigene Projekt anzupassen.');
+      replace(next, label);
+      message(id === 'hybrid' ? 'Hybrid-Beispiel geladen. Ersetze Mengen und Preise durch deine eigenen Werte. Trage das Gewicht der fertigen Rüstung in B18 ein.' :
+        'Konzeptbeispiel geladen. Passe Mengen, Planmassen und Beispielpreise an dein Projekt an.');
     } catch (error) {
       if (stillCurrent(start, token)) {
         if (window.HaloMonitoring) window.HaloMonitoring.captureException(error, 'budget-sample-load');
-        message(error.message + ' Alternativ die vorhandene JSON-Datei importieren. Fuer das Laden der Beispieldatei die Seite ueber einen lokalen HTTP-Server oeffnen.', true);
+        message(error.message + ' Alternativ die vorhandene JSON-Datei importieren. Für das Laden der Beispieldatei die Seite über einen lokalen HTTP-Server öffnen.', true);
       }
     }
-    finally {element('sample').disabled = false;}
+    finally {element(id).disabled = false;}
   });
   element('fog-add').addEventListener('click', async () => {
     const start = revision, token = ++loadToken;
@@ -152,7 +160,7 @@
       if (!stillCurrent(start, token)) return;
       data = api.appendModule(data, extra);
       changed(); render();
-      message('Nebelmodul ergaenzt; bisherige Positionen, Reserve und Massenziel bleiben erhalten. Beispiel fuer PMI-Cloud-Aufbau: Preise, unbekannte Massen und bereits vorhandene LED-Technik pruefen. Ersatzteile, Nachfuellfluid und Versand separat planen.');
+      message('Nebelmodul ergänzt. Bisherige Positionen, Reserve und Massenziel bleiben erhalten. Beispiel für PMI-Cloud-Aufbau: Preise, unbekannte Massen und bereits vorhandene LED-Technik prüfen. Ersatzteile, Nachfüllfluid und Versand separat planen.');
     } catch (error) {
       if (stillCurrent(start, token)) {
         if (!sourceLoaded && window.HaloMonitoring) window.HaloMonitoring.captureException(error, 'budget-fog-load');
@@ -167,12 +175,12 @@
     if (!file) return;
     const start = revision, token = ++loadToken;
     try {
-      if (file.size > 2 * 1024 * 1024) throw new Error('Datei ist groesser als 2 MiB.');
+      if (file.size > 2 * 1024 * 1024) throw new Error('Datei ist größer als 2 MiB.');
       const next = api.parse(await file.text());
       if (!stillCurrent(start, token)) return;
       if (!mayReplace()) return;
       replace(next, 'Import: ' + file.name);
-      message('Stueckliste importiert. Preise und Massen werden weiterhin als Planwerte behandelt.');
+      message('Stückliste importiert. Preise und Massen werden weiterhin als Planwerte behandelt.');
     } catch (error) {if (stillCurrent(start, token)) message('Import abgebrochen: ' + error.message, true);}
     finally {event.target.value = '';}
   });
@@ -183,7 +191,7 @@
       document.body.appendChild(anchor); anchor.click(); anchor.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       dirty = false;
-      message('JSON-Download gestartet. Die Datei enthaelt Planwerte und kann wieder importiert werden.');
+      message('JSON-Download gestartet. Die Datei enthält Planwerte und kann wieder importiert werden.');
     } catch (error) {message(error.message, true);}
   });
   window.addEventListener('beforeunload', event => {if (dirty) {event.preventDefault(); event.returnValue = '';}});

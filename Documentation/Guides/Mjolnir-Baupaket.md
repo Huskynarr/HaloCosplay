@@ -29,12 +29,12 @@ der [Bauoptionen](Mjolnir-Konfiguration.md):
 python3 tools/suit_project.py --profile build/MySuit.local.json --out build/MySuit-r1
 ```
 
-Ohne `--concept` werden fehlende Masse abgewiesen. Fuer eine vorlaeufige Planung
+Ohne `--concept` werden fehlende Messwerte abgewiesen. Fuer eine vorlaeufige Planung
 ist die Option moeglich; synthetische Ergaenzungen bleiben gekennzeichnet.
 Jede Revision benoetigt einen neuen Ausgabeordner. Ein bestehendes Paket wird
 nicht ueberschrieben. Nach einem Fehler bleibt ein angefangener Ordner mit
 `BUILD_INCOMPLETE.md` zur Diagnose erhalten und ist nicht als fertiges Paket zu
-verwenden. Eigene Masse, Kaufmodelle und Berichte unter `build/` halten.
+verwenden. Eigene Messwerte, Kaufmodelle und Berichte unter `build/` halten.
 
 ## 2. Inhalt und Entscheidungen
 
@@ -158,7 +158,7 @@ mit vorhandenen FOG-/Basispositionen abgleichen. Clamshell-Dateien und
    protokollieren. Gegenseite individuell anpassen.
 5. Sechs [Finishmuster](Mjolnir-Detailgestaltung.md) pruefen, Farb-/Glanzwirkung
    unter geplantem Licht vergleichen, erst dann die fertigen Schalen lackieren.
-6. Nebel gemaess [Nebelmodul](Elektronik-Schubduesen.md) integrieren; geplanter
+6. Falls vorgesehen, Nebel gemaess [Nebelmodul](Elektronik-Schubduesen.md) integrieren; geplanter
    Effekt und reale Veranstaltungsfreigabe bleiben getrennte Nachweise.
 7. Staender und Transport mit realen Massen pruefen, Packfolge und
    Vorfuehrung proben; [Messebetrieb](Mjolnir-Messebetrieb.md) fuer das

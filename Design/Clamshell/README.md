@@ -166,30 +166,47 @@ an der hinteren, ungerade an der vorderen Haelfte, je etwa 20 mm lang mit
 0,4 mm Spiel. Ein durchgehender Stift von 3 mm (`hinge_pin_d_mm`) verbindet sie;
 seine Laenge je Schale steht im Plan (`hinge_pins_mm`). Die Augen reichen ueber
 die Laenge, die beide Haelften gemeinsam haben, also nicht in den Freischnitt
-am Gelenk. Eine Kollisionspruefung im Modell zeigt ueber den ganzen Weg von 0
-bis 110 Grad keine Durchdringung der Haelften.
+am Gelenk. Die Scharnierwurzeln liegen auf einer durchgehenden, 6 mm
+breiten Auflage. Geschlossene und geoeffnete Exporte pruefen die Netzqualitaet.
+Der gesamte Schwenkweg muss mit den neuen Auflagen noch auf Kollisionen geprueft werden.
 
 Gedruckt ist davon nichts. Offen sind das Spiel am eigenen Drucker, die
 Sicherung des Stifts, die Haltbarkeit der Augen quer zur Schicht und ein
 Offenhalter. Torso und Helm haben Scharnieraugen gleicher Bauart; sie sind in
 den Abschnitten dort beschrieben.
 
-### Teilung zu langer Teile
+### H2C mit 0,4-mm-Duese und PETG
 
-`split_z_mm` und `split_keep` teilen eine Schalenhaelfte an einer
-Ueberlappungsfuge: Das untere Stueck traegt die innere Wandhaelfte 15 mm
-(`split_lap_mm`) weiter, das obere die aeussere. `PrintPlan.csv` schlaegt fuer
-jedes zu lange Teil eine Hoehe vor, 25 mm ueber der Mitte, damit die Fuge die
-Verschlussflaeche nicht trifft.
+Vom Projektverzeichnis aus die Demo erzeugen. Das Arbeitsmass von 290 x 310 x 310 mm
+laesst Platz am Rand. Die 46 Dateien sind Proben fuer die Klappschalen. Die
+[separate Ruestungsvariante](../Armor/README.md) hat andere Naehte und Achsen.
 
 ```bash
-openscad --hardwarnings -D 'segment="thigh"' -D 'piece="front"' -D 'split_z_mm=215' -D 'split_keep="lower"' -o thigh_front_lower.stl LegModule.scad
-openscad --hardwarnings -D 'piece="door"' -D 'split_z_mm=240' -D 'split_keep="upper"' -o door_upper.stl TorsoModule.scad
+python3 tools/suit_clamshell.py --profile Design/Parametric/Profiles/Demo.json --concept \
+  --build-volume 290 310 310 --out build/ClamshellDemo
+python3 tools/suit_h2c.py --clamshell build/ClamshellDemo --out build/H2C/Clamshell
 ```
 
-Die Fuge wird geklebt. Klebstoff, Festigkeit der Klebung und der Verzug beider
-Stuecke sind nicht untersucht; eine Fuge quer durch ein Scharnierauge ist zu
-vermeiden.
+In `Teile.csv` steht die Zuordnung der realen STL-Exporte. Die hinteren
+Oberschenkelhaelften sind einschliesslich der Laschen 317 mm hoch und werden
+deshalb ebenfalls geteilt. Die Schuhabdeckung besteht aus Zehen- und
+Fersenteil (`shoe_section="toe"` und `"heel"`). Ihre gerade Stosskante vor
+dem Knoechel hat keine Ueberlappung. Die Traegerplatte bleibt ein separater
+Plattenzuschnitt. Die zwei Schienen pro Seite sind baugleich.
+
+Fuer Bein und Torso legt `PrintPlan.csv` die Trennung zwischen zwei
+Scharnierrollen. Die Hoehe bezieht sich auf die lokale Schale. Das gilt auch
+bei einem zurueckgeschnittenen Knieende. In der Demo liegen die Schnitte am
+Oberschenkel bei 217,1429 mm, vorn am Schienbein bei 207,6923 mm und am
+Torso bei 258 mm. Bei anderen Massen den Plan neu berechnen.
+
+An der Ueberlappung reicht die innere Wand des unteren Teils knapp 15 mm in
+das obere Teil. Zwischen den beiden Wandhaelften sind nominell 0,2 mm
+radiales Spiel vorgesehen. Zuerst kurze Abschnitte beider Gegenstuecke
+drucken, den Grat an der ersten Schicht pruefen und trocken zusammenstecken.
+Bei Widerstand die Ursache am Probestueck messen. Die Scharnierbohrung muss
+nach dem Fuegen frei bleiben. Verzug, Klebung und Haltbarkeit sind offen.
+Siehe [H2C-Pruefprotokoll](../Armor/H2C.md).
 
 ### Verschluss und Laschen
 
@@ -250,12 +267,12 @@ laengsten Kante zu teilen waere, Schalenvolumen und geschaetzte Masse.
 
 ```bash
 python3 tools/suit_clamshell.py --profile Design/Parametric/Profiles/Demo.json --concept \
-  --build-volume 325 320 325 --density 1.24 --out build/ClamshellDemo-r1
+  --build-volume 300 320 320 --density 1.24 --out build/ClamshellDemo-r1
 ```
 
-Bauraum und Dichte sind Eingaben. Die Voreinstellung (325 x 320 x 325 mm,
-1,24 g/cm3 fuer PLA) ist eine Annahme; den nutzbaren Bauraum am eigenen Drucker
-pruefen. Mit den Demo-Werten passen 26 von 34 Teilen. Zu lang sind die
+Bauraum und Dichte sind Eingaben. Die Voreinstellung (300 x 320 x 320 mm,
+1,24 g/cm3 fuer PLA) dient der groben Planung. Fuer PETG die Dichte des
+eigenen Filaments einsetzen. Die Slicerschaetzung steht im H2C-Pruefprotokoll. Mit den Demo-Werten passen 26 von 34 Teilen. Zu lang sind die
 vorderen Oberschenkel- und Schienbeinhaelften sowie Tueren und Rueckenfluegel
 des Torsos; sie waeren je einmal zu teilen. Die Schalen wiegen nach dieser
 Rechnung zusammen etwa 9,0 kg: Torso 3,0 kg, je Bein 2,0 kg, je Arm 0,7 kg,
