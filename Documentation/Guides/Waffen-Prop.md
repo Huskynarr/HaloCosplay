@@ -9,7 +9,9 @@ Die [Vorlagen fuer sechs Requisiten](../../web/modelle/#requisiten)
 lassen sich auf A4 ausdrucken. Beginne beim Schwert mit der Seite,
 die den Griff zeigt. Die 100-mm-Linie muss nach dem Druck stimmen.
 Fuer den Auftritt bleibst du bei weichem EVA. Die starren CAD-Bausaetze
-sind fuer die Ausstellung gedacht.
+sind fuer die Ausstellung gedacht. Im
+[Bauplan des Energieschwerts](../../web/modelle/dateien/schwert-bauplan.pdf)
+siehst du den Verlauf der beiden Arme und die versetzten Fugen.
 
 Die Entwuerfe hier sind **funktionslose Foto- und Buehnenrequisiten**.
 Verwende weiche, abgerundete Formen ohne harte Kerne, spitze Einsaetze,

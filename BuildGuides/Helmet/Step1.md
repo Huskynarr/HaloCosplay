@@ -24,6 +24,12 @@ listet ein Chief-Paket von Galactic Armory in Varianten mit und ohne Helm.
 Pruefe bei deiner Datei, welche Schalenteile, Verbinder und Visierhilfen
 vorliegen. Innenmasse und Visierkontur am importierten Modell abnehmen.
 
+**Visier selbst modellieren.** Im [Blender-Tutorial zum Master-Chief-Helm](https://www.youtube.com/watch?v=M8Yus7f_OAQ)
+zeigt Masterj2001 in Folge 1, wie die Form des Visiers entsteht.
+Vergleiche zuerst die Unterkante mit der Augenlinie deiner Vorlage.
+Die [Zeitmarken und die Papierprobe](../../Documentation/References/Inspirationen.md#master-chiefs-visier-in-blender-modellieren)
+helfen dir, diese Kante am eigenen Helm zu pruefen.
+
 ## Skalierung und Vorbereitung
 
 [![Die Augenlinie und der Blick zum Boden verlaufen durch das Visier. Brille und Polster brauchen eigenen Platz.](../../Documentation/Guides/Skizzen/Helm.svg)](../../Documentation/Guides/Skizzen/Helm.svg)

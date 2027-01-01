@@ -10,7 +10,8 @@ Repository: https://github.com/Huskynarr/HaloCosplay
 
 ## Figuren, Requisiten und Fahrzeuge
 
-- [CAD-Modelle, STL und A4-Schablonen](https://huskynarr.is-a.dev/HaloCosplay/web/modelle/)
+- [Erstes Projekt mit Papier und EVA](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/erster-bau/)
+- [Bebilderte Bauplaene, CAD-Modelle, STL und A4-Schablonen](https://huskynarr.is-a.dev/HaloCosplay/web/modelle/)
 - [Master Chief und Mark VII](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/mark-vi-mark-vii/)
 - [Der Gebieter aus Halo 2 Anniversary](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/gebieter/)
 - [Energieschwert, Needler und weitere Requisiten](https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/requisiten/)

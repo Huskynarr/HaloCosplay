@@ -153,6 +153,7 @@ function pages(records = []) {
   });
   const contents = headings.map(group => `<li><a href="#${guide.slug(group)}">${escape(group)}</a></li>`).join('\n');
   result.set('index.html', documentHtml(index, `<h1>${index.title}</h1><p>${index.description}</p>
+<p><a href="erster-bau/">Erstes Cosplay? Eine Unterarmplatte mit Papier und Schere bauen</a></p>
 <nav aria-label="Bauaufgaben"><ul class="topic-links">${routes.join('\n')}</ul></nav>
 <details class="contents"><summary>Zum Kapitelverzeichnis</summary><ul>${contents}</ul></details>
 <p><a href="../werkstatt/">Schnittmuster, Materialrechner und Bauprotokoll</a></p>

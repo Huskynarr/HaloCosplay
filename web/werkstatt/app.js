@@ -9,6 +9,10 @@
       if (link === current) link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
     }
+    if (location.hash === '#erste-platte' && piece.value !== 'open') {
+      piece.value = 'open';
+      piece.onchange();
+    }
     if (location.hash) el('tabs').scrollIntoView();
   }
   window.addEventListener('hashchange', route);
@@ -17,9 +21,12 @@
 
   const piece = el('piece');
   const sections = [...el('paper').querySelectorAll('[data-piece]')];
+  const inputGroup = value => value === 'open' ? 'forearm' : value;
   function selectPiece() {
+    el('open-tips').hidden = piece.value !== 'open';
+    el('round-tips').hidden = piece.value === 'open';
     for (const section of sections) {
-      section.hidden = section.disabled = section.dataset.piece !== piece.value;
+      section.hidden = section.disabled = section.dataset.piece !== inputGroup(piece.value);
     }
   }
 
@@ -29,21 +36,23 @@
       arm:[[v.armA,v.armB],[v.armHeight]],
       calf:[[v.calfA,v.calfB,v.calfC],[v.calfLower,v.calfUpper]],
       thigh:[[v.thighA,v.thighB],[v.thighHeight]]
-    }[piece.value];
-    const pages = patternPages(rings,distances);
+    }[inputGroup(piece.value)];
+    const open = piece.value === 'open';
+    const pages = open ? openPlate(v.a,v.b,v.height) : patternPages(rings,distances);
     el('preview').replaceChildren();
     el('downloads').replaceChildren();
     el('print-actions').hidden = !pages;
+    if (open && !pages) return 'Diese Platte passt nicht auf A4. Prüfe, ob die Umfänge in Millimetern stimmen. Zeichne auf größerem Papier die halben Umfänge als Breiten ein.';
     if (!pages) return 'Die Bahn passt nicht auf A4. Prüfe die Messwerte und verbinde die Ringe auf größerem Papier.';
     const name = piece.selectedOptions[0].textContent;
     for (const [i,panel] of pages.entries()) {
       const {a,b,height,from,to,path,count,y,slant,first} = panel;
-      const title = name + ' · ' + from + '–' + to + ' · ' + count + ' gleiche Bahnen · Blatt ' + (i+1) + '/' + pages.length;
+      const title = open ? 'Unterarm offen · 1 Platte · A zur Hand, B zum Ellenbogen' : name + ' · ' + from + '–' + to + ' · ' + count + ' gleiche Bahnen · Blatt ' + (i+1) + '/' + pages.length;
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" role="img" aria-label="${title}">
         <rect width="210" height="297" fill="white"/>
         <g fill="#152e3d" font-family="sans-serif" font-size="4">
           <text x="15" y="16" font-weight="bold" font-size="5">${title}</text>
-          <text x="15" y="24">${from} ${mm(a)} · ${to} ${mm(b)} · Abstand ${mm(height)} · ohne Nahtzugabe</text>
+          <text x="15" y="24">${open ? `Breite A ${mm(a/2)} · Breite B ${mm(b/2)} · Länge ${mm(height)}` : `${from} ${mm(a)} · ${to} ${mm(b)} · Abstand ${mm(height)} · ohne Nahtzugabe`}</text>
           <path d="${path}" fill="none" stroke="#132b39" stroke-width=".32"/>
           <path d="M105 ${y}v${slant}" stroke="#526b74" stroke-dasharray="3 2" stroke-width=".25"/>
           <text x="105" y="${y-3}" text-anchor="middle">${first === 'A' ? from : to}</text>
@@ -59,6 +68,7 @@
       button.onclick = () => download(name + '-' + from + '-' + to + '.svg',svg,'image/svg+xml');
       el('downloads').append(button);
     }
+    if (open) return 'Eine Platte. Breite an der Hand ' + mm(v.a/2) + ', am Ellenbogen ' + mm(v.b/2) + ', Länge ' + mm(v.height) + '.';
     return pages[0].count + ' Bahnen je Abschnitt. ' + pages.map(p =>
       p.from + '–' + p.to + ' hat eine Längskante von ' + mm(p.slant) + '.').join(' ');
   }
@@ -213,7 +223,7 @@
       const project = JSON.parse(await file.text());
       if (![1,2].includes(project.version) || !Array.isArray(project.entries) || project.entries.length > 100) throw Error();
       const selected = project.version === 1 ? 'forearm' : project.piece;
-      if (!sections.some(section => section.dataset.piece === selected)) throw Error();
+      if (!sections.some(section => section.dataset.piece === inputGroup(selected))) throw Error();
       const values = [];
       for (const id of names) for (const input of fields(id)) {
         const legacy = project.version === 1 && id === 'paper' && input.closest('fieldset').dataset.piece !== 'forearm';

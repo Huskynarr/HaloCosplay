@@ -13,6 +13,11 @@ import subprocess
 from string import Template
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
+if __package__:
+    from . import bauplan
+else:
+    import bauplan
+
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parents[1] / "web/modelle"
 GROUPS = json.loads((HERE / "Katalog.json").read_text(encoding="utf-8"))
@@ -53,7 +58,9 @@ def evaluate(get, key):
             and len(mesh) == 84 + 50 * part["triangles"]
             and part["triangles"] == int.from_bytes(mesh[80:84], "little")
             and list(map(float, (bill[c + " mm"] for c in "XYZ"))) == part["size"]
-            and all(0 < size <= limit for size, limit in zip(part["size"], (290, 310, 310)))
+            and all(
+                0 < size <= limit for size, limit in zip(part["size"], (290, 310, 310))
+            )
             and not result["Hinweis"]
             and result["Studio"].startswith("BambuStudio-")
             and int(result["Zeit_s"]) > 0
@@ -67,15 +74,60 @@ def evaluate(get, key):
     )
 
 
+def project_notes(key):
+    """Include just the relevant fitting notes in each offline kit."""
+    text = (HERE / "Montage.txt").read_text(encoding="utf-8").strip()
+    common, details = text.split("\nMontage nach Bauteil\n")
+    sections = {
+        item.split(".", 1)[0]: item.strip() for item in details.split("\n* ")[1:]
+    }
+    if key.endswith("-helm"):
+        section = "Helm"
+    elif key in ("schuhe", "probe"):
+        section = "Schuhe"
+    elif key in ("ghost", "warthog"):
+        section = "Fahrzeuge"
+    elif key.endswith(("-arme", "-beine", "-torso")):
+        section = "R\u00fcstung und Schuhe"
+    else:
+        section = "Requisiten"
+    return sections[section], common.strip()
+
+
 def instructions(group, title, first, info):
+    material, start, steps = bauplan.resolve(info)
+    notes, printing = project_notes(info["key"])
     lines = [
         title,
         "=" * len(title),
         "",
+        "Bauplan.pdf zeigt die Reihenfolge. Orange Teile kommen neu hinzu.",
+        "Die Zeichnungen im Bauplan sind nicht ma\u00dfstabsgerecht.",
+        "Die Beispielmodelle sind digital gepr\u00fcft. Druck und Tragetest stehen aus.",
+        "",
+        "Bereitlegen",
+        material,
+        "",
+        "Erste Probe",
+        start,
+        bauplan.legend(info["key"]),
+    ]
+    for n, (heading, names, action, check, _) in enumerate(steps, 1):
+        lines += [
+            "",
+            f"{n}. {heading}",
+            ", ".join(name + ".stl" for name in names),
+            action,
+            "Probe - " + check,
+        ]
+    lines += [
+        "",
+        "Hinweise zum Projekt",
         group["intro"],
         first,
+        notes,
         "",
-        (HERE / "Montage.txt").read_text(encoding="utf-8").strip(),
+        printing,
         "",
         "Teile in Montagelage",
         "---------------------",
@@ -86,7 +138,9 @@ def instructions(group, title, first, info):
     lines.extend(a + " / " + b for a, b in info["contacts"])
     lines += [
         "",
-        "https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/" + group["guide"] + "/",
+        "https://huskynarr.is-a.dev/HaloCosplay/web/anleitungen/"
+        + group["guide"]
+        + "/",
         "",
     ]
     return "\n".join(lines).encode("utf-8")
@@ -101,8 +155,9 @@ def package(source, dest, group, item):
 
     info = json.loads(read("Montage.json"))
     evaluate(read, key)
-    files = ["Montage.json", "Teile.csv", "H2C.csv", key + ".step"]
+    files = ["Bauplan.pdf", "Montage.json", "Teile.csv", "H2C.csv", key + ".step"]
     files += ["STL/" + p["name"] + ".stl" for p in info["parts"]]
+    shutil.copyfile(folder / "Bauplan.pdf", dest / (key + "-bauplan.pdf"))
     pdf = folder / "Schablonen.pdf"
     if pdf.exists():
         files.append(pdf.name)
@@ -144,8 +199,17 @@ def card(dest, group, item):
         parts = part_list(info["parts"], read_csv(archive.read("H2C.csv")))
         if archive.read("Liesmich.txt") != instructions(group, title, first, info):
             raise ValueError("Montagehinweise veraltet: " + key)
+        drawing = archive.read("Bauplan.pdf")
+        if (
+            drawing != (dest / (key + "-bauplan.pdf")).read_bytes()
+            or bauplan.signature(info, title).encode() not in drawing
+        ):
+            raise ValueError("Bauplan: " + key)
         pdf = "Schablonen.pdf" in archive.namelist()
-        if pdf and archive.read("Schablonen.pdf") != (dest / (key + ".pdf")).read_bytes():
+        if (
+            pdf
+            and archive.read("Schablonen.pdf") != (dest / (key + ".pdf")).read_bytes()
+        ):
             raise ValueError("Schablonen: " + key)
     url = "dateien/" + key
     title = escape(title)
@@ -161,11 +225,12 @@ def card(dest, group, item):
         f'''<article id="{key}">
 <div class="frame"><img src="{url}.png" width="1050" height="700" loading="lazy" alt="{title} in Montagelage"></div>
 <h3>{title}</h3>
-<p>{escape(first)}</p>
+{bauplan.html(bauplan.resolve(info), key)}
 <p class="stats">{count} Teile &middot; ca. {grams:.0f} g PETG &middot; {hours} h {minutes:02} min</p>
 {parts}
 <div class="actions">
-<a class="btn btn-accent" href="{url}.zip" download aria-label="ZIP f&uuml;r {title}, {size}">ZIP &middot; {size}</a>
+<a class="btn btn-accent" href="{url}-bauplan.pdf" aria-label="Bauplan f&uuml;r {title} (PDF)">Bauplan (PDF)</a>
+<a href="{url}.zip" download aria-label="ZIP f&uuml;r {title}, {size}">ZIP &middot; {size}</a>
 {paper}
 <a href="{url}.glb" download aria-label="3D-Datei f&uuml;r {title}">GLB</a>
 </div></article>''',
@@ -179,8 +244,16 @@ def suit_totals(records):
         ("gebieter", "Gebieter"),
     ]:
         limbs = "gebieter" if kind == "gebieter" else "chief"
-        keys = [kind + "-helm", kind + "-torso", limbs + "-arme", limbs + "-beine", "schuhe"]
-        count, grams, seconds = (sum(column) for column in zip(*(records[key] for key in keys)))
+        keys = [
+            kind + "-helm",
+            kind + "-torso",
+            limbs + "-arme",
+            limbs + "-beine",
+            "schuhe",
+        ]
+        count, grams, seconds = (
+            sum(column) for column in zip(*(records[key] for key in keys))
+        )
         yield title, count, grams, seconds
 
 
@@ -194,6 +267,8 @@ def materials(records):
 
 
 def render(site, write_csv=False):
+    if bauplan.PLANS.keys() != {item[0] for group in GROUPS for item in group["items"]}:
+        raise ValueError("Bauplaene und Katalog stimmen nicht ueberein")
     sections, links = [], []
     records = {}
     for group in GROUPS:
@@ -261,4 +336,6 @@ if __name__ == "__main__":
             ],
             check=True,
         )
-    (args.site / "index.html").write_text(render(args.site, write_csv=True), encoding="utf-8")
+    (args.site / "index.html").write_text(
+        render(args.site, write_csv=True), encoding="utf-8"
+    )

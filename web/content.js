@@ -3,6 +3,7 @@
 function chapter(title, name, sub) {
   return {title, file: name.includes('/') ? name : 'Documentation/Guides/' + name + '.md', sub};
 }
+const beginner = chapter('Erstes Teil ohne Vorkenntnisse', 'Einsteiger', 'Papier, Schere, EVA und Klett');
 const start = chapter('Erste Passprobe aus Papier', 'Start-Hier', 'Unterarm und Handschuh');
 const reference = chapter('Master Chief oder Mark VII?', 'Authentizitaet-Referenz', 'Halo Infinite, Vorlagen und Farbvergleich');
 const measuring = chapter('Körpermaße und Messblatt', 'Mjolnir-Massanpassung');
@@ -82,14 +83,14 @@ const CONTENT = {
       name: "Bauteile und Vorlagen",
       items: [
         { title: "Rüstungsteile", file: "ruestungsteile", sub: "Bauteile, Material und Anleitungen" },
-        chapter('Inspirationen', 'Documentation/References/Inspirationen.md', 'Mark V, Stiefel, TPU, Handschuh, Iron Man, Iron Doom, SolidCraft, PartBuddy und Elektronik'),
+        chapter('Inspirationen', 'Documentation/References/Inspirationen.md', 'Blender, Masterj2001, Visier, Mark V, Stiefel, TPU, Handschuh, Iron Man, Iron Doom, SolidCraft, PartBuddy und Elektronik'),
         { title: "Offizielle Cosplay-Guides", file: "cosplay-guides", sub: "Mark VII aus Halo Infinite, Ansichten und Details" },
       ],
     },
     {
       name: "Planung",
       items: [
-        start, parts, setup, measuring,
+        beginner, start, parts, setup, measuring,
         chapter('Fragen vor dem ersten Bau', 'Support/FAQ.md'),
         chapter('Systementwurf', 'Mjolnir-Systementwurf'),
         chapter('Prototypen planen', 'BuildGuides/Armor/Mjolnir-Prototypen.md'),
@@ -205,16 +206,17 @@ const SHOPPING_FILES = new Set([
 // Published reading pages. Each topic has one address across all four paths.
 const articleGroups = {
   'Figuren, Requisiten und Fahrzeuge': [
-    ['mark-vi-mark-vii', 'Authentizitaet-Referenz', 'Mark VI oder Mark VII als Cosplay-Vorlage?', 'Vergleiche Master Chief und deinen eigenen Spartan aus Halo Infinite. Teste Schulterform und Markierungen und finde die passenden Seiten im Mark-VII-Guide.', '2026-12-26'],
-    ['gebieter', 'Gebieter', 'Der Gebieter als Cosplay aus Halo 2 Anniversary', 'Zeichne das Kopfprofil des Sangheili auf Karton. Prüfe mit vier Papierkiefern, wie viel du siehst und wo der Helm beim Drehen die Schulter berührt.', '2026-12-26'],
-    ['requisiten', 'Waffen-Prop', 'Energieschwert, Needler und weitere Halo-Requisiten', 'Teste den Griff mit Handschuh und Armschale. Plane weiche Attrappen aus EVA-Foam für Fotos und kläre vor dem Bau die Regeln deiner Veranstaltung.', '2026-12-26'],
-    ['fahrzeuge', 'Fahrzeuge', 'Ghost und Warthog als Halo-Modelle bauen', 'Übertrage die Proportionen des Covenant Type-32 Ghost und des Warthog auf Karton. Baue Standmodelle und finde den Kamerawinkel für deine Fotoszene.', '2026-12-26'],
+    ['mark-vi-mark-vii', 'Authentizitaet-Referenz', 'Mark VI oder Mark VII als Cosplay-Vorlage?', 'Vergleiche Master Chief und deinen eigenen Spartan aus Halo Infinite. Teste Schulterform und Markierungen und finde die passenden Seiten im Mark-VII-Guide.', '2026-12-28'],
+    ['gebieter', 'Gebieter', 'Der Gebieter als Cosplay aus Halo 2 Anniversary', 'Zeichne das Kopfprofil des Sangheili auf Karton. Prüfe mit vier Papierkiefern, wie viel du siehst und wo der Helm beim Drehen die Schulter berührt.', '2026-12-28'],
+    ['requisiten', 'Waffen-Prop', 'Energieschwert, Needler und weitere Halo-Requisiten', 'Teste den Griff mit Handschuh und Armschale. Plane weiche Attrappen aus EVA-Foam für Fotos und kläre vor dem Bau die Regeln deiner Veranstaltung.', '2026-12-28'],
+    ['fahrzeuge', 'Fahrzeuge', 'Ghost und Warthog als Halo-Modelle bauen', 'Übertrage die Proportionen des Covenant Type-32 Ghost und des Warthog auf Karton. Baue Standmodelle und finde den Kamerawinkel für deine Fotoszene.', '2026-12-28'],
     ['instagram', 'Documentation/References/Instagram.md', 'Halo-Cosplay auf Instagram nach Bauteil und Motiv', 'Finde Vorbilder für den Gebieter, Spartan-Rüstungen, Schuhabdeckungen, Requisiten und Fahrzeuge. Mit Links zu den Beiträgen und passenden Werkstattproben.', '2026-12-26'],
   ],
   'Einstieg und Planung': [
-    ['unterarmschale', 'Start-Hier', 'Erste Unterarmschale aus Papier bauen', 'Mit der A4-Druckvorlage prüfst du am Unterarm, wie lang deine Schiene sein darf und ob du für den Handschuh eine seitliche Öffnung brauchst.'],
+    ['erster-bau', 'Einsteiger', 'Halo-Cosplay für Anfänger mit Papier und EVA-Foam', 'Baue deine erste Unterarmplatte mit Schere und Klett. Mit Messbeispiel, A4-Schnittmuster und optionaler Gurtprobe für den 3D-Druck mit PETG.', '2026-12-28'],
+    ['unterarmschale', 'Start-Hier', 'Erste Unterarmschale aus Papier bauen', 'Mit der A4-Druckvorlage prüfst du am Unterarm, wie lang deine Schiene sein darf und ob du für den Handschuh eine seitliche Öffnung brauchst.', '2026-12-28'],
     ['master-chief-ruestung', 'Komplett-Walkthrough', 'Master-Chief-Rüstung Schritt für Schritt bauen', 'Stimme Helm, Brust, Schultern und Beine aufeinander ab. Die Anprobe zeigt vor dem Lackieren, wo beim Sitzen oder Greifen Platz fehlt.'],
-    ['inspirationen', 'Documentation/References/Inspirationen.md', 'Inspirationen für dein Halo-Cosplay', 'So testest du Stiefel, Armbewegung und Rückenplatten vor dem 3D-Druck. Mit Vorlagen für Spartans, den Gebieter und Requisiten sowie Quellen für CAD und Elektronik.', '2026-12-26'],
+    ['inspirationen', 'Documentation/References/Inspirationen.md', 'Inspirationen für dein Halo-Cosplay', 'Modelliere Master Chiefs Visier mit dem Blender-Tutorial oder teste die Öffnung auf Papier. Weitere Ideen für Stiefel, Handschuhe und Rückenplatten.', '2026-12-28'],
     ['foam-oder-3d-druck', 'Varianten', 'EVA-Foam oder 3D-Druck für die Rüstung?', 'Vergleiche Foam, Druck und Hybridbau für Helm, Schulter, Unterarm und Knie. So findest du den passenden Einstieg in die Bauwege V1 bis V4.'],
     ['kosten', 'Kosten', 'Was kostet eine Halo-Rüstung?', 'Berechne an Beispielen für Schaumstoff und Filament, was du verbrauchst und was du tatsächlich kaufen musst. Berücksichtige Werkzeug und Fehlversuche.'],
     ['bauzeit', 'Zeitplan', 'Wie lange dauert der Bau einer Cosplay-Rüstung?', 'Plane am Beispiel zweier Unterarmschalen, wie sich Handarbeit, Druckzeit, Liefertermine und Wartezeiten auf deinen Kalender auswirken.'],
@@ -236,12 +238,12 @@ const articleGroups = {
     ['stl-dateien', 'Resources/STL-Quellen.md', 'STL-Dateien für Master Chief und Mark VII auswählen', 'Vergleiche den Lieferumfang von Helm und Rüstung, prüfe die Nutzungsbedingungen und kontrolliere Maßstab und Bauteile beim Import.'],
   ],
   'Helm, Rüstung und Befestigung': [
-    ['helm', 'BuildGuides/Helmet/Step1.md', 'Halo-Helm bauen und das Visier anpassen', 'Teste Kopfdurchlass, Augenhöhe und Sicht mit einfachen Schablonen. Plane Teilung, Visierauflage und Polster für deine Helmschale.'],
+    ['helm', 'BuildGuides/Helmet/Step1.md', 'Halo-Helm bauen und das Visier anpassen', 'Teste Kopfdurchlass, Augenhöhe und Sicht mit einfachen Schablonen. Plane Teilung, Visierauflage und Polster für deine Helmschale.', '2026-12-28'],
     ['helminnenraum', 'BuildGuides/Helmet/Step2.md', 'Helm auspolstern und Einbauten prüfen', 'Stimme Polster, Visier und Lackierung aufeinander ab. Prüfe bei optionaler Beleuchtung, Lüftung und Anzeige auch die Sicht und das Absetzen.'],
     ['torso', 'BuildGuides/Armor/Step1.md', 'Torso und Gliedmaßen für die Rüstung anpassen', 'Markiere Gelenke und Gurtpositionen auf dem Unteranzug. Teste mit Karton und kurzen Druckproben, wo deine Schalen Bewegungsraum brauchen.'],
     ['montage', 'BuildGuides/Armor/Step2.md', 'Gedruckte Rüstungsteile montieren', 'Setze die Rohteile zusammen und prüfe vor dem Finish, wie Schulter, Brust, Knie und Schienbein beim Anziehen und Bewegen zusammenspielen.'],
     ['befestigung', 'Unteranzug-Befestigung', 'Rüstung am Unteranzug und an Gurten befestigen', 'Finde die Gurtführung für Brust und Beine, hänge Schulter und Oberarm getrennt auf und teste die Verschlüsse mit Handschuhen.'],
-    ['schuhabdeckung', 'Materials/Shoes.md', 'Schuhabdeckungen für die Halo-Rüstung bauen', 'Passe Zehenkappe und Ferse an deinen Schuh an. Teste mit einer Papierprobe die Ballenfalte und vergleiche Klett und Magnet an der Zierlasche.', '2026-12-26'],
+    ['schuhabdeckung', 'Materials/Shoes.md', 'Schuhabdeckungen für die Halo-Rüstung bauen', 'Passe Zehenkappe und Ferse an deinen Schuh an. Teste mit einer Papierprobe die Ballenfalte und vergleiche Klett und Magnet an der Zierlasche.', '2026-12-28'],
     ['einstieg', 'Mjolnir-Einstieg', 'Einstieg und Verschlüsse der Rüstung planen', 'Plane die Öffnung von Torso, Armen und Beinen. Prüfe am Muster, ob Hände, Kopf und Schuhe beim Anziehen genug Platz haben.'],
     ['anziehen', 'Mjolnir-Selbstanziehen', 'Die Rüstung selbst anziehen und ablegen', 'Teste Verschlüsse mit der freien Hand, lege die Reihenfolge der Schalen fest und probiere das Abnehmen der letzten Armschiene.'],
     ['details', 'Mjolnir-Detailgestaltung', 'Panellinien und Details der Halo-Rüstung übertragen', 'Vergleiche deine Vorlage mit Helm, Brustpanzer und Gliedmaßen. Plane Fugen, weiche Übergänge und sichtbare Markierungen vor dem Lackieren.'],
@@ -254,7 +256,7 @@ const articleGroups = {
     ['lackierung', 'Lackierung-Finishing', 'Rüstung lackieren und Gebrauchsspuren malen', 'Bereite gedruckte Schalen und flexiblen EVA-Foam für den Lack vor. Vergleiche Farbproben und setze Schatten und Kantenabrieb nach der Spielvorlage.'],
   ],
   'Licht, Ton und Anzeige': [
-    ['elektronik', 'Mjolnir-Elektronik', 'Lüfter, Licht und Ton im Cosplay planen', 'Teste die Einbauorte im Rohbau mit Attrappen. Prüfe, ob du Schalter und Stecker erreichst und den Helm ohne Hilfe der Elektronik absetzen kannst.'],
+    ['elektronik', 'Mjolnir-Elektronik', 'Lüfter, Licht und Ton im Cosplay planen', 'Teste die Einbauorte im Rohbau mit Attrappen. Prüfe, ob du Schalter und Stecker erreichst und den Helm ohne Hilfe der Elektronik absetzen kannst.', '2026-12-28'],
     ['hud', 'Elektronik-HUD', 'Ein HUD im Halo-Helm planen und prüfen', 'Was leistet der Anzeigecode für das SSD1309? Vergleiche Lichtdetail und ablesbares HUD und prüfe mit einer Kartonschablone den Platz hinter dem Visier.'],
     ['helmtechnik', 'V3-Systemarchitektur', 'Wie arbeiten HUD, Lüftung und Licht zusammen?', 'Ordne die optionalen V3-Module nach Funktion, Stromversorgung und Bedienung. Prüfe am Beispiel des Helms, welche Geräte voneinander abhängen.'],
     ['einbauplan', 'Mjolnir-Einbauplan', 'Platz für Elektronik in der Rüstung finden', 'Ordne Bauteile den Schalen zu und prüfe mit Attrappen, wo Kabel, Anschlüsse und Luftwege beim Anlegen frei bleiben.'],

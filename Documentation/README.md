@@ -1,5 +1,8 @@
 # Halo-Cosplay nach Figur und Projekt
 
+[Erstes Teil ohne Vorkenntnisse](Guides/Einsteiger.md) mit Messbeispiel,
+Schnittmuster, Klettverschluss und optionaler Gurtprobe.
+
 - [Master Chief und andere Spartans](Guides/Authentizitaet-Referenz.md) mit Mark VI GEN3 und Mark VII
 - [Gebieter aus Halo 2 Anniversary](Guides/Gebieter.md) mit einer eigenen Sangheili-Silhouette
 - [Requisiten aus EVA-Foam](Guides/Waffen-Prop.md) vom Energieschwert bis zum Needler

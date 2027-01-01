@@ -74,7 +74,7 @@ rückstellverhalten rückstände rückwand rückweg rückwärts rüstung rüstun
 rüstungsbefestigung rüstungsfamilie rüstungsmasse rüstungsmodell rüstungspixel rüstungsplanung
 rüstungsreferenz rüstungsschalen rüstungssketches rüstungsteile rüstungsträger rüstungstyp rüstungsvarianten
 sanitätsdienst schalenlänge schalenlängen schalenmaße schalennähten schalenstück schaltblätter schichthöhe
-schließe schließen schließfuge schließfunktion schließstelle schließt schließweg schläfe schlägt
+schließe schließen schließfuge schließfunktion schließstelle schließt schließweg schläfe schläfen schlägt
 schnellübersicht schnittfläche schnittflächen schnürsenkel schnürsenkelsteg schräg schräge schuhgröße
 schutzausrüstung schutzmaßnahmen schweiß schweißmanagement schweißränder schweißspuren schwäche schwächerem
 schätze schätzung schürze schütze schützen schützenden segmentlängen seitenführungen seitenwände
@@ -168,7 +168,7 @@ außenumrisses bildlänge blickhöhe modelllänge papierbügel räder seitenwän
 außenkanten außenrand behältnis behörde bühnenrequisiten einsätze führens gesamtlänge grifffläche
 körpermitte kostümhandschuh prüfliste zähler zifferngröße zweifelsfälle großzügig weißer zuständigen
 probestücken schuhentwürfe eingenähten nächstes ähnliches öffentliche öffentlichen überstehen
-lädt platinenmaße ältere
+lädt platinenmaße ältere baupläne berühre klettbänder löten überschrift rädern prüfstück
 `;
   const words = new Map();
   for (const word of forms.trim().split(/\s+/)) {

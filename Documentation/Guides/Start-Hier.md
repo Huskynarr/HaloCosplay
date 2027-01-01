@@ -13,6 +13,10 @@ enthaelt zwei Streifen, Verlaengerungen und Felder fuer deine Messwerte.
 Drucke sie quer in Originalgroesse und pruefe die Kontrolllinie mit dem
 Lineal. Ohne Drucker kannst du die Streifen direkt aus Papier schneiden.
 
+Fuer eine einzelne offene Platte mit zwei Klettbaendern reicht
+[das einfache Schnittmuster mit Rechenbeispiel](Einsteiger.md).
+Hier geht es um eine Schale, die den ganzen Arm umschliesst.
+
 ## Welche Halo-Ruestung willst du bauen?
 
 Such dir eine Ansicht von vorne und eine von der Seite. Fuer den Master

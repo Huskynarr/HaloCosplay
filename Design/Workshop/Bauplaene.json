@@ -1,0 +1,157 @@
+[
+  {
+    "kits": ["chief-arme", "gebieter-arme"],
+    "material": "Karton, Stift, Schere, Malerkrepp, Handschuhe, langes Oberteil, 20 mm breites Gurtband und Klett.",
+    "start": "Schneide den linken Unterarmquerschnitt aus der Schablone aus. Halte die beiden Bögen 10 mm oberhalb der geplanten Unterkante an den Ärmel. Probiere zuerst nur eine Seite.",
+    "steps": [
+      ["Unterarm von zwei Seiten anlegen", "arm_l_v arm_l_h arm_r_v arm_r_h", "Lege v auf die Seite des Unterarms, die zum Handrücken zeigt. Lege h gegenüber an. Fädle pro Schlitzhöhe ein Band flach durch die seitlichen Schlitze. Lass eine Seite mit Klett zu öffnen. Wiederhole die Probe rechts.", "Drehe die Handfläche nach oben. Schiebt der Handschuh die Schale hoch, kürze am Papier die Kante zum Handgelenk."],
+      ["Handplatten getrennt halten", "hand_l_v hand_r_v", "Setze jede Platte mit der breiten Fläche auf den Handrücken. Hefte sie mit einem Klettstück am Handschuh an. Lass zwischen Platte und Unterarm eine Lücke.", "Schließe die Faust und strecke die Finger. Wenn die Platte kippt, rücke sie auf dem Handschuh vom Gelenk weg."],
+      ["Oberarme anpassen", "oberarm_l_v oberarm_l_h oberarm_r_v oberarm_r_h", "Halte die beiden Hälften oberhalb des Ellenbogens an. Lege zwei Bänder durch die Schlitze und hänge die Hälften am Ärmel auf. Öffne den Klett vor dem Ausziehen.", "Greife an die andere Schulter. Knicken die Kanten aufeinander, markiere die Stelle und kürze das Papier bei abgenommener Schale."],
+      ["Schultern aufhängen", "shoulder_l_v shoulder_l_h shoulder_r_v shoulder_r_h", "Setze die Hälften mit dem weiten Rand nach oben an. Verbinde die Seiten mit Stoffstreifen. Hefte die obere Kante an eine Schlaufe auf der Schulter. Lass die Platte über dem Oberarm gleiten.", "Hebe den Arm seitlich. Drückt die Platte an Helm oder Hals, versetze die Schlaufe nach außen und prüfe erneut."]
+    ]
+  },
+  {
+    "kits": ["chief-beine", "gebieter-beine"],
+    "material": "Karton, Schere, Krepp, lange Hose, Kostümschuhe, 20 mm breites Band, Klett, Stoffreste und ein Gürtel.",
+    "start": "Schneide die Bögen für das linke Schienbein aus der Vorlage. Halte sie über dem Schuh an die Hose. Am Bein bedeutet 1 unten und 2 oben. Arbeite immer erst an einem Bein.",
+    "steps": [
+      ["Die Vorderseite zusammensetzen", "shin_l_v_1 shin_l_v_2 shin_r_v_1 shin_r_v_2", "Lege 1 mit dem schmalen Ende zum Schuh. Setze 2 darüber. Richte die Kanten an der Querfuge bündig aus. Fixiere die Fuge außen mit Krepp und hinterlege sie innen mit einem Stoffstreifen.", "Streiche innen über den Stoß. Spürst du eine Stufe, löse das Krepp und richte die beiden Kanten neu aus."],
+      ["Wade schließen", "shin_l_h_1 shin_l_h_2 shin_r_h_1 shin_r_h_2", "Setze die Rückhälften ebenfalls von unten nach oben zusammen. Lege sie von hinten an die Wade. Verbinde Vorder- und Rückseite mit Band und Klett. Lass die seitliche Fuge zum Öffnen frei.", "Bewege im Sitzen die Fußspitze nach oben. Stößt die Schale auf den Schuh, ändere die Unterkante am Papier.", [1,3,0.6]],
+      ["Oberschenkel vorn verbinden", "thigh_l_v_1 thigh_l_v_2 thigh_r_v_1 thigh_r_v_2", "Verbinde die beiden v-Teile je Bein an der Querfuge wie am Schienbein. Hänge die Oberkante mit einem Band am Gürtel auf. Beginne mit einer verstellbaren Schlaufe.", "Setze dich langsam. Schiebt sich die Schale in die Hüfte, markiere die obere Kante für den nächsten Zuschnitt."],
+      ["Kniekehlen frei lassen", "thigh_l_h_1 thigh_l_h_2 thigh_r_h_1 thigh_r_h_2", "Verbinde die beiden hinteren Teile je Bein. Hefte die Seiten über Stoff und Klett an die Vorderhälfte. Halte die untere Kante aus der Kniekehle heraus.", "Beuge im Sitzen das Knie. Wenn Stoff eingeklemmt wird, nimm das Muster ab und kürze die markierte Kante.", [1,3,0.6]],
+      ["Knie zuletzt abdecken", "knee_l_v knee_r_v", "Hefte die offene Platte vor das Knie an die Hose. Sie darf sich gegenüber den langen Schalen verschieben. Lass die Rückseite des Knies frei.", "Strecke und beuge das Bein. Hakt die Kappe ein, verschiebe ihren Befestigungspunkt. Prüfe danach, ob sich jedes Band wieder lösen lässt."]
+    ]
+  },
+  {
+    "kits": ["chief-helm", "spartan-helm"],
+    "material": "Dünner Karton, Stift, Schere, Krepp, 20 mm breites Band, Klett, Handschuhe und eine zweite Person.",
+    "start": "Schneide die Sichtöffnung aus der Papiervorlage. Halte das Blatt im Sitzen vor die Augen. Markiere deine Augenhöhe. Die Öffnung bleibt frei. Die Vorlage enthält kein durchsichtiges Visier.",
+    "steps": [
+      ["Front und Hinterkopf öffnen", "helm_vorne helm_hinten", "Lege die Schnittkanten an den Ohren zusammen. Fädle an den Seiten Bänder durch die Schlitze und schließe sie außen mit Klett. Die Hälften müssen sich zum Absetzen trennen lassen.", "Teste zuerst am Pappmodell mit Hilfe. Du musst nach unten sehen und die Front selbst abnehmen können. Bei Problemen offen lassen."],
+      ["Kinn und Wangen ausrichten", "kinn wange_l wange_r", "Lege das Kinnteil mittig vor die unteren Schlitze. Setze die Wangen mit der breiteren Kante nach oben daneben. Hefte alles vorläufig mit Krepp an.", "Schau von innen nach außen. Sind Schlitze verdeckt, versetze das Kinnteil vor der Befestigung."],
+      ["Die Stirn ergänzen", "schirm scheitel", "Setze die gerade Kante des Schirms oberhalb der Sichtöffnung an. Lege die Platte mit den drei Schlitzen auf den Knick darüber. Befestige beide nur an der Front.", "Öffne die Hälften erneut. Die obere Platte darf die hintere Hälfte nicht festhalten."],
+      ["Details an den Wangen", "rahmen_l rahmen_r", "Lege die schmalen Rahmen auf die Außenseiten der Wangen. Vergleiche die Abstände zum unteren Rand der Sichtöffnung von vorn.", "Ragt eine Leiste in die Öffnung, nimm sie ab und markiere den freien Bereich."],
+      ["Ohrteile aufsetzen", "schlaefe_l schlaefe_r linse_l linse_r", "Setze die Schläfenteile hinter die Trennlinie. Die runden Vertiefungen zeigen nach außen. Lege die kleinen Scheiben hinein. Das sind Zierteile.", "Prüfe mit Handschuhen, ob alle Verschlüsse noch erreichbar sind. Falls ein Ohrteil stört, lasse es weg.", [2,1,0.6]]
+    ]
+  },
+  {
+    "kits": ["gebieter-helm"],
+    "material": "Karton, Schere, Stift, Krepp, ein Kopfmodell, Stoffband, Klett und dünner weicher Bastelschaum für die Kiefer.",
+    "start": "Baue die Form zuerst auf einem Kopfmodell auf. Schneide die Augenöffnung in Papier aus. Prüfe sie im Sitzen mit freiem Gesicht und markiere die Unterkante deines Blickfelds.",
+    "steps": [
+      ["Kopf an der Ohrlinie teilen", "helm_vorne helm_hinten", "Stelle die beiden Schalen mit offenem Halsrand auf den Tisch. Die Öffnung für den Mund zeigt nach vorn. Halte die Seiten mit lösbaren Stoffschlaufen durch die Schlitze zusammen.", "Löse die Schlaufen mit einer Hand. Klemmt die Front, arbeite am offenen Pappmodell weiter."],
+      ["Stirn aufbauen", "stirn stirnkamm", "Setze die schmale Leiste über die Augenöffnung. Lege den kurzen Kamm darüber an die beiden Knicke der Front. Hefte beide mit Krepp an.", "Kontrolliere die Augenöffnung von innen. Sie muss ihre volle Breite behalten."],
+      ["Oberes Kieferpaar anlegen", "kiefer_oben_l kiefer_oben_r", "Setze die breiten Enden neben die Mundöffnung, die schmalen Enden zeigen nach innen. Teste am Kopfmodell. Verwende für ein Kostüm weiche, abnehmbare Nachbildungen.", "Prüfe mit der Papiervorlage den Blick nach unten. Liegt ein Kiefer im Blickfeld, verkürze den weichen Entwurf."],
+      ["Unteres Kieferpaar ergänzen", "kiefer_unten_l kiefer_unten_r", "Setze die unteren Kiefer getrennt unter das erste Paar. Lass die freie Mitte offen. Halte die Teile zunächst nur mit Krepp am Modell.", "Prüfe die Drehung am Modell neben einer Pappschulter. Bei Kontakt den betreffenden Kiefer kürzen."],
+      ["Schläfen und Schwingen", "schlaefe_l schlaefe_r schwinge_l schwinge_r", "Hefte die runden Ohrteile seitlich an den Hinterkopf. Die langen Schwingen sitzen darüber und laufen nach hinten aus. Halte die Öffnungsfuge frei.", "Wenn die Front beim Öffnen anstößt, versetze das störende Teil weiter nach hinten.", [2,1,0.65]],
+      ["Hinteren Kamm ansetzen", "kamm", "Lege die flache Unterkante mittig auf die hintere Schale. Das lange Ende zeigt nach hinten. Verbinde den Kamm nur mit der hinteren Hälfte.", "Kippe das Kopfmodell Richtung Rückenplatte. Bei Kontakt den Kamm zuerst in Karton verkleinern.", [1,2,0.8]]
+    ]
+  },
+  {
+    "kits": ["chief-torso", "spartan-torso", "gebieter-torso"],
+    "material": "Ein altes Oberteil, dünner Karton, Krepp, Stoffstreifen, verstellbarer Gürtel, 20 mm breites Band und Klett.",
+    "start": "Markiere die Mitte deines Oberteils vorn und hinten. Lege jede Hälfte zuerst als Pappform an. Am Rumpf bedeutet 1 deine rechte und 2 deine linke Seite. Die PDF-Schablone zeigt nur Verzierungen.",
+    "steps": [
+      ["Brust in der Mitte ausrichten", "chest_v_1 chest_v_2", "Lege die geraden Schnittkanten nebeneinander. Richte die Oberkanten aus. Halte die Fuge außen mit Krepp und lege innen einen breiten Stoffstreifen darüber.", "Streiche über die Mitte. Spürst du eine Stufe, richte beide Kanten neu aus, bevor du den Stoff befestigst."],
+      ["Rücken und Schultern verbinden", "chest_h_1 chest_h_2", "Füge die Rückenhälften ebenso zusammen. Verbinde Brust und Rücken über zwei verstellbare Schulterbänder am Oberteil. Fädle das seitliche Band durch die Schlitze. Lass den Klett vorn erreichbar.", "Bitte jemanden, die Lage am Rücken zu prüfen. Du musst die Seiten selbst öffnen können.", [1,3,0.5]],
+      ["Bauchplatten getrennt aufhängen", "waist_v_1 waist_v_2 waist_h_1 waist_h_2", "Setze v vorn und h hinten jeweils zu einem Paar zusammen. Hefte beide Paare einzeln am Oberteil an. Lass zwischen Brust und Bauch einen beweglichen Spalt.", "Beuge dich vor. Schiebt der Bauch die Brust zum Hals, vergrößere die Lücke an den Pappteilen."],
+      ["Hüftplatten an den Gürtel", "belt_v_1 belt_v_2 belt_h_1 belt_h_2", "Lege die kurzen Platten an den Gürtel. Befestige sie mit Stoffschlaufen. Lass die Gürtelschnalle erreichbar und halte die Fuge zu den Bauchplatten offen.", "Setz dich auf einen Stuhl. Stoßen die Oberschenkel an, markiere die betroffene Ecke und ändere die Pappform."],
+      ["Brust und Rippen auflegen", "brust_l brust_r rippe_l rippe_r", "Lege die großen Zierplatten oben und die schmalen darunter auf. Die kurzen Innenkanten sitzen neben der Erhöhung in der Mitte. Fülle den Spalt außen bei Bedarf mit einem Keil aus Bastelschaum.", "Halte beide Arme nach vorn. Berührt eine Platte die Schulter, ändere erst die Lage mit Krepp."],
+      ["Das Zeichen platzieren", "kennung_1 kennung_2 kennung_3", "Lege die Ziffern in der Reihenfolge 1, 1, 7 auf die linke Brusthälfte der tragenden Person. Kontrolliere die Leserichtung von vorn mit einem Foto ohne Spiegelung.", "Hebe den linken Arm. Falls er die Zahl verdeckt, schiebe sie zur Mitte, ohne die Trennfuge zu überkleben."]
+    ],
+    "last": {
+      "spartan-torso": ["Abzeichen anlegen", "abzeichen", "Drehe das Dreieck mit der Spitze nach unten. Hefte es auf die linke Brusthälfte der tragenden Person und richte die Oberkante waagerecht aus.", "Schließe die Seitenbänder. Das Abzeichen soll flach liegen und die Mittelfuge frei lassen."],
+      "gebieter-torso": ["Mittelstein einfassen", "ornament_l ornament_r", "Lege die zwei schmalen Zierstreifen links und rechts um die erhöhte Raute. Folge mit der Innenkante der Form des Steins. Hefte sie einzeln an.", "Schau schräg von oben auf die Brust. Kippelt ein Rand auf der Raute, tausche die Seiten zur Probe."]
+    }
+  },
+  {
+    "kits": ["ghost"],
+    "material": "Ebene Platte, Malerkrepp, zwei gleich hohe Kartonstapel, Lineal und für die Endmontage ein zum Material passender Kleber.",
+    "start": "Der Ghost steht auf einem Sockel. Lege die Teile erst ohne Kleber an. Markiere A und B auf zwei Papierstreifen und sortiere die spiegelbildlichen Teile dazu. Behalte die Seiten beim Umdrehen bei.",
+    "steps": [
+      ["Rumpf aufsetzen", "sockel rumpf", "Stelle den Sockel mit der großen Fläche nach unten auf den Tisch. Setze den Rumpf mit der erhöhten Fläche nach oben auf. Das Ende mit der Erhöhung ist vorn.", "Drücke abwechselnd auf beide Enden. Kippt der Rumpf, schiebe ihn auf dem Sockel zur Mitte."],
+      ["Sitz und Haube auflegen", "haube sattel", "Setze die Haube mit den drei Rippen auf die Erhöhung. Dahinter liegt der Sattel. Die hohe Rückenlehne zeigt zum schmalen Heck.", "Zwischen Haube und Rückenlehne muss die Sitzmulde frei bleiben."],
+      ["Querträger anlegen", "holm_a holm_b", "Die beiden kurzen Verbindungen heißen Holme. Halte sie links und rechts an den Rumpf. Die Oberkanten schließen mit der Rumpfkante ab. Stütze die freien Enden mit Karton.", "Miss auf beiden Seiten vom Tisch zur Oberkante. Gleiche einen Unterschied an den Auflagen aus."],
+      ["Kufen ausrichten", "kufe_a kufe_b", "Lege die beiden langen Kufen mit der geraden Innenkante an den jeweils passenden Holm. Die Spitzen zeigen nach vorn. Stütze die Kufen mit den Kartonstapeln, bis Kufen und Holme oben bündig sind.", "Schau von vorn auf die Spitzen. Wenn eine höher steht, korrigiere die Unterlage."],
+      ["Flügel und Lichtstreifen", "fluegel_a fluegel_b licht_a licht_b", "Lege die schmalen Lichtstreifen als Zierleisten von unten an die Kufen. Das Bild zeigt die Unterseite. Drehe das Modell um und setze die Flügel oben auf. Ihr hinteres Ende reicht neben den Sattel.", "Schau unter das Modell. Die Streifen müssen frei über der Tischplatte bleiben.", [-2,-3,-1.3]],
+      ["Lenker und Bugstücke", "lenker_a lenker_b bug_a bug_b", "Die Lenker sitzen oben auf den Holmen, die Griffe zeigen zum Sattel. Hefte die kleinen Bugstücke vorne an. Markiere die Kontaktflächen. Teste den Kleber am Rest und verbinde die Teile in derselben Reihenfolge.", "Lass die Verbindungen nach Herstellerangabe aushärten. Entferne die Kartonstapel erst danach und prüfe den Stand."]
+    ]
+  },
+  {
+    "kits": ["warthog"],
+    "material": "Ebene Platte, kleine Kartonstücke als Stützen, Malerkrepp, Lineal und ein Kleber für das Material des Modells.",
+    "start": "Das Fahrzeug ist ein Standmodell mit festen Rädern. Sortiere die Teile auf Papier. Am Rad steht v für vorn, h für hinten. Lege alle Teile mit a auf eine Seite des Rahmens und die mit b auf die andere.",
+    "steps": [
+      ["Vier Räder mit Felgen anlegen", "rahmen rad_va felge_va rad_vb felge_vb rad_ha felge_ha rad_hb felge_hb", "Lege je eine Felge in das Rad mit gleichem Kürzel. Setze die vier Radgruppen außen an die Achsenden. Die sichtbaren Felgen zeigen nach außen. Stütze den Rahmen mit Karton.", "Berühren alle vier Räder die Platte? Wenn eines abhebt, vergleiche zuerst die Position an den Achsen."],
+      ["Karosserie anhalten", "wanne haube stossfaenger pritsche", "Setze die Wanne mit den Tritten nach außen auf den Rahmen. Lege die Haube mit den Schlitzen vorn und die offene Ladefläche hinten auf. Setze den Stoßfänger mit der Stufe nach oben vor den Rahmen.", "Die Stufe muss unter die Haube passen. Bleibt ein Spalt, prüfe die Ausrichtung der Wanne."],
+      ["Kotflügel und Leuchten", "kotfluegel_v_a kotfluegel_v_b kotfluegel_h_a kotfluegel_h_b licht_a licht_b", "Setze v über die vorderen Räder an die Haube und h hinten an die Ladefläche. Hefte die Leuchten an die senkrechte Vorderkante der Haube.", "Vergleiche von der Seite die Radmitten mit den Bögen. Korrigiere den Versatz mit Krepp."],
+      ["Innenraum einsetzen", "sitz_a sitz_b", "Stelle die Sitze nebeneinander auf die Wanne. Die Lehnen zeigen nach hinten zur Ladefläche. Lasse die Seiten für die Bügel frei.", "Blicke von oben in die Wanne. Beide Sitze sollen parallel zur Fahrtrichtung stehen.", [-1,-1,3]],
+      ["Bügel und Scheibe", "buegel_a buegel_b scheibe steg", "Die Bügel verbinden Haube und Ladefläche. Die lange Schräge zeigt nach vorn. Lege die Scheibe dazwischen und setze den kurzen Steg oben quer auf.", "Wenn der Steg nur einseitig aufliegt, richte die Bügel senkrecht und parallel aus."],
+      ["Aufbau aufsetzen", "sockel aufbau", "Stelle den Sockel mit dem breiten Fuß auf die Ladefläche. Setze die geschlossene Attrappe darauf. Markiere die Positionen. Mache eine Klebeprobe und verbinde die Teile in derselben Reihenfolge.", "Stütze das Modell bis zum Aushärten nach Herstellerangabe. Prüfe auf der ebenen Platte noch einmal alle vier Radkontakte.", [2,-3,1.8]]
+    ]
+  },
+  {
+    "kits": ["probe"],
+    "material": "Lineal, drei Bandreste mit 15, 20 und 25 mm Breite oder Papierstreifen, ein Stück Stoff und ein Stift. Kein Magnet erforderlich.",
+    "start": "Öffne nur probe_gurt.stl im Druckprogramm. Bei 100 % muss das Teil 90 × 30 × 3 mm messen. Ohne Drucker kannst du die Bänder erst auf Papier vergleichen.",
+    "steps": [
+      ["Bandbreiten vergleichen", "probe_gurt", "Lege die Platte mit dem kürzesten Schlitz nach links. Ziehe die drei Bänder vom schmalsten zum breitesten durch die passenden Öffnungen. Prüfe auch das gefaltete Bandende.", "Das Band soll flach gleiten. Klemmt nur das gefaltete Ende, fädle das Band vor dem Umnähen ein."],
+      ["Zusatzprobe für die Tasche", "probe_tasche", "Für Klett bist du schon fertig. Andernfalls lege die Tasche mit der Vertiefung nach oben auf einen Stoffrest. Zeichne die vier Löcher an. Nutze eine Pappscheibe von 10 mm Durchmesser als Platzhalter.", "Bleibt der Rand eben auf dem Stoff? Wenn er kippt, verschiebe die Tasche auf eine flache Stelle."],
+      ["Deckel prüfen", "probe_deckel", "Lege den Deckel lose auf die Tasche. Prüfe die vier Ecklöcher mit einem Faden. Im Bild ist der Deckel abgehoben. Verwende für die Anprobe Klett.", "Alle vier Löcher müssen übereinanderliegen. Diese Tischprobe prüft nur Form und Lochbild."]
+    ]
+  },
+  {
+    "kits": ["schuhe"],
+    "material": "Eigene Schuhe, Papier, Stift, Krepp, 20 mm breites Band für die Schalen, 15 mm für die Laschen und Klett. Beginne ohne Magnete.",
+    "start": "Stelle jeden Schuh auf die passende Draufsicht. Markiere, wo er beim Abrollen knickt. Passt das Papier nicht, ändere zuerst das Muster. Die Druckdateien gehen von 290 × 110 mm großen Schuhen aus.",
+    "steps": [
+      ["Zehenkappe anlegen", "kappe_l kappe_r", "Lege die Kappe mit dem kurzen Steg nach vorn über die Zehen. Fädle ein 20-mm-Band durch die seitlichen Schlitze und halte es oben am Schnürbereich. Die Sohle bleibt ganz frei.", "Biege den leeren Schuh. Knickt die Kappe mit, kürze sie zunächst am hinteren Rand der Papiervorlage."],
+      ["Ferse befestigen", "ferse_l ferse_r", "Schiebe den offenen Bogen von hinten an die Ferse. Die drei Rippen zeigen nach hinten. Führe die Schlaufen oberhalb der Sohle zum Schnürbereich und schließe sie dort mit Klett.", "Öffne die Schnürung und nimm den Schuh ab. Die Schale darf weder die Ferse einklemmen noch unter die Sohle reichen.", [1,3,1.8]],
+      ["Zierlasche mit Klett", "lasche_l lasche_r", "Führe ein 15-mm-Band an einer Seite durch den Schlitz der Lasche. Sichere die andere Seite mit Klett. Auf der Kappe kannst du den Abstand für die weiche Auflage mit einem Stoffrest ausgleichen.", "Löse die Lasche. Beide Schalen müssen unabhängig davon halten. Für die Klettversion bist du jetzt fertig."],
+      ["Optionale Taschen am Tisch", "tasche_l0 tasche_l1 tasche_r0 tasche_r1", "Nur zum Vergleichen auf dem Tisch. Die Tasche mit 0 gehört auf die Kappe, die mit 1 unter die Lasche. Die glatten Böden zeigen zueinander. Das Bild zeigt die linke Seite mit Abstand zwischen den Teilen. Probiere das mit Pappscheiben aus.", "Verrutschen die Taschen beim Beugen, bleibe bei der Klettversion. Die Taschen dürfen keine Last tragen.", [1,-4,0.95]],
+      ["Optionale Deckel zuordnen", "deckel_l0 deckel_l1 deckel_r0 deckel_r1", "Deckel 0 liegt unten an der Kappe, Deckel 1 oben an der Lasche. Setze sie auf die Öffnungen mit dem passenden Kürzel. Richte alle vier Nahtlöcher auf dem Stoff aus. Verwende am Schuh keine losen Magnete.", "Wenn sich eine Ecke anhebt, nimm das ganze Taschenpaar ab. Prüfe den Schuh mit Klett noch einmal im Sitzen.", [1,-4,0.95]]
+    ]
+  },
+  {
+    "kits": ["ma5","ma40","smg"],
+    "material": "A4-Papier, Lineal, Schere, Krepp, Handschuhe und weicher EVA-Bastelschaum. Feste Druckteile nur für die Ausstellung.",
+    "start": "Klebe die Papierbögen nach Reihe und Spalte zusammen. Schneide den Umriss zweimal aus weichem Schaum aus. Die Abschnitte a und b zeigen, wie die beiden Seiten der starren Ausstellungsversion zusammenliegen.",
+    "steps": [
+      ["Erste Seite auslegen", "seite_a_*", "Lege die Teile mit der ebenen Fläche nach unten auf den Tisch. Beginne links mit 1 und lege die folgenden Nummern nach rechts an. Die Verzierungen zeigen nach oben.", "Fahre die obere Kante mit dem Finger ab. Ist ein Absatz an der Fuge, prüfe die Reihenfolge am Papierumriss."],
+      ["Gegenseite anpassen", "seite_b_*", "Drehe die erste Seite als Ganzes um. Lege die b-Teile mit ihren flachen Seiten darauf. Richte zuerst den Außenrand und danach die Öffnung für die Hand aus. Hefte den Rand mit Krepp zusammen.", "Die inneren Fugen sind versetzt. Bleibt außen ein Überstand, vergleiche die beiden Umrisse und die Druckgröße.", [0.2,1,-2.5]],
+      ["Anzeige als Zierplatte", "anzeige", "Drehe die a-Seite nach oben. Lege die kleine Anzeige auf die ebene Fläche links neben den schmalen Rippen. Bei der weichen Variante kannst du die Zahl aufmalen. Verbinde die Lagen erst nach einer Klebeprobe am Rest.", "Teste die Pose ausschließlich mit weichem Material. Bleibt der Handschuh hängen, markiere die Stelle am Papier und passe den Ausschnitt an."]
+    ]
+  },
+  {
+    "kits": ["needler"],
+    "material": "Papier, Schere, Krepp, Lineal, weicher Bastelschaum und Handschuhe. Verwende die feste Kristallreihe nur am Ausstellungsmodell.",
+    "start": "Lege die Papierseiten am Kontrollrahmen zusammen. Schneide den Grundriss zweimal und die sieben Zierformen einzeln aus weichem Schaum aus. Teste die hinterste Form am Handschuh.",
+    "steps": [
+      ["Oberseite auslegen", "seite_a_1 seite_a_2", "Lege beide Abschnitte mit der flachen Seite nach unten auf die Vorlage. Setze 1 links und 2 rechts aneinander. Hefte die Fuge mit Krepp zusammen.", "Die obere Kante soll durchlaufen. Stelle die Teile an der geraden Auflage für die Zierformen bündig."],
+      ["Zweite Lage auflegen", "seite_b_1 seite_b_2", "Drehe die erste Lage um und setze die zweite mit der ebenen Seite dagegen. Richte die Kanten der Handöffnung aufeinander aus.", "Lege einen Papierstreifen an die Oberkante. Er soll über die ganze Auflage eben liegen.", [0.1,1,-2.4]],
+      ["Sieben Kristalle anordnen", "kristallreihe", "Halte die Reihe mit dem flachen Steg oben an. Die Spitzen neigen sich im Bild nach links, zum kurzen Ende der Grundform. Für den Auftritt nimm einzelne nachgiebige Schaumstücke. Teste den Kleber zuerst an einem Reststück.", "Bewege den Unterarm neben der weichen Variante. Berührt er eine Form, kürze sie am Muster oder lasse sie weg."]
+    ]
+  },
+  {
+    "kits": ["schwert"],
+    "material": "A4-Papier, Krepp, Lineal, Schere, Handschuh und weicher Bastelschaum. Die starren Druckteile bleiben in der Ausstellung.",
+    "start": "Klebe den Umriss auf Papier zusammen. Lege den Griff nach links. Übertrage ihn für das Kostüm zweimal auf weichen Schaum ohne festen Kern. Die Nummern beschreiben die geteilte Ausstellungsversion.",
+    "steps": [
+      ["Griff prüfen", "seite_a_1", "Lege die große Grundform mit der flachen Seite nach unten auf die Vorlage. Probiere den Ausschnitt zuerst am Papier mit Handschuh. Markiere die Daumenseite.", "Musst du den Handschuh zusammendrücken, ändere die Öffnung am Papier."],
+      ["Oberen Arm anlegen", "seite_a_2o seite_a_3o seite_a_4o", "Der Buchstabe o bedeutet oben. Lege die Teile ab dem Griff in der Reihenfolge 2, 3, 4 entlang der oberen Kurve an. Überbrücke jede Fuge vorläufig mit Krepp.", "Bleibt an einer Fuge eine Lücke, vergleiche Buchstabe und Nummer mit dem benachbarten Abschnitt."],
+      ["Unteren Arm anlegen", "seite_a_2u seite_a_3u seite_a_4u", "Lege die u-Teile ebenso an die untere Kurve. Richte die Innenkonturen an der Papiervorlage aus. Die beiden Enden bleiben voneinander getrennt.", "Prüfe den Abstand der Arme am Papier. Wenn sie sich berühren, richte die Fugen vom Griff aus neu aus."],
+      ["Gegenseite aufbauen", "seite_b_*", "Lege Seite b mit ihren Verzierungen nach unten und den flachen Flächen nach oben aus. Setze a darauf. Richte Griff und Enden aus. Die Fugen der Seiten liegen absichtlich an verschiedenen Stellen.", "Lege das Modell flach ab. Steht ein Abschnitt hoch, prüfe, ob die ebenen Flächen zueinander zeigen.", [0.1,-1,-2.4]],
+      ["Zierteile am Griff", "joch_l joch_r", "Setze die zwei kleinen Platten auf die a-Seite neben die Grifföffnung. Prüfe, ob die Handschuhkontur frei bleibt. Verbinde die Teile erst nach einer Klebeprobe.", "Teste den Platz neben deinem Bein mit der weichen Form. Kürze das Papiermuster, falls der untere Arm auf dem Boden aufsetzt."]
+    ]
+  },
+  {
+    "kits": ["greifmodul"],
+    "material": "Papier, Stift, Schere, zwei 20 mm breite Bandreste, Klett, Handschuh und Bastelschaum. Die Spule ist reine Dekoration.",
+    "start": "Lege die flache Papiervorlage auf den Unterarm. Markiere das Ende des Handschuhs. Die Zierplatte soll bei gebeugter Hand dahinter bleiben. Teste am Kostüm nur eine weiche Nachbildung.",
+    "steps": [
+      ["Bänder einfädeln", "traeger", "Lege die Grundplatte mit den vier Schlitzen auf den Tisch. Ziehe je ein Band durch zwei gegenüberliegende Schlitze. Führe das Band von unten hoch, quer über die Platte und zurück nach unten.", "Ziehe an beiden Enden. Verdreht sich ein Band, fädle es flach neu ein."],
+      ["Deckplatte auflegen", "schale", "Lege die Schale mittig auf die Platte. Prüfe, ob die Bänder darunter Platz haben. Richte die schmale Verlängerung zum Handgelenk. Halte die Schlitze frei.", "Bewege beide Bänder. Bei Druck auf das Band führe es in der weichen Variante unter dem Träger entlang."],
+      ["Zierspule aufsetzen", "spule", "Lege die Spule mit der breiten runden Fläche auf den hohen Teil. Hefte die Lagen zusammen. Übertrage die Positionen auf die weiche Variante.", "Beuge mit dem weichen Muster die Hand nach oben. Bei Kontakt den Träger vom Handschuh wegrücken."]
+    ]
+  }
+]

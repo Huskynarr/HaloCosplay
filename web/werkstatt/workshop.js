@@ -58,6 +58,16 @@ function patternPages(rings, distances) {
   return null;
 }
 
+// A single open plate. Keep the handwritten pattern's straight edges and
+// centre line. The paper test determines the final shape of the corners.
+function openPlate(a, b, height) {
+  if (![a,b,height].every(n => Number.isInteger(n) && n > 0) ||
+      Math.max(a,b) / 2 > 178 || height > 232) return null;
+  const y = 33 + (232 - height) / 2;
+  const path = `M ${105-b/4} ${y} H ${105+b/4} L ${105+a/4} ${y+height} H ${105-a/4} Z`;
+  return [{a, b, height, from:'A', to:'B', path, count:1, y, slant:height, first:'B'}];
+}
+
 function sheets(width, length, partWidth, partLength, pieces, stock) {
   const row = (w, l) => Math.floor(width / w) * Math.floor(length / l);
   const direct = row(partWidth, partLength), rotated = row(partLength, partWidth);
@@ -82,4 +92,4 @@ function filament(sliced, samples, stock, unit) {
   return {need, rolls: Math.ceil(need / unit)};
 }
 
-if (typeof module === 'object' && module.exports) module.exports = {pattern, patternPages, sheets, helmet, bands, filament};
+if (typeof module === 'object' && module.exports) module.exports = {pattern, patternPages, openPlate, sheets, helmet, bands, filament};

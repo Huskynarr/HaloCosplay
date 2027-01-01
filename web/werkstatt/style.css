@@ -32,7 +32,7 @@ footer{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--line);color
 @page{size:A4 portrait;margin:0}
 @media print{
   :root{background:white;color:black}
-  body:has(#preview svg) :is(header,.skip-link,main>h1,main>p,#tabs,#schnitt .columns>div,#schnitt>h3,#schnitt>ol,figcaption,footer){display:none}
+  body:has(#preview svg) :is(header,.skip-link,main>h1,main>p,#tabs,#schnitt .columns>div,#open-tips,#round-tips,figcaption,footer){display:none}
   body:has(#preview svg) :is(main,#tools,#schnitt,.columns,figure,#preview){display:block;padding:0;margin:0;border:0;max-width:none;background:white}
   body:has(#preview svg) #preview svg{width:210mm;height:297mm;max-height:none;margin:0;break-inside:avoid}
   #preview svg+svg{break-before:page}

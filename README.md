@@ -1,5 +1,9 @@
 # Halo-Cosplay selber bauen
 
+[Zum ersten Mal Cosplay bauen](Documentation/Guides/Einsteiger.md) mit
+einer offenen Unterarmplatte aus Papier und zwei Klettbaendern.
+Fuer alle 20 Bausaetze gibt es bebilderte Bauplaene als PDF.
+
 | Projekt | Erste Probe |
 | --- | --- |
 | Master Chief oder eigener Spartan | [Mark VI GEN3 und Mark VII vergleichen](Documentation/Guides/Authentizitaet-Referenz.md) |

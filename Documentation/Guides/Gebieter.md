@@ -11,6 +11,9 @@ Arm- und Beinmodule. Beginne mit dem Sichtausschnitt auf A4. Halte
 ihn vor die Augen und zeichne die Unterkante an, bevor du den ersten
 Kiefer anheftest. Die Masse sind ein Beispiel fuer die tragende Person.
 
+Der [Bauplan fuer den Kopf](../../web/modelle/dateien/gebieter-helm-bauplan.pdf)
+zeigt in Schritt 3 und 4, wo das obere und untere Kieferpaar anliegt.
+
 Als Vorlage dient das [Cosplay von @julian_dvr_117](../References/Instagram.md#gebieter-und-spartans).
 Im Beitrag heisst die Figur **Inquisidor**, auf Englisch **Arbiter**.
 Nimm dazu ein Standbild aus der Kampagne von Halo 2 Anniversary.

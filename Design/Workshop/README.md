@@ -6,6 +6,11 @@ und 3D-Ansichten](../../web/modelle/dateien/) zusammen. Jede ZIP enthaelt
 eine STEP-Baugruppe in Montagelage, einzelne STL in Drucklage, eine
 Teileliste, Montagehinweise und die Simulation aus Bambu Studio.
 
+[Erstes Projekt ohne Vorkenntnisse](../../Documentation/Guides/Einsteiger.md).
+Beginne im ZIP mit **Bauplan.pdf**. Die Bilder zeigen pro Schritt neue Teile
+in Orange. In **Liesmich.txt** findest du die gleichen Schritte und die
+genauen Dateinamen. Nur **Schablonen.pdf** ist zum Ausschneiden gedacht.
+
 Alle Formen sind eigenstaendige, vereinfachte Fanentwuerfe. Die Masse
 sind synthetisch. Geometriepruefung und Slicer ersetzen weder die Anprobe
 noch einen realen Druck. Keine Schutzausruestung oder bestaetigte Passform.
@@ -107,11 +112,15 @@ python Design/Workshop/make.py --out build/demo-kits all
 xvfb-run -a python Design/Workshop/preview.py build/demo-kits/*
 xvfb-run -a python Design/Workshop/slicer.py --app build/squashfs-root \
   --cache build/slicer-cache build/demo-kits/*
+xvfb-run -a python Design/Workshop/bauplan.py build/demo-kits/*
 python Design/Workshop/pack.py build/demo-kits
 python -m unittest discover -s Tests/Automation -p test_workshop_cad.py
 ```
 
-Die Vorschau braucht eine OpenGL-Umgebung, etwa Xvfb unter Linux. Fuer die
+Die Schritte in `Bauplaene.json` ordnen jede STL genau einmal zu.
+Nach einer Aenderung an Text oder Geometrie die Bauplaene erneut
+erzeugen und die Bilder kontrollieren. Die Vorschau und die Bilder
+im Bauplan brauchen eine OpenGL-Umgebung, etwa Xvfb unter Linux. Fuer die
 kleinen WebP-Vorschaubilder in der Navigation braucht `pack.py` FFmpeg. Fuer die
 Simulation wird ein entpacktes Bambu-Studio-AppImage mit `AppRun` und den
 BBL-Profilen im angegebenen Verzeichnis benoetigt. Referenzversion

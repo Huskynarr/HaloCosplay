@@ -1,5 +1,9 @@
 # Ruestungsreferenz und optische Abnahme
 
+Vergleiche die Sichtoeffnung im [Bauplan fuer den Chief](../../web/modelle/dateien/chief-helm-bauplan.pdf)
+mit der im [Spartan-Bauplan](../../web/modelle/dateien/spartan-helm-bauplan.pdf).
+Die Zeichnungen zeigen vereinfachte Fanentwuerfe.
+
 Fuer Master Chief aus der Kampagne von Halo Infinite suche nach
 **Mark VI GEN3**. Der offizielle Cosplay-Guide zeigt **Mark VII**.
 Lege beide Helmansichten nebeneinander und vergleiche den oberen

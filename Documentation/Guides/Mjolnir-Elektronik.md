@@ -7,6 +7,10 @@ deine Auswahl fest. [Einbauplan](Mjolnir-Einbauplan.md) und
 [Helmintegration](Mjolnir-Helmintegration.md) geben Einbauzonen vor, die du
 am eigenen Rohbau ausprobierst.
 
+[Erster Lichttest ohne Loeten](Einsteiger.md#licht-ausprobieren-ohne-zu-loeten)
+mit einer fertigen Batterieleuchte. Vergleiche die Fotos, bevor du
+Leuchten und Kabel fuer die ganze Ruestung bestellst.
+
 | Wenn du das brauchst | Sinnvoller erster Versuch | Spaeter ausprobieren |
 | --- | --- | --- |
 | Freie Sicht bei Beschlag | Direkt durchs Visier sehen und passive Luftwege pruefen. Bei Bedarf Luft gezielt zur Visierinnenseite fuehren. | [Aktive Helm- oder Torsolueftung](Elektronik-Luefter.md) mit realen Kanaelen pruefen. |

@@ -75,12 +75,15 @@ def actor(mesh, color):
     return actor
 
 
-def draw(window, folder, info, meshes):
+def draw(window, folder, info, meshes, *, diagram=False):
     renderer = vtk.vtkRenderer()
     window.AddRenderer(renderer)
     renderer.SetBackground(0.055, 0.078, 0.112)
     renderer.SetBackground2(0.14, 0.20, 0.25)
     renderer.GradientBackgroundOn()
+    if diagram:
+        renderer.GradientBackgroundOff()
+        renderer.SetBackground(1, 1, 1)
     for mesh, color in meshes.values():
         renderer.AddActor(actor(mesh, color))
     cam = renderer.GetActiveCamera()
@@ -128,11 +131,18 @@ def draw(window, folder, info, meshes):
     aa = vtk.vtkImageResize()
     aa.SetInputConnection(shot.GetOutputPort())
     aa.SetOutputDimensions(1050, 700, 1)
-    writer = vtk.vtkPNGWriter()
-    writer.SetFileName(str(folder / "Vorschau.png"))
+    if diagram:
+        writer = vtk.vtkJPEGWriter()
+        writer.SetQuality(92)
+        writer.WriteToMemoryOn()
+    else:
+        writer = vtk.vtkPNGWriter()
+        writer.SetFileName(str(folder / "Vorschau.png"))
     writer.SetInputConnection(aa.GetOutputPort())
     writer.Write()
     window.RemoveRenderer(renderer)
+    if diagram:
+        return bytes(memoryview(writer.GetResult()))
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ Im [Instagram-Verzeichnis nach Motiv](Instagram.md) findest du alle
 Beitraege einschliesslich der offenen Quellen. Hier kannst du die Ideen
 an eigenen Probestuecken ausprobieren.
 
+- [Master Chiefs Visier in Blender](#master-chiefs-visier-in-blender-modellieren) mit Video, Zeitmarken und einer Probe aus Papier
 - [Gebieter aus Halo 2 Anniversary](../Guides/Gebieter.md) mit einem Kopfprofil und vier beweglich angehefteten Papierkiefern
 - [Needler und Energieschwert](../Guides/Waffen-Prop.md) mit Griffprobe im Handschuh
 - [Covenant Type-32 Ghost und Warthog](../Guides/Fahrzeuge.md) als Standmodelle aus Karton
@@ -173,6 +174,31 @@ Sobald der Beitrag sichtbar ist, den Account und die Idee fuer die Ruestung erga
 - [Offizielle Cosplay-Guides](../../Resources/CosplayGuides/README.md) mit Ansichten der Mark-VII-Ruestung.
 - [STL-Quellen](../../Resources/STL-Quellen.md) zum Vergleich von Dateiumfang und Nutzungsbedingungen.
 - [HUD, Nebel und weitere Effekte](../../Design/Designs/IdeasReferences.md) mit Bildreferenzen und Projektbeispielen.
+
+## Master Chiefs Visier in Blender modellieren
+
+Im [Helm-Tutorial von Masterj2001, Folge 1](https://www.youtube.com/watch?v=M8Yus7f_OAQ)
+entsteht zuerst das Visier in Blender 5.0. Wenn du zum ersten Mal
+modellierst, zeichne nur den Umriss nach. Vergleiche die Breite an
+den Schlaefen und den Verlauf der Unterkante mit deiner Vorlage,
+bevor du die feinen Linien einarbeitest.
+
+**Sprungmarken aus dem Video**
+
+- [00:31 - Referenzbild einrichten](https://www.youtube.com/watch?v=M8Yus7f_OAQ&t=31s)
+- [02:45 - Hilfsnetz fuer die Grundform anlegen](https://www.youtube.com/watch?v=M8Yus7f_OAQ&t=165s)
+- [09:51 - Visier modellieren](https://www.youtube.com/watch?v=M8Yus7f_OAQ&t=591s)
+- [29:45 - Linien ins Visier einarbeiten](https://www.youtube.com/watch?v=M8Yus7f_OAQ&t=1785s)
+- [34:37 - Proportionen korrigieren](https://www.youtube.com/watch?v=M8Yus7f_OAQ&t=2077s)
+
+**Ohne Blender ausprobieren.** Drucke die [Frontansicht der Visieroeffnung](../../web/modelle/dateien/chief-helm.pdf)
+bei 100 Prozent auf A4. Miss die Kontrolllinie nach. Sie muss 10 cm lang
+sein. Schneide die Oeffnung aus und halte das Blatt im Sitzen vor die
+Augen. Markiere, wo dir der Rand den Blick zum Boden versperrt.
+Passe diese Stelle am Papier an und wiederhole die
+[Sichtprobe am Helmmuster](../../BuildGuides/Helmet/Step1.md#skalierung-und-vorbereitung).
+Das Blatt zeigt die Oeffnung unseres Beispielhelms von vorn. Fuer den
+Zuschnitt einer gebogenen Scheibe brauchst du die Kontur an deiner Schale.
 
 ## CAD und 3D-Druck
 

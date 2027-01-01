@@ -4,7 +4,7 @@
  * or build evidence - it only keeps already published pages readable offline. */
 'use strict';
 
-const CACHE = 'halo-guide-v4-local-r10';
+const CACHE = 'halo-guide-v4-local-r11';
 const NETWORK_TIMEOUT_MS = 4000;
 const REFRESH_MS = 24 * 60 * 60 * 1000;
 const STAMP = new URL('__offline-guides-stamp', self.registration.scope).href;
@@ -30,7 +30,7 @@ const SHELL = [
   'Documentation/Guides/Skizzen/Schulter.svg',
   'Documentation/Guides/Skizzen/Unterarm.svg',
   'Materials/Hybrid-Beispiel.json', 'Materials/Mjolnir-BOM.json', 'Materials/Elektronik-Pruefliste.csv', 'Materials/DigiKey-Pruefliste.csv',
-  'web/modelle/', 'web/modelle/index.html', 'web/modelle/style.css', 'web/modelle/viewer.js',
+  'web/anleitungen/erster-bau/', 'web/modelle/', 'web/modelle/index.html', 'web/modelle/style.css', 'web/modelle/viewer.js',
   'web/werkstatt/', 'web/werkstatt/index.html', 'web/werkstatt/style.css', 'web/werkstatt/workshop.js', 'web/werkstatt/app.js',
   'web/skalierung/', 'web/skalierung/index.html', 'web/skalierung/style.css', 'web/skalierung/scale.js',
 ];

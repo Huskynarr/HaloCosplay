@@ -10,7 +10,9 @@ Bei den [CAD-Dateien fuer Schuhe und Laschen](../web/modelle/#schuhe-und-proben)
 findest du die Draufsicht beider Schuhe als A4-Vorlage. Stelle den Schuh
 darauf und markiere, wo er beim Abrollen knickt. Reicht die Kappe bis
 in diese Falte, kuerze zuerst das Papiermuster. Probiere das Band am
-kleinen Pruefstueck, bevor du beide Kappen druckst.
+[kleinen Pruefstueck](../web/modelle/dateien/probe-bauplan.pdf),
+bevor du beide Kappen druckst. Fuer die Klettversion endest du nach
+Schritt 3 im [Bauplan fuer die Schuhe](../web/modelle/dateien/schuhe-bauplan.pdf).
 
 ## Ausgangspunkt fuer alle Schuhformen
 

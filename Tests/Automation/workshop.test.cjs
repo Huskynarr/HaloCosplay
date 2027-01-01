@@ -1,7 +1,7 @@
 'use strict';
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {pattern, patternPages, sheets, bands, helmet, filament} = require('../../web/werkstatt/workshop.js');
+const {pattern, patternPages, openPlate, sheets, bands, helmet, filament} = require('../../web/werkstatt/workshop.js');
 
 test('shin panels share a measured calf ring and line up through each change of taper', () => {
   const pages = patternPages([245,385,335],[210,105]);
@@ -52,4 +52,15 @@ test('two asymmetric pads use real thickness and remnants cannot be spliced into
   assert.equal(helmet(235,220,10,8),-3);
   assert.deepEqual(bands(325,35,50,2,500),{cut:445,total:890,buy:445});
   assert.equal(bands(325,35,50,2,890).buy,0);
+});
+
+test('open forearm matches the beginner example without scaling to fit A4', () => {
+  const [page] = openPlate(180,260,170);
+  assert.equal(page.path, 'M 40 64 H 170 L 150 234 H 60 Z');
+  assert.equal(page.count, 1);
+  assert.equal(page.first, 'B');
+  assert.equal(openPlate(180,357,170), null);
+  assert.equal(openPlate(180,260,233), null);
+  assert.equal(openPlate(0,200,170), null);
+  assert.equal(openPlate(250.5,220,150), null);
 });

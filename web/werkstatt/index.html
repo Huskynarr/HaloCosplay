@@ -23,7 +23,8 @@
 <main id="main">
 <h1>Werkstatt für deine Rüstung</h1>
 <p>Vom Papiermuster bis zur letzten Anprobe. Alle Zahlen sind Beispiele. Trage deine eigenen Maße ein. Sie bleiben im geöffneten Tab. Mit „Projekt sichern“ kannst du sie als Datei mitnehmen.</p>
-<noscript>Die Rechner benötigen JavaScript. Du kannst direkt mit der <a href="../../Documentation/Guides/Unterarm-Passprobe.pdf">A4-Messvorlage</a> und der <a href="../anleitungen/unterarmschale/">Anleitung für Papierringe</a> arbeiten.</noscript>
+<p id="erste-platte"><a href="../anleitungen/erster-bau/">Einsteigeranleitung mit Messbeispiel</a> · Für eine einzelne Platte mit Klett wähle „Unterarm offen“. Der Zuschnitt bedeckt die halbe Runde.</p>
+<noscript>Die Rechner benötigen JavaScript. Du kannst direkt mit der <a href="../../Documentation/Guides/Unterarm-Passprobe.pdf">A4-Messvorlage</a> und der <a href="../../Documentation/Guides/Unterarm-offen.pdf">Beispielplatte auf A4</a> arbeiten.</noscript>
 <div id="tools" hidden>
 <nav id="tabs" aria-label="Werkzeuge">
 <a href="#schnitt">Schnittmuster</a><a href="#material">Material</a><a href="#helm">Helm</a><a href="#gurte">Gurtband</a><a href="#protokoll">Lack &amp; Fortschritt</a>
@@ -33,7 +34,7 @@
 <h2>Schnittmuster für Arme und Beine</h2>
 <p>Lege <a href="../../Documentation/Guides/Unterarm-Passprobe.pdf">Papierstreifen</a> über die spätere Kleidung. Verlängere sie bei Bedarf. Miss jeden Ring ohne doppelte Überlappung und die Abstände der Ringmitten parallel zum Arm oder Bein.</p>
 <label for="piece">Körperteil</label>
-<select id="piece"><option value="forearm">Unterarm</option><option value="arm">Oberarm</option><option value="calf">Schienbein</option><option value="thigh">Oberschenkel</option></select>
+<select id="piece"><option value="forearm">Unterarm rundum</option><option value="open">Unterarm offen</option><option value="arm">Oberarm</option><option value="calf">Schienbein</option><option value="thigh">Oberschenkel</option></select>
 <form id="paper">
 <fieldset data-piece="forearm"><legend>Unterarm mit Handschuh</legend>
 <label>Ring A hinter der Stulpe (mm)<input name="a" value="185" required></label>
@@ -67,13 +68,19 @@
 <div class="actions" id="print-actions"><button type="button" id="print">A4 drucken / PDF</button><div class="actions" id="downloads"></div></div>
 <p>Drucke in A4 hoch bei 100 % ohne Seitenanpassung. Vergleiche die Kontrolllinie auf jedem Blatt mit einem Lineal. Bei Abweichung die Druckeinstellungen korrigieren.</p>
 </div>
-<figure><div id="preview"></div><figcaption>Eine Bahn je Abschnitt zum Abpausen. Die Bildschirmgröße ist kein Maßstab.</figcaption></figure>
+<figure><div id="preview"></div><figcaption>Schnittmuster zum Abpausen. Die Bildschirmgröße ist kein Maßstab.</figcaption></figure>
 </div>
+<div id="open-tips" hidden>
+<h3>Die offene Platte anprobieren</h3>
+<p>Schneide den Umriss einmal aus. Runde die Ecken ab. Die gestrichelte Linie bleibt ganz. Lege A an den Handschuh und B vor die Armbeuge. Biege die Seiten nach unten. Markiere beim Greifen zur gegenüberliegenden Schulter, wo das Papier knickt. Korrigiere diese Stellen am Tisch. <a href="../anleitungen/erster-bau/#aus-dem-muster-wird-eine-tragbare-schale">Die Schale mit Klett befestigen</a></p>
+</div>
+<div id="round-tips">
 <h3>Vom Ausdruck zur beweglichen Schale</h3>
 <ol><li>Pause jede Bahn so oft ab wie auf ihrem Blatt angegeben. Markiere A und B sowie alle Zwischenlinien. A liegt immer näher an Hand oder Fuß. Die gestrichelte Mittellinie bleibt ungeschnitten.</li>
 <li>Forme aus jedem Abschnitt eine offene Schale. Verbinde die Längskanten auf Stoß mit Krepp und lass die letzte Naht offen. Setze die Abschnitte an gleichen Buchstaben zusammen, etwa B an B. A1 ist eine zusätzliche Teilung für den Druck.</li>
 <li>Probiere die Bewegung aus dem Messformular. Markiere Falten und Druckstellen. Nimm das Muster ab, korrigiere die betroffene Kante und probiere es erneut.</li>
 <li>Die Ringe sind rechnerisch kreisrund. Passe die Form an deinen Körper an. Die Bahn enthält weder Klebelasche noch Zuschlag für die Materialstärke. Teste die Innenweite an einem Streifen aus deinem <a href="../anleitungen/eva-foam/">EVA-Foam</a>.</li></ol>
+</div>
 </section>
 <section id="material" hidden>
 <h2>Was muss ich nachkaufen?</h2>

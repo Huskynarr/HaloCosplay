@@ -324,10 +324,10 @@ async function downloadJSON(page, button) {
     const plain = await browser.newContext({javaScriptEnabled: false, viewport: {width: 320, height: 800}});
     const reader = await plain.newPage();
     reader.on('request', recordExternal);
-    for (const slug of ['mark-vi-mark-vii', 'gebieter', 'requisiten', 'fahrzeuge', 'instagram']) {
+    for (const slug of ['erster-bau', 'mark-vi-mark-vii', 'gebieter', 'requisiten', 'fahrzeuge', 'instagram']) {
       await reader.goto(base + '/web/');
       assert.ok(await reader.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      const link = reader.locator(`:is(.projects, .source-links) a[href="anleitungen/${slug}/"]`);
+      const link = reader.locator(`:is(.cover-copy, .source-links) a[href="anleitungen/${slug}/"]`);
       await link.click();
       assert.equal(reader.url(), base + '/web/anleitungen/' + slug + '/');
       assert.equal(await reader.locator('h1').count(), 1);
@@ -342,7 +342,29 @@ async function downloadJSON(page, button) {
     await reader.getByRole('link', {name: 'STL-Skalierungsrechner'}).click();
     assert.equal(await reader.locator('#calculator').isVisible(), false);
     assert.match(await reader.locator('main').innerText(), /99 × 82,5 mm/);
+    await reader.goto(base + '/web/modelle/#probe');
+    await reader.locator('#probe .plan summary').click();
+    assert.equal(await reader.locator('#probe .plan li').count(), 3);
+    assert.ok(await reader.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await plain.close();
+    await page.goto(base + '/web/');
+    await page.locator('.first-project').click();
+    const opened = context.waitForEvent('page');
+    await page.locator('#doc a[href$="werkstatt/#erste-platte"]').click();
+    const plate = await opened;
+    try {
+      await plate.locator('#open-tips').waitFor();
+      assert.equal(await plate.locator('#piece').inputValue(), 'open');
+      for (const [name,value] of Object.entries({a:'180', b:'260', height:'170'})) {
+        await plate.locator('#paper input[name=' + name + ']').fill(value);
+      }
+      await plate.locator('#paper button').click();
+      assert.match(await plate.locator('#preview svg').textContent(), /Breite A 90 mm .*Breite B 130 mm .*Länge 170 mm/);
+      await plate.locator('#paper input[name=b]').fill('400');
+      await plate.locator('#paper button').click();
+      assert.equal(await plate.locator('#print').isVisible(), false);
+      assert.equal(await plate.locator('#preview svg').count(), 0);
+    } finally { await plate.close(); }
     await page.goto(base + '/web/werkstatt/');
     const ring = page.locator('#paper input[name="b"]');
     await ring.fill('185');

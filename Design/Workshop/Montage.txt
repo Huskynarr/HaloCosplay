@@ -10,7 +10,7 @@ Für den Zusammenbau am Rechner enthält Montage.json je Teil eine
 Die Körpermaße sind ein Rechenbeispiel (180 cm). Die Entwürfe wurden
 digital geprüft. Ein realer Druck- oder Tragetest steht aus. Das Material
 ist kein Schutz für Kopf oder Körper. Keine Freigabe für Veranstaltungen.
-Falls eine PDF beiliegt, bei 100 % auf A4 drucken. Kontrolllinie 100 mm
+Falls Schablonen.pdf beiliegt, bei 100 % auf A4 drucken. Kontrolllinie 100 mm
 nachmessen. Reihen von oben nach unten mit 10 mm Überlappung auslegen.
 Die Schablonen zeigen Umrisse. Rundungen am gedruckten Teil können abweichen.
 
